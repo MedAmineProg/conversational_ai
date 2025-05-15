@@ -1,0 +1,20 @@
+# requirements.txt
+
+# This file lists the Python packages required by the project.
+# Add project dependencies here.
+
+fastapi==0.104.1 # Or the latest version
+uvicorn[standard]==0.23.2 # For running the FastAPI server
+
+openai-whisper==20231117
+pydub==0.25.1
+python-multipart==0.0.6 # For handling form data
+pyttsx3==2.90 # For Text-to-Speech
+
+# Database dependencies
+sqlalchemy==2.0.23
+alembic==1.12.1 # For database migrations (optional for now, but good practice)
+
+# SpeechRecognition==3.8.1 # Example for future voice processing
+# For now, this project uses only standard Python libraries.
+# tts.py

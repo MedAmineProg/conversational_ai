@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Recorder</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; margin-top: 20px; }
+        button { padding: 10px 15px; margin: 5px; font-size: 16px; cursor: pointer; }
+        #status { margin-top: 15px; font-style: italic; }
+        #transcription { margin-top: 15px; padding: 10px; border: 1px solid #ccc; min-height: 50px; width: 80%; max-width: 500px; }
+        audio { margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Voice Recorder</h1>
+    <button id="startButton">Start Recording</button>
+    <button id="stopButton" disabled>Stop Recording</button>
+    <div id="status">Click 'Start Recording' to begin.</div>
+    <audio id="audioPlayback" controls></audio>
+    <h2>Transcription:</h2>
+    <div id="transcription"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
