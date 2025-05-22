@@ -27,6 +27,9 @@ logger = logging.getLogger(__name__)
 class STTResponse(BaseModel): # Assuming this was missing or defined elsewhere
     transcribed_text: str
 
+class STTRequestData(BaseModel): # <--- Add this definition
+    audio_data: str
+
 class TextToSpeechRequest(BaseModel):
     text: str
 
@@ -37,12 +40,13 @@ class NLUResponse(BaseModel):
     intent: str
     entities: Optional[Dict[str, Any]] = None
     confidence: Optional[float] = None
-    text: str
+    text: str # This is the original transcribed text from STT, passed through NLU
 
-class ReplyRequest(BaseModel): # Assuming this might be the input for /reply if NLUResponse is not directly used
+class ReplyRequest(BaseModel): # This model is used if client constructs a new request for /reply
     intent: str
+    user_text: str # Add this field to carry the original transcribed text
     entities: Optional[Dict[str, Any]] = None
-    text: str # Original text for logging or context
+    # text: str # This field was a bit ambiguous, user_text is clearer
 
 class ReplyResponse(BaseModel):
     reply_text: str
@@ -92,34 +96,30 @@ async def read_root():
     return {"message": "Welcome to the Voice Assistant API"}
 
 @app.post("/stt/", response_model=STTResponse)
-async def speech_to_text(audio_data: UploadFile = File(...)):
-    temp_file_path = None
+async def speech_to_text(request_data: STTRequestData): # Changed from UploadFile to our new model
+    temp_file_path = None # We might not need temp files if stt.py can handle base64 string directly
     try:
-        logger.info(f"Received audio file for STT: {audio_data.filename}, content type: {audio_data.content_type}")
+        logger.info(f"Received audio data string for STT.")
+        # The request_data.audio_data already contains the full base64 data URI
+        # as sent by the client: "data:audio/webm;base64,AABBCC..."
         
-        # Process UploadFile: save to temp, read bytes, base64 encode
-        # This matches the previous logic for handling UploadFile with stt.py expecting base64 URI
-        with tempfile.NamedTemporaryFile(delete=False, suffix=os.path.splitext(audio_data.filename)[1] or ".webm") as tmp_upload_file:
-            tmp_upload_file.write(await audio_data.read())
-            temp_file_path = tmp_upload_file.name
-        
-        with open(temp_file_path, 'rb') as f_audio:
-            audio_bytes_for_b64 = f_audio.read()
-        
-        base64_encoded_data = base64.b64encode(audio_bytes_for_b64).decode('utf-8')
-        full_base64_data_uri = f"data:{audio_data.content_type or 'audio/webm'};base64,{base64_encoded_data}"
+        # Directly pass this to your STT service if it can handle it
+        # If stt.transcribe_audio_data expects the raw base64 string without the prefix, 
+        # you might need to strip it here.
+        # For now, assuming stt.transcribe_audio_data can handle the full data URI:
+        full_base64_data_uri = request_data.audio_data
 
         logger.info("Sending audio data to STT service...")
         transcribed_text = await stt.transcribe_audio_data(full_base64_data_uri)
         logger.info(f"STT result: {transcribed_text}")
         return STTResponse(transcribed_text=transcribed_text)
     
-    except Exception as e: # Catch specific exceptions if possible, e.g., STT specific errors
-        logger.error(f"Error in STT endpoint: {e}", exc_info=True) # exc_info=True logs traceback
-        # The generic_exception_handler will catch this if not re-raised as HTTPException
-        # Or, raise a specific HTTPException:
+    except Exception as e:
+        logger.error(f"Error in STT endpoint: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Error during speech-to-text processing: {str(e)}")
     finally:
+        # If you were writing to a temp file from the base64 string, clean it up here.
+        # Based on the change, temp_file_path might not be used anymore.
         if temp_file_path and os.path.exists(temp_file_path):
             try:
                 os.remove(temp_file_path)
@@ -143,17 +143,13 @@ async def text_to_speech_endpoint(request: TextToSpeechRequest):
     temp_audio_file_path = None
     try:
         logger.info(f"TTS request for text: '{request.text}'")
-        temp_audio_file_path = await tts.convert_text_to_speech(request.text)
+        # Corrected function name below
+        temp_audio_file_path = await tts.text_to_speech_file(request.text)
         if not temp_audio_file_path or not os.path.exists(temp_audio_file_path):
             logger.error("TTS service failed to generate audio file.")
             raise HTTPException(status_code=500, detail="TTS failed to generate audio file.")
         
         logger.info(f"TTS audio generated: {temp_audio_file_path}")
-        # FileResponse will handle cleanup of the temp file if `background` task is set up correctly
-        # or if tts.convert_text_to_speech returns a path that should be cleaned by caller.
-        # For simplicity, if tts.convert_text_to_speech creates a temp file that it doesn't clean,
-        # we might need to manage its lifecycle or use BackgroundTasks for cleanup.
-        # Assuming tts.py's temp file is handled or short-lived.
         return FileResponse(path=temp_audio_file_path, media_type='audio/wav', filename="speech.wav")
     except Exception as e:
         logger.error(f"Error in TTS endpoint: {e}", exc_info=True)
@@ -164,28 +160,22 @@ async def text_to_speech_endpoint(request: TextToSpeechRequest):
         raise HTTPException(status_code=500, detail=f"Error during text-to-speech processing: {str(e)}")
 
 @app.post("/reply/", response_model=ReplyResponse)
-async def handle_reply(nlu_data: NLURequest): # Changed from NLUResponse to NLURequest for input consistency, or define a specific ReplyRequest model
+async def handle_reply(request_data: ReplyRequest): # Changed to use ReplyRequest
     try:
-        logger.info(f"Reply request for NLU data: Intent='{nlu_data.intent}', Entities='{nlu_data.entities}'")
+        logger.info(f"Reply request: Intent='{request_data.intent}', User Text='{request_data.user_text}', Entities='{request_data.entities}'")
         staff_is_available = db_ops.get_staff_availability()
         logger.info(f"Staff availability: {staff_is_available}")
         
-        # Assuming nlu_data now matches the NLUResponse structure from /nlu output
-        # If /reply is called with the direct output of /nlu, then nlu_data: NLUResponse is correct.
-        # For consistency, let's assume client sends what /nlu returned, so nlu_data: NLUResponse is fine.
-        # The Pydantic model for the body of /reply should be NLUResponse then.
-        # Correcting the type hint for nlu_data if it's the full NLU output:
-        # async def handle_reply(nlu_data: NLUResponse):
-
         response_text = await reply_generator.generate_response_text(
-            intent=nlu_data.intent,
-            entities=nlu_data.entities, # This now comes from NLUResponse
+            intent=request_data.intent,
+            user_text=request_data.user_text, # Pass the user_text here
+            entities=request_data.entities,
             staff_available=staff_is_available
         )
         logger.info(f"Generated reply: '{response_text}'")
         
         db_ops.log_call(
-            client_intent=nlu_data.intent,
+            client_intent=request_data.intent,
             staff_available=staff_is_available,
             response_given=response_text,
             # audio_file_path=None # Optional: path to recorded audio if saved

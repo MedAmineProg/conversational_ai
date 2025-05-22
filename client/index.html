@@ -3,24 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voice Recorder</title>
-    <style>
-        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; margin-top: 20px; }
-        button { padding: 10px 15px; margin: 5px; font-size: 16px; cursor: pointer; }
-        #status { margin-top: 15px; font-style: italic; }
-        #transcription { margin-top: 15px; padding: 10px; border: 1px solid #ccc; min-height: 50px; width: 80%; max-width: 500px; }
-        audio { margin-top: 10px; }
-    </style>
+    <title>Voice Assistant</title>
+    <!-- Add Bootstrap CDN (or other framework) -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> <!-- Your custom styles -->
 </head>
 <body>
-    <h1>Voice Recorder</h1>
-    <button id="startButton">Start Recording</button>
-    <button id="stopButton" disabled>Stop Recording</button>
-    <div id="status">Click 'Start Recording' to begin.</div>
-    <audio id="audioPlayback" controls></audio>
-    <h2>Transcription:</h2>
-    <div id="transcription"></div>
+    <div class="container mt-5">
+        <div class="header text-center mb-4">
+            <h1>Voice Assistant</h1>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card controls-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Controls</h5>
+                        <button id="startButton" class="btn btn-primary btn-block mb-2">Start Recording</button>
+                        <button id="stopButton" class="btn btn-danger btn-block mb-2" disabled>Stop Recording</button>
+                        <input type="file" id="audioFileInput" accept="audio/*" class="form-control-file mb-2">
+                        <audio id="audioPlayback" controls class="w-100 mt-2"></audio>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div id="status" class="alert alert-info" role="alert">Click 'Start Recording' or choose an audio file.</div>
+                
+                <div class="card transcription-card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Your Message:</h5>
+                        <div id="transcription" class="message-display"></div>
+                    </div>
+                </div>
+
+                <div class="card agent-response-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Agent's Response:</h5>
+                        <div id="agentResponse" class="message-display"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
+    <!-- Optional: Add Bootstrap JS and dependencies if needed for interactive components -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>

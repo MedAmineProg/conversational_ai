@@ -1,0 +1,21 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.header h1 {
+    color: #333;
+}
+
+.controls-card, .transcription-card, .agent-response-card {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.message-display {
+    min-height: 70px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 5px;
+    border: 1px solid #e9ecef;
+}
+
+/* Add more custom styles as needed */
