@@ -1,173 +1,238 @@
-const startButton = document.getElementById('startButton');
+// const startButton = document.getElementById('startButton'); // Remove this line
+const recordButton = document.getElementById('recordButton');
 const stopButton = document.getElementById('stopButton');
-const statusDiv = document.getElementById('status');
 const audioPlayback = document.getElementById('audioPlayback');
-const transcriptionDiv = document.getElementById('transcription');
+const statusDiv = document.getElementById('status');
 const audioFileInput = document.getElementById('audioFileInput');
-const agentResponseDiv = document.createElement('div'); // Create a new div for agent's text response
-agentResponseDiv.id = 'agentResponse';
-agentResponseDiv.style.marginTop = '15px';
-agentResponseDiv.style.padding = '10px';
-agentResponseDiv.style.border = '1px solid #4CAF50'; // Green border for agent response
-agentResponseDiv.style.minHeight = '50px';
-agentResponseDiv.style.width = '80%';
-agentResponseDiv.style.maxWidth = '500px';
-
-// Insert the agent response div after the transcription div
-transcriptionDiv.parentNode.insertBefore(agentResponseDiv, transcriptionDiv.nextSibling);
-
-// Add a heading for the agent's response
-const agentResponseHeading = document.createElement('h2');
-agentResponseHeading.textContent = "Agent's Response:";
-agentResponseDiv.parentNode.insertBefore(agentResponseHeading, agentResponseDiv);
+const uploadButton = document.getElementById('uploadButton'); // Make sure this is declared
+const chatLog = document.getElementById('chatLog'); // Get the chat log div
+const scrollToTopBtn = document.getElementById('scrollToTopBtn'); // Get the scroll to top button
 
 let mediaRecorder;
 let audioChunks = [];
+let lastInputMethod = null; // Variable to store 'record' or 'upload'
 
-startButton.onclick = async () => {
-    try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        mediaRecorder = new MediaRecorder(stream);
+// Function to append messages to the chat log
+function appendMessageToChatLog(message, sender) {
+    const messageDiv = document.createElement('div');
+    messageDiv.classList.add('message');
+    
+    const timestampSpan = document.createElement('span');
+    timestampSpan.classList.add('timestamp');
+    const now = new Date();
+    timestampSpan.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-        mediaRecorder.ondataavailable = event => {
-            audioChunks.push(event.data);
-        };
+    const senderStrong = document.createElement('strong');
 
-        mediaRecorder.onstop = async () => {
-            const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
-            audioPlayback.src = URL.createObjectURL(audioBlob);
-            audioChunks = [];
-
-            const reader = new FileReader();
-            reader.readAsDataURL(audioBlob);
-            reader.onloadend = async () => {
-                const base64AudioData = reader.result;
-                await sendAudioDataToServer(base64AudioData); // Use the new function
-            };
-        };
-
-        mediaRecorder.start();
-        startButton.disabled = true;
-        stopButton.disabled = false;
-        statusDiv.textContent = 'Recording...';
-        transcriptionDiv.textContent = ''; // Clear previous transcription
-    } catch (error) {
-        console.error('Error accessing microphone:', error);
-        statusDiv.textContent = 'Error accessing microphone: ' + error.message;
-    }
-};
-
-stopButton.onclick = () => {
-    if (mediaRecorder && mediaRecorder.state === 'recording') {
-        mediaRecorder.stop();
-        startButton.disabled = false;
-        stopButton.disabled = true;
-        statusDiv.textContent = 'Recording stopped. Processing...';
-    }
-};
-
-// Add event listener for the file input
-audioFileInput.onchange = event => {
-    const file = event.target.files[0];
-    if (file) {
-        const reader = new FileReader();
-        reader.readAsDataURL(file); // Read file as base64 data URI
-        reader.onloadend = async () => {
-            const base64AudioData = reader.result;
-            // You can optionally display the selected audio in the <audio> tag
-            // audioPlayback.src = base64AudioData;
-            await sendAudioDataToServer(base64AudioData); // Send it to the server
-        };
-        reader.onerror = (error) => {
-            console.error('Error reading file:', error);
-            statusDiv.textContent = 'Error reading file.';
-            transcriptionDiv.textContent = '';
-        };
-        // Clear the file input value to allow selecting the same file again if needed
-        event.target.value = null;
+    if (sender === 'user') {
+        messageDiv.classList.add('user-message');
+        senderStrong.textContent = 'You: ';
+    } else if (sender === 'agent') {
+        messageDiv.classList.add('agent-message');
+        senderStrong.textContent = 'Agent: ';
     } else {
-        statusDiv.textContent = 'No file selected.';
+        senderStrong.textContent = 'System: ';
     }
-};
 
-// Function to send audio data (either recorded or from file) to the backend
-async function sendAudioDataToServer(base64AudioData) {
+    messageDiv.appendChild(senderStrong);
+    messageDiv.append(message); 
+    messageDiv.appendChild(timestampSpan); // Add timestamp to the message
+    chatLog.appendChild(messageDiv);
+    // chatLog.scrollTop = chatLog.scrollHeight; // Keep this if chatLog itself might scroll due to max-height or similar
+    window.scrollTo(0, document.body.scrollHeight); // Scroll the entire window to the bottom
+}
+
+// ADD THIS FUNCTION DEFINITION HERE 
+async function sendAudioDataToServer(audioData, fileName) { 
     statusDiv.textContent = 'Sending audio to server...';
-    transcriptionDiv.textContent = ''; // Clear previous transcription
-    agentResponseDiv.textContent = ''; // Clear previous agent response
+    appendMessageToChatLog("[Sending audio for transcription...]", 'user');
+    const formData = new FormData();
+    // If fileName is not provided (e.g., for blobs from recording), give a default
+    formData.append('audio_file', audioData, fileName || 'recording.webm'); 
+
     try {
-        // 1. STT Call (already exists)
-        statusDiv.textContent = 'Transcribing your audio...';
-        const sttResponse = await fetch('http://127.0.0.1:8000/stt/', {
+        // 1. STT Call
+        const sttResponseFetch = await fetch('http://127.0.0.1:8000/stt/', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ audio_data: base64AudioData })
+            body: formData 
         });
 
-        if (!sttResponse.ok) {
-            const errorData = await sttResponse.json().catch(() => ({ detail: sttResponse.statusText }));
-            throw new Error(`STT Error: ${sttResponse.status} - ${errorData.detail || sttResponse.statusText}`);
+        if (!sttResponseFetch.ok) {
+            const errorData = await sttResponseFetch.json().catch(() => ({ detail: sttResponseFetch.statusText }));
+            throw new Error(`STT Error: ${sttResponseFetch.status} - ${errorData.detail || sttResponseFetch.statusText}`);
         }
-        const sttResult = await sttResponse.json();
-        transcriptionDiv.textContent = sttResult.transcribed_text;
+        const sttResult = await sttResponseFetch.json();
+        appendMessageToChatLog(`Transcribed: "${sttResult.transcribed_text}"`, 'user');
         statusDiv.textContent = 'Transcription received. Understanding intent...';
 
         // 2. NLU Call
-        const nluResponse = await fetch('http://127.0.0.1:8000/nlu/', {
+        const nluResponseFetch = await fetch('http://127.0.0.1:8000/nlu/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ text: sttResult.transcribed_text })
         });
 
-        if (!nluResponse.ok) {
-            const errorData = await nluResponse.json().catch(() => ({ detail: nluResponse.statusText }));
-            throw new Error(`NLU Error: ${nluResponse.status} - ${errorData.detail || nluResponse.statusText}`);
+        if (!nluResponseFetch.ok) {
+            const errorData = await nluResponseFetch.json().catch(() => ({ detail: nluResponseFetch.statusText }));
+            throw new Error(`NLU Error: ${nluResponseFetch.status} - ${errorData.detail || nluResponseFetch.statusText}`);
         }
-        const nluResult = await nluResponse.json();
+        const nluResult = await nluResponseFetch.json();
+        appendMessageToChatLog(`Intent: ${nluResult.intent}`, 'system');
         statusDiv.textContent = 'Intent understood. Generating reply...';
 
         // 3. Reply Call
-        const replyResponse = await fetch('http://127.0.0.1:8000/reply/', {
+        const replyResponseFetch = await fetch('http://127.0.0.1:8000/reply/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 intent: nluResult.intent,
                 entities: nluResult.entities,
-                user_text: nluResult.text // Changed 'text' to 'user_text'
+                user_text: nluResult.text 
             })
         });
 
-        if (!replyResponse.ok) {
-            const errorData = await replyResponse.json().catch(() => ({ detail: replyResponse.statusText }));
-            throw new Error(`Reply Error: ${replyResponse.status} - ${errorData.detail || replyResponse.statusText}`);
+        if (!replyResponseFetch.ok) {
+            const errorData = await replyResponseFetch.json().catch(() => ({ detail: replyResponseFetch.statusText }));
+            throw new Error(`Reply Error: ${replyResponseFetch.status} - ${errorData.detail || replyResponseFetch.statusText}`);
         }
-        const replyResult = await replyResponse.json();
-        agentResponseDiv.textContent = replyResult.reply_text; // Display agent's text response
+        const replyResult = await replyResponseFetch.json();
+        appendMessageToChatLog(replyResult.reply_text, 'agent');
         statusDiv.textContent = 'Reply received. Generating audio...';
 
         // 4. TTS Call
-        const ttsResponse = await fetch('http://127.0.0.1:8000/tts/', {
+        const ttsResponseFetch = await fetch('http://127.0.0.1:8000/tts/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ text: replyResult.reply_text })
         });
 
-        if (!ttsResponse.ok) {
-            const errorData = await ttsResponse.json().catch(() => ({ detail: ttsResponse.statusText })); // TTS might not return JSON on error, but good practice
-            throw new Error(`TTS Error: ${ttsResponse.status} - ${errorData.detail || ttsResponse.statusText}`);
+        if (!ttsResponseFetch.ok) {
+            const errorData = await ttsResponseFetch.json().catch(() => ({ detail: ttsResponseFetch.statusText }));
+            throw new Error(`TTS Error: ${ttsResponseFetch.status} - ${errorData.detail || ttsResponseFetch.statusText}`);
         }
         
-        // The TTS endpoint returns an audio file directly (e.g., audio/wav)
-        const ttsAudioBlob = await ttsResponse.blob();
+        const ttsAudioBlob = await ttsResponseFetch.blob();
         const ttsAudioUrl = URL.createObjectURL(ttsAudioBlob);
-        audioPlayback.src = ttsAudioUrl; // Set the audio source to the agent's spoken response
-        audioPlayback.play(); // Automatically play the agent's response
+        audioPlayback.src = ttsAudioUrl;
+        audioPlayback.play();
         statusDiv.textContent = 'Agent response playing.';
+
+        audioPlayback.onended = () => {
+            statusDiv.textContent = 'Agent finished. Ready for your next input.';
+            if (lastInputMethod === 'record') {
+                if (recordButton && !recordButton.disabled) {
+                    appendMessageToChatLog('[Auto-restarting recording...]', 'system');
+                    recordButton.click();
+                }
+            } else if (lastInputMethod === 'upload') {
+                // We can't directly re-open the file dialog for security reasons.
+                // Instead, we can prompt the user or re-enable the upload button clearly.
+                appendMessageToChatLog('[Please select a new file to upload.]', 'system');
+                statusDiv.textContent = 'Please select a new audio file to continue.';
+                if (audioFileInput) audioFileInput.value = ''; // Clear previous selection
+                if (uploadButton) uploadButton.disabled = false;
+                // Optionally, you could try audioFileInput.click() here, 
+                // but browser support and behavior can be inconsistent for programmatic clicks on file inputs.
+                // For a smoother experience, guiding the user to click is often more reliable.
+            }
+        };
 
     } catch (error) {
         console.error('Error in processing chain:', error);
         statusDiv.textContent = `Error: ${error.message}`;
-        transcriptionDiv.textContent = transcriptionDiv.textContent || '(Transcription may have succeeded)'; // Keep transcription if it was successful before error
-        agentResponseDiv.textContent = ''; // Clear agent response on error
+        appendMessageToChatLog(`Error: ${error.message}`, 'system');
+        // Ensure buttons are re-enabled on error too
+        if (recordButton) recordButton.disabled = false;
+        if (stopButton) stopButton.disabled = true;
+        if (uploadButton) uploadButton.disabled = false;
+    }
+}
+
+// Ensure the recordButton.onclick handler has the full recording logic
+if (recordButton) {
+    recordButton.onclick = async () => {
+        lastInputMethod = 'record'; // Set last input method
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+
+            mediaRecorder.ondataavailable = event => {
+                audioChunks.push(event.data);
+            };
+
+            mediaRecorder.onstop = async () => {
+                const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                // audioPlayback.src = URL.createObjectURL(audioBlob); // Optionally play locally
+                audioChunks = [];
+                await sendAudioDataToServer(audioBlob, 'recorded_audio.webm'); 
+            };
+
+            mediaRecorder.start();
+            recordButton.disabled = true;
+            if(stopButton) stopButton.disabled = false;
+            statusDiv.textContent = 'Recording...';
+            appendMessageToChatLog("[Recording started]", 'user');
+        } catch (error) {
+            console.error('Error accessing microphone:', error);
+            statusDiv.textContent = 'Error accessing microphone: ' + error.message;
+            appendMessageToChatLog('Error accessing microphone: ' + error.message, 'system');
+        }
+    };
+}
+
+stopButton.onclick = () => {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        if(recordButton) recordButton.disabled = false; // Use recordButton if it's the one being disabled/enabled
+        if(startButton) startButton.disabled = false; // Also ensure startButton is re-enabled if it was used
+        stopButton.disabled = true;
+        statusDiv.textContent = 'Recording stopped. Processing...';
+        appendMessageToChatLog("[Recording stopped]", 'user');
+    }
+};
+
+audioFileInput.onchange = async function(event) {
+    const file = event.target.files[0];
+    if (file) {
+        lastInputMethod = 'upload'; // Set last input method
+        statusDiv.textContent = 'Audio file selected. Processing...';
+        appendMessageToChatLog(`[Selected audio file: ${file.name}]`, 'user');
+        await sendAudioDataToServer(file); 
+    }
+};
+
+// Optional: If you have a separate upload button functionality
+if (uploadButton) { // Check if the button exists
+    uploadButton.onclick = async () => {
+        if (audioFileInput.files.length > 0) {
+            lastInputMethod = 'upload'; // Set last input method
+            const file = audioFileInput.files[0];
+            statusDiv.textContent = 'Uploading audio file...';
+            appendMessageToChatLog(`[Uploading audio file: ${file.name}]`, 'user');
+            await sendAudioDataToServer(file);
+        } else {
+            statusDiv.textContent = 'Please select an audio file first.';
+            appendMessageToChatLog('Please select an audio file first.', 'system');
+        }
+    };
+}
+
+// Scroll to Top Button Logic
+if (scrollToTopBtn) {
+    // When the user scrolls down 20px from the top of the document, show the button
+    window.onscroll = function() {scrollFunction()};
+
+    function scrollFunction() {
+        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+            scrollToTopBtn.style.display = "block";
+        } else {
+            scrollToTopBtn.style.display = "none";
+        }
+    }
+
+    // When the user clicks on the button, scroll to the top of the document
+    scrollToTopBtn.onclick = function() {
+        document.body.scrollTop = 0; // For Safari
+        document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
     }
 }

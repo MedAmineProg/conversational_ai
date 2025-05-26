@@ -4,9 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Voice Assistant</title>
-    <!-- Add Bootstrap CDN (or other framework) -->
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css"> <!-- Your custom styles -->
+    <link rel="stylesheet" href="style.css"> 
 </head>
 <body>
     <div class="container mt-5">
@@ -15,42 +14,61 @@
         </div>
 
         <div class="row">
+            <!-- Controls Column -->
             <div class="col-md-4">
-                <div class="card controls-card">
+                <div class="card controls-card mb-3">
                     <div class="card-body">
                         <h5 class="card-title">Controls</h5>
-                        <button id="startButton" class="btn btn-primary btn-block mb-2">Start Recording</button>
-                        <button id="stopButton" class="btn btn-danger btn-block mb-2" disabled>Stop Recording</button>
-                        <input type="file" id="audioFileInput" accept="audio/*" class="form-control-file mb-2">
+                        <button id="recordButton" class="btn btn-primary btn-block mb-2">Start Recording</button> 
+                        <button id="stopButton" class="btn btn-danger btn-block mb-3" disabled>Stop Recording</button>
+                        
+                        <h6 class="card-subtitle mb-2 text-muted">Or Upload File:</h6>
+                        <div class="custom-file mb-2">
+                            <input type="file" class="custom-file-input" id="audioFileInput" accept="audio/*">
+                            <label class="custom-file-label" for="audioFileInput">Choose file...</label>
+                        </div>
+                        <button id="uploadButton" class="btn btn-secondary btn-block">Upload Audio File</button> 
+                    </div>
+                </div>
+
+                <div class="card status-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Status</h5>
+                        <div id="status" class="message-display">Waiting for action...</div>
                         <audio id="audioPlayback" controls class="w-100 mt-2"></audio>
                     </div>
                 </div>
             </div>
 
+            <!-- Chat Log Column -->
             <div class="col-md-8">
-                <div id="status" class="alert alert-info" role="alert">Click 'Start Recording' or choose an audio file.</div>
-                
-                <div class="card transcription-card mb-3">
-                    <div class="card-body">
-                        <h5 class="card-title">Your Message:</h5>
-                        <div id="transcription" class="message-display"></div>
+                <div class="card chat-interface-card">
+                    <div class="card-header">
+                        Conversation Log
                     </div>
-                </div>
-
-                <div class="card agent-response-card">
-                    <div class="card-body">
-                        <h5 class="card-title">Agent's Response:</h5>
-                        <div id="agentResponse" class="message-display"></div>
+                    <div class="card-body" id="chatLogContainer">
+                        <div id="chatLog">
+                            <!-- Messages will appear here -->
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
-    <!-- Optional: Add Bootstrap JS and dependencies if needed for interactive components -->
+    <button id="scrollToTopBtn" title="Go to top">&#8679;</button> <!-- Add this line -->
+
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Script to update custom file input label
+        document.getElementById('audioFileInput').addEventListener('change', function(e){
+            var fileName = e.target.files[0].name;
+            var nextSibling = e.target.nextElementSibling;
+            nextSibling.innerText = fileName;
+        });
+    </script>
 </body>
 </html>

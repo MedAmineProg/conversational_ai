@@ -18,44 +18,39 @@ def load_model():
         print("Whisper model loaded.")
     return model
 
-async def transcribe_audio_data(base64_audio_data: str) -> str:
+async def transcribe_audio_file(input_audio_file_path: str) -> str:
     """
-    Decodes base64 audio data (expected to be webm or similar),
-    converts it to a compatible format if necessary (e.g., WAV),
-    and transcribes it using Whisper.
+    Transcribes an audio file (e.g., webm, wav, mp3) using Whisper.
+    The input is expected to be a path to an audio file.
     """
     loaded_model = load_model()
     if not loaded_model:
         raise Exception("Whisper model could not be loaded.")
 
-    try:
-        # The base64 string might include a data URI prefix (e.g., "data:audio/webm;base64,")
-        if ',' in base64_audio_data:
-            header, encoded_data = base64_audio_data.split(',', 1)
-        else:
-            encoded_data = base64_audio_data
-        
-        audio_bytes = base64.b64decode(encoded_data)
+    # Temporary file paths for conversion if needed
+    webm_file_path_internal = None # If input is already webm
+    wav_file_path_internal = None  # Path for WAV file Whisper will use
 
-        # Use a temporary file to save the audio bytes, as Whisper works with file paths.
-        # pydub can help ensure it's in a format Whisper likes (e.g., WAV)
-        with tempfile.NamedTemporaryFile(delete=False, suffix=".webm") as tmp_webm_file:
-            tmp_webm_file.write(audio_bytes)
-            webm_file_path = tmp_webm_file.name
+    try:
+        # Determine the input file type and prepare a WAV file for Whisper
+        # pydub can handle various input formats and convert to WAV
         
-        # Convert webm to wav using pydub, as Whisper handles WAV reliably
-        # (Whisper can handle various formats, but explicit conversion can be more robust)
-        wav_file_path = webm_file_path.replace(".webm", ".wav")
+        # Create a temporary WAV file path
+        # Suffix from original file might not be '.wav', so we create a new temp .wav file
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as tmp_wav_file_for_whisper:
+            wav_file_path_internal = tmp_wav_file_for_whisper.name
+
+        print(f"Attempting to convert {input_audio_file_path} to WAV at {wav_file_path_internal}")
         try:
-            audio_segment = AudioSegment.from_file(webm_file_path) # pydub auto-detects format
-            audio_segment.export(wav_file_path, format="wav")
-        except Exception as e:
-            os.remove(webm_file_path)
-            print(f"Error converting audio with pydub: {e}")
+            audio_segment = AudioSegment.from_file(input_audio_file_path) # pydub auto-detects format
+            audio_segment.export(wav_file_path_internal, format="wav")
+            print(f"Successfully converted {input_audio_file_path} to {wav_file_path_internal}")
+        except Exception as e_conv:
+            print(f"Error converting audio with pydub from {input_audio_file_path}: {e_conv}")
             raise
 
-        print(f"Transcribing audio file: {wav_file_path}")
-        result = loaded_model.transcribe(wav_file_path, fp16=False) # fp16=False if not using GPU or issues
+        print(f"Transcribing audio file: {wav_file_path_internal}")
+        result = loaded_model.transcribe(wav_file_path_internal, fp16=False) # fp16=False if not using GPU or issues
         transcribed_text = result["text"]
         print(f"Transcription result: {transcribed_text}")
 
@@ -65,11 +60,16 @@ async def transcribe_audio_data(base64_audio_data: str) -> str:
         print(f"Error during transcription: {e}")
         raise
     finally:
-        # Clean up temporary files
-        if 'webm_file_path' in locals() and os.path.exists(webm_file_path):
-            os.remove(webm_file_path)
-        if 'wav_file_path' in locals() and os.path.exists(wav_file_path):
-            os.remove(wav_file_path)
+        # Clean up the temporary WAV file created for Whisper
+        if wav_file_path_internal and os.path.exists(wav_file_path_internal):
+            try:
+                os.remove(wav_file_path_internal)
+                print(f"Cleaned up temporary WAV file: {wav_file_path_internal}")
+            except Exception as e_clean_wav:
+                print(f"Error cleaning up temp WAV file {wav_file_path_internal}: {e_clean_wav}")
+        
+        # The original input_audio_file_path (which was a temp file from main.py) 
+        # is cleaned up in main.py's finally block.
 
 # Example usage (for testing this module directly):
 # if __name__ == "__main__":

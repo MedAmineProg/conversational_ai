@@ -1,0 +1,85 @@
+/* A very basic dark theme for Swagger UI - you can find more comprehensive themes online */
+body {
+    background-color: #2e2e2e !important;
+    color: #f1f1f1 !important;
+}
+
+.swagger-ui .topbar {
+    background-color: #1c1c1c !important;
+}
+
+.swagger-ui .topbar .link {
+    color: #f1f1f1 !important;
+}
+
+.swagger-ui .info .title {
+    color: #f1f1f1 !important;
+}
+
+.swagger-ui .opblock-tag {
+    border-color: #555 !important;
+    color: #f1f1f1 !important;
+    background: #3a3a3a !important;
+}
+
+.swagger-ui .opblock {
+    background: #3a3a3a !important;
+    border-color: #555 !important;
+}
+
+.swagger-ui .opblock .opblock-summary-description {
+    color: #f1f1f1 !important;
+}
+
+.swagger-ui .opblock .opblock-summary-path {
+    color: #a1d7ff !important; /* Light blue for paths */
+}
+
+.swagger-ui .opblock-description-wrapper p, .swagger-ui .opblock-title_normal p {
+    color: #f1f1f1 !important;
+}
+
+.swagger-ui .response-col_status, .swagger-ui .response-col_links {
+    color: #f1f1f1 !important;
+}
+
+.swagger-ui table thead tr th {
+    background: #2e2e2e !important;
+    color: #f1f1f1 !important;
+    border-bottom: 1px solid #555 !important;
+}
+
+.swagger-ui .parameters-col_description p, .swagger-ui .parameters-col_description input {
+    color: #f1f1f1 !important;
+}
+
+.swagger-ui .parameter__name, .swagger-ui .parameter__type {
+    color: #f1f1f1 !important;
+}
+
+.swagger-ui .model, .swagger-ui .model .property.primitive {
+     color: #f1f1f1 !important;
+}
+
+.swagger-ui .model-toggle {
+    background: #444 !important;
+}
+
+.swagger-ui .btn {
+    border-color: #777 !important;
+    color: #f1f1f1 !important;
+}
+
+.swagger-ui .btn.try-out__btn {
+    background: #5cb85c !important; /* Green for 'Try it out' */
+    border-color: #4cae4c !important;
+    color: #fff !important;
+}
+
+.swagger-ui .btn.execute {
+    background: #007bff !important; /* Blue for 'Execute' */
+    border-color: #007bff !important;
+    color: #fff !important;
+}
+
+/* Add more specific selectors as needed */
