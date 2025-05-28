@@ -3,11 +3,25 @@
 # This file lists the Python packages required by the project.
 # Add project dependencies here.
 
-fastapi==0.104.1 # Or the latest version
-uvicorn[standard]==0.23.2 # For running the FastAPI server
-
-openai-whisper==20231117
+fastapi==0.104.1
+uvicorn==0.24.0.post1
+pydantic==2.5.2
+# For audio processing
+SpeechRecognition==3.10.0
+pyaudio==0.2.14 # If not already installed for microphone access
+gTTS==2.5.0
 pydub==0.25.1
+openai-whisper==20231117
+soundfile==0.12.1 # Added for STT byte processing
+pyttsx3==2.90
+# For environment variables (if using .env file)
+python-dotenv==1.0.0
+# For Twilio integration
+twilio
+soundfile
+# For database (SQLAlchemy and SQLite)
+SQLAlchemy==2.0.23
+alembic==1.12.1 # For database migrations (optional for now, but good practice)
 python-multipart==0.0.6 # For handling form data
 pyttsx3==2.90 # For Text-to-Speech
 

@@ -3,72 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voice Assistant</title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css"> 
+    <title>Voice Call Assistant</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container mt-5">
-        <div class="header text-center mb-4">
-            <h1>Voice Assistant</h1>
+    <h1>AI Call Assistant</h1>
+
+    <div class="container">
+        <div class="controls">
+            <label for="nameInput">Your Name (for Twilio Client Identity):</label>
+            <input type="text" id="nameInput" placeholder="e.g., agent_alice">
+            <button id="callButton">Call Agent / Start Call</button> <!-- Changed ID from callAgentButton -->
+            <button id="hangupButton" style="display:none;">Hang Up</button>
         </div>
+        <div id="callStatus">Call Status: Idle</div>
+        <div id="log"></div>
 
-        <div class="row">
-            <!-- Controls Column -->
-            <div class="col-md-4">
-                <div class="card controls-card mb-3">
-                    <div class="card-body">
-                        <h5 class="card-title">Controls</h5>
-                        <button id="recordButton" class="btn btn-primary btn-block mb-2">Start Recording</button> 
-                        <button id="stopButton" class="btn btn-danger btn-block mb-3" disabled>Stop Recording</button>
-                        
-                        <h6 class="card-subtitle mb-2 text-muted">Or Upload File:</h6>
-                        <div class="custom-file mb-2">
-                            <input type="file" class="custom-file-input" id="audioFileInput" accept="audio/*">
-                            <label class="custom-file-label" for="audioFileInput">Choose file...</label>
-                        </div>
-                        <button id="uploadButton" class="btn btn-secondary btn-block">Upload Audio File</button> 
-                    </div>
-                </div>
+        <hr>
 
-                <div class="card status-card">
-                    <div class="card-body">
-                        <h5 class="card-title">Status</h5>
-                        <div id="status" class="message-display">Waiting for action...</div>
-                        <audio id="audioPlayback" controls class="w-100 mt-2"></audio>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Chat Log Column -->
-            <div class="col-md-8">
-                <div class="card chat-interface-card">
-                    <div class="card-header">
-                        Conversation Log
-                    </div>
-                    <div class="card-body" id="chatLogContainer">
-                        <div id="chatLog">
-                            <!-- Messages will appear here -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <h2>Manual Audio Test (File Upload)</h2>
+        <input type="file" id="audioFileInput" accept="audio/*">
+        <button id="uploadButton">Upload and Process Audio</button>
+        <button id="recordButton">Record Audio</button> <!-- Example: if you also have a recordButton -->
+        <button id="stopButton" style="display:none;">Stop Recording</button> <!-- Added stopButton -->
+        <div id="responseText"></div>
+        <audio id="responseAudio" controls></audio>
     </div>
 
-    <button id="scrollToTopBtn" title="Go to top">&#8679;</button> <!-- Add this line -->
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Load Twilio Voice SDK locally -->
+    <script type="text/javascript" src="twilio.min.js"></script> <!-- Ensure this filename matches what you downloaded -->
     <script src="script.js"></script>
-    <script>
-        // Script to update custom file input label
-        document.getElementById('audioFileInput').addEventListener('change', function(e){
-            var fileName = e.target.files[0].name;
-            var nextSibling = e.target.nextElementSibling;
-            nextSibling.innerText = fileName;
-        });
-    </script>
+
 </body>
 </html>

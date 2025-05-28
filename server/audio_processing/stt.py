@@ -1,14 +1,21 @@
 import whisper
-import base64
-import tempfile
+import numpy as np
+import io
+import soundfile as sf # For reading audio bytes
+from fastapi import UploadFile # Though we'll receive bytes directly in WebSocket
 import os
+import tempfile
 from pydub import AudioSegment
+import asyncio
 
-# Load the Whisper model (e.g., "base", "small", "medium", "large")
-# Using "base" for a balance of speed and accuracy for development.
-# For higher accuracy, consider "small" or "medium", but they are slower and require more resources.
+# Load the Whisper model
 MODEL_SIZE = "base"
 model = None
+
+# Audio parameters expected by Whisper (typically)
+SAMPLE_RATE = 16000
+CHANNELS = 1
+SAMPLE_WIDTH = 2 # Bytes per sample (16-bit PCM)
 
 def load_model():
     global model
@@ -18,6 +25,60 @@ def load_model():
         print("Whisper model loaded.")
     return model
 
+async def transcribe_audio_bytes(audio_bytes: bytes) -> str:
+    """
+    Transcribes audio data provided as bytes using Whisper.
+    Assumes audio_bytes are in a format directly processable or easily convertible.
+    For this example, we'll assume it's raw PCM that needs to be formed into a WAV-like structure
+    or directly converted to the float32 numpy array Whisper expects.
+    """
+    loaded_model = load_model()
+    if not loaded_model:
+        raise Exception("Whisper model could not be loaded.")
+
+    transcribed_text = ""
+    try:
+        # Whisper expects a float32 numpy array. 
+        # The audio_bytes from WebSocket will likely be raw PCM (e.g., 16-bit integers).
+        # We need to convert these bytes to the format Whisper expects.
+        
+        # Method 1: Save to a temporary WAV file in memory and reload (simpler to implement initially)
+        # This adds some I/O overhead but leverages existing audio libraries well.
+        audio_segment = AudioSegment(data=audio_bytes, sample_width=SAMPLE_WIDTH, frame_rate=SAMPLE_RATE, channels=CHANNELS)
+        
+        # Create a temporary in-memory file for Whisper processing
+        with io.BytesIO() as wav_io:
+            audio_segment.export(wav_io, format="wav")
+            wav_io.seek(0) # Rewind to the beginning of the BytesIO object
+            
+            # Use soundfile to read the WAV data from BytesIO into a NumPy array
+            # This is more direct than writing to a disk tempfile for Whisper's transcribe method
+            # if it can take a file-like object or path.
+            # Whisper's transcribe method takes a file path or a NumPy array.
+            # Let's convert to NumPy array directly.
+            audio_np, samplerate = sf.read(wav_io, dtype='float32')
+
+        if samplerate != SAMPLE_RATE:
+            # Resample if necessary, though client should send at correct rate
+            # This is a more complex step, ideally client sends correct format
+            print(f"Warning: Audio sample rate {samplerate} differs from expected {SAMPLE_RATE}. Resampling not implemented here.")
+            # For simplicity, we'll proceed, but this could affect accuracy.
+
+        print(f"Transcribing audio chunk of length: {len(audio_np)/samplerate:.2f}s")
+        # Run transcription in a thread pool executor as it's CPU-bound
+        loop = asyncio.get_event_loop()
+        result = await loop.run_in_executor(None, loaded_model.transcribe, audio_np, fp16=False)
+        transcribed_text = result["text"]
+        print(f"Transcription chunk result: {transcribed_text}")
+
+        return transcribed_text.strip()
+
+    except Exception as e:
+        print(f"Error during streaming transcription: {e}")
+        # Depending on the error, you might want to return empty string or re-raise
+        return "" # Return empty on error to avoid breaking flow
+
+# Keep the old function for compatibility or other use cases if needed, or remove it.
 async def transcribe_audio_file(input_audio_file_path: str) -> str:
     """
     Transcribes an audio file (e.g., webm, wav, mp3) using Whisper.
@@ -43,6 +104,9 @@ async def transcribe_audio_file(input_audio_file_path: str) -> str:
         print(f"Attempting to convert {input_audio_file_path} to WAV at {wav_file_path_internal}")
         try:
             audio_segment = AudioSegment.from_file(input_audio_file_path) # pydub auto-detects format
+            # Ensure it's mono and correct sample rate for Whisper if possible with pydub
+            audio_segment = audio_segment.set_channels(CHANNELS)
+            audio_segment = audio_segment.set_frame_rate(SAMPLE_RATE)
             audio_segment.export(wav_file_path_internal, format="wav")
             print(f"Successfully converted {input_audio_file_path} to {wav_file_path_internal}")
         except Exception as e_conv:
@@ -50,7 +114,9 @@ async def transcribe_audio_file(input_audio_file_path: str) -> str:
             raise
 
         print(f"Transcribing audio file: {wav_file_path_internal}")
-        result = loaded_model.transcribe(wav_file_path_internal, fp16=False) # fp16=False if not using GPU or issues
+        # Run transcription in a thread pool executor
+        loop = asyncio.get_event_loop()
+        result = await loop.run_in_executor(None, loaded_model.transcribe, wav_file_path_internal, fp16=False)
         transcribed_text = result["text"]
         print(f"Transcription result: {transcribed_text}")
 
