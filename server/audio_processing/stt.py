@@ -7,6 +7,7 @@ import os
 import tempfile
 from pydub import AudioSegment
 import asyncio
+import functools # Add this import
 
 # Load the Whisper model
 MODEL_SIZE = "base"
@@ -67,7 +68,9 @@ async def transcribe_audio_bytes(audio_bytes: bytes) -> str:
         print(f"Transcribing audio chunk of length: {len(audio_np)/samplerate:.2f}s")
         # Run transcription in a thread pool executor as it's CPU-bound
         loop = asyncio.get_event_loop()
-        result = await loop.run_in_executor(None, loaded_model.transcribe, audio_np, fp16=False)
+        # Use functools.partial to correctly pass keyword arguments
+        transcribe_func = functools.partial(loaded_model.transcribe, audio_np, fp16=False)
+        result = await loop.run_in_executor(None, transcribe_func)
         transcribed_text = result["text"]
         print(f"Transcription chunk result: {transcribed_text}")
 
@@ -116,7 +119,9 @@ async def transcribe_audio_file(input_audio_file_path: str) -> str:
         print(f"Transcribing audio file: {wav_file_path_internal}")
         # Run transcription in a thread pool executor
         loop = asyncio.get_event_loop()
-        result = await loop.run_in_executor(None, loaded_model.transcribe, wav_file_path_internal, fp16=False)
+        # Use functools.partial to correctly pass keyword arguments
+        transcribe_func = functools.partial(loaded_model.transcribe, wav_file_path_internal, fp16=False)
+        result = await loop.run_in_executor(None, transcribe_func)
         transcribed_text = result["text"]
         print(f"Transcription result: {transcribed_text}")
 

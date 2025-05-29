@@ -1,8 +1,9 @@
 import pyttsx3
 import io
 import asyncio
-from fastapi.concurrency import run_in_threadpool # For older Python versions or direct FastAPI use
-# For Python 3.9+ you could also use: import asyncio
+from fastapi.concurrency import run_in_threadpool
+import tempfile # <--- ADD THIS IMPORT
+import os # os is used later, ensure it's imported if not already (it is in your _save_to_bytes_sync)
 
 engine = None
 
@@ -78,6 +79,7 @@ async def text_to_speech_file(text: str) -> str:
     if not tts_engine:
         raise Exception("TTS engine could not be initialized.")
 
+    temp_file_path = "" # Initialize to prevent reference before assignment in finally if error occurs early
     try:
         # Create a temporary file to save the speech output
         # Suffix is important for FastAPI's FileResponse to correctly set MIME type
