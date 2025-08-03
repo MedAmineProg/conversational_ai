@@ -103,13 +103,21 @@ app.add_middleware(
 # --- Define the path to the project root and public directory --- 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_DIR = PROJECT_ROOT / "public"
+CLIENT_DIR = PROJECT_ROOT / "client"
 
-# Mount the public directory to serve static files like your CSS
+# Mount static files for Swagger UI dark theme
 if PUBLIC_DIR.is_dir(): # Check if the directory actually exists before mounting
     app.mount("/public", StaticFiles(directory=PUBLIC_DIR), name="public")
     logger.info(f"Mounted static files from {PUBLIC_DIR}")
 else:
     logger.error(f"Public directory not found at {PUBLIC_DIR}. Static files for Swagger UI dark theme will not be served.")
+
+# Mount client static files
+if CLIENT_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=CLIENT_DIR), name="static")
+    logger.info(f"Mounted client static files from {CLIENT_DIR}")
+else:
+    logger.error(f"Client directory not found at {CLIENT_DIR}. Client files will not be served.")
 
 # Example of how you might serve custom Swagger UI CSS (more involved)
 # @app.get("/docs", include_in_schema=False)
@@ -130,18 +138,43 @@ async def startup_event():
 @app.get("/")
 async def read_root():
     logger.info("Root endpoint '/' accessed.")
-    return {"message": "Welcome to the Voice Assistant API"}
+    # Serve the main HTML file
+    html_file = CLIENT_DIR / "index.html"
+    if html_file.exists():
+        return FileResponse(html_file)
+    else:
+        logger.error(f"index.html not found at {html_file}")
+        return {"message": "Welcome to the Voice Assistant API - Client files not found"}
+
+@app.post("/")
+async def root_post_redirect(request: Request):
+    logger.warning("POST request received at root '/'. Redirecting to '/voice' endpoint.")
+    # Log the form data for debugging
+    form_data = await request.form()
+    logger.info(f"Form data received at root: {dict(form_data)}")
+    
+    # Create TwiML response that redirects to the correct endpoint
+    response = VoiceResponse()
+    response.redirect('/voice', method='POST')
+    
+    return PlainTextResponse(str(response), media_type="application/xml")
+
+class TokenRequest(BaseModel):
+    identity: Optional[str] = None
 
 @app.post("/token") # Or @app.get("/token") if you prefer
-async def get_twilio_token():
+async def get_twilio_token(request: Optional[TokenRequest] = None):
     if not all([TWILIO_ACCOUNT_SID, TWILIO_API_KEY_SID, TWILIO_API_KEY_SECRET, TWILIO_TWIML_APP_SID]):
         logger.error("Twilio credentials not configured on server.")
         raise HTTPException(status_code=500, detail="Twilio credentials not configured on server.")
 
+    # Use provided identity or default
+    client_identity = (request.identity if request and request.identity else CLIENT_IDENTITY) or "default_user"
+    
     try:
-        logger.info(f"Generating Twilio token for identity: {CLIENT_IDENTITY}")
+        logger.info(f"Generating Twilio token for identity: {client_identity}")
         # Create an Access Token
-        token = AccessToken(TWILIO_ACCOUNT_SID, TWILIO_API_KEY_SID, TWILIO_API_KEY_SECRET, identity=CLIENT_IDENTITY)
+        token = AccessToken(TWILIO_ACCOUNT_SID, TWILIO_API_KEY_SID, TWILIO_API_KEY_SECRET, identity=client_identity)
 
         # Create a Voice grant for this token
         voice_grant = VoiceGrant(
@@ -251,26 +284,18 @@ async def handle_reply(request_data: ReplyRequest):
 # ... rest of the /reply endpoint logic ...
 
 
-@app.post("/token")
-async def token():
-    try:
-        identity = "voice_assistant_user" # Or generate dynamically
-        token = AccessToken(TWILIO_ACCOUNT_SID, TWILIO_API_KEY_SID, TWILIO_API_KEY_SECRET, identity=identity)
-        voice_grant = VoiceGrant(
-            outgoing_application_sid=TWIML_APP_SID,
-            incoming_allow=True # Allows incoming calls if you configure a number for this identity
-        )
-        token.add_grant(voice_grant)
-        return {"token": token.to_jwt()}
-    except Exception as e:
-        print(f"Error generating token: {e}")
-        raise HTTPException(status_code=500, detail=f"Could not generate token: {str(e)}")
+# Duplicate token endpoint removed - using the first one with better error handling
 
 # This is a basic TwiML response for outbound calls initiated by the client SDK.
 # It tells Twilio what to do when the client calls out via the TwiML App.
 # You'll likely want to make this more dynamic based on the 'To' parameter.
 @app.post("/voice") # This path should match your TwiML App's Voice Request URL
-async def voice(request_form: Request): # FastAPI will parse form data if sent by Twilio
+async def handle_voice(request_form: Request): # FastAPI will parse form data if sent by Twilio
+    logger.info(f"=== VOICE ENDPOINT HIT ===")
+    logger.info(f"Request method: {request_form.method}")
+    logger.info(f"Request URL: {request_form.url}")
+    logger.info(f"Request headers: {dict(request_form.headers)}")
+    
     form_data = await request_form.form()
     logger.info(f"TwiML /voice endpoint called. Form data: {form_data}")
     response = VoiceResponse()
@@ -280,8 +305,27 @@ async def voice(request_form: Request): # FastAPI will parse form data if sent b
     # You can use it to Dial a number or another client.
     to_target = form_data.get("To")
 
-    if to_target:
-        logger.info(f"TwiML /voice: Dialing target: {to_target}")
+    if to_target and to_target == "client:assistant":
+        logger.info(f"TwiML /voice: Connecting to call assistant for target: {to_target}")
+        # For the call assistant, we want to establish a call that can handle audio
+        response.say("Hello! You are now connected to the Call Assistant. Please speak your request.")
+        # Add a pause to allow the greeting to play
+        response.pause(length=1)
+        # Record the caller's speech for processing
+        # Get the host from the request to build the full URL
+        host = request_form.headers.get("host", "localhost:8000")
+        protocol = "https" if "ngrok" in host else "http"
+        recording_url = f"{protocol}://{host}/voice/recording"
+        
+        response.record(
+            action=recording_url,  # Full URL for the recording endpoint
+            method="POST",
+            max_length=30,  # Maximum recording length in seconds
+            finish_on_key="#",  # Allow caller to finish with #
+            play_beep=True
+        )
+    elif to_target:
+        logger.info(f"TwiML /voice: Dialing external target: {to_target}")
         dial = Dial(caller_id=os.environ.get("TWILIO_CALLER_ID")) # Optional: Your Twilio Number as Caller ID
         # Check if it's a client or a number
         if to_target.startswith("client:"):
@@ -290,9 +334,107 @@ async def voice(request_form: Request): # FastAPI will parse form data if sent b
             dial.number(to_target)
         response.append(dial)
     else:
-        logger.warning("TwiML /voice: No 'To' parameter found. Playing a message.")
-        response.say("No destination was specified for the call. Please check your client configuration.")
+        logger.info("TwiML /voice: Direct phone call detected. Connecting to call assistant.")
+        # For direct phone calls to the Twilio number, connect to the call assistant
+        response.say("Hello! You are now connected to the Call Assistant. Please speak your request.")
+        # Add a pause to allow the greeting to play
+        response.pause(length=1)
+        # Record the caller's speech for processing
+        # Get the host from the request to build the full URL
+        host = request_form.headers.get("host", "localhost:8000")
+        protocol = "https" if "ngrok" in host else "http"
+        recording_url = f"{protocol}://{host}/voice/recording"
+        
+        response.record(
+            action=recording_url,  # Full URL for the recording endpoint
+            method="POST",
+            max_length=30,  # Maximum recording length in seconds
+            finish_on_key="#",  # Allow caller to finish with #
+            play_beep=True
+        )
 
+    return PlainTextResponse(str(response), media_type='application/xml')
+
+
+@app.post("/voice/recording")
+async def handle_voice_recording(request: Request):
+    """Handle recorded audio from Twilio voice calls"""
+    logger.info(f"=== VOICE RECORDING ENDPOINT HIT ===")
+    logger.info(f"Request method: {request.method}")
+    logger.info(f"Request URL: {request.url}")
+    logger.info(f"Request headers: {dict(request.headers)}")
+    
+    form_data = await request.form()
+    logger.info(f"Voice recording endpoint called. Form data keys: {list(form_data.keys())}")
+    logger.info(f"Full form data: {dict(form_data)}")
+    
+    recording_url = form_data.get("RecordingUrl")
+    call_sid = form_data.get("CallSid")
+    
+    response = VoiceResponse()
+    
+    if recording_url:
+        logger.info(f"Processing recording from call {call_sid}: {recording_url}")
+        try:
+            # Download and process the recording with authentication
+            import requests
+            from requests.auth import HTTPBasicAuth
+            
+            # Use Account SID and Auth Token for authentication
+            # If Auth Token is not available, use API Key credentials
+            if os.environ.get("TWILIO_AUTH_TOKEN"):
+                auth = HTTPBasicAuth(TWILIO_ACCOUNT_SID, os.environ.get("TWILIO_AUTH_TOKEN"))
+            else:
+                # Use API Key credentials as fallback
+                auth = HTTPBasicAuth(TWILIO_API_KEY_SID, TWILIO_API_KEY_SECRET)
+            
+            audio_response = requests.get(recording_url, auth=auth)
+            logger.info(f"Recording download status: {audio_response.status_code}")
+            
+            if audio_response.status_code == 200:
+                # Process the audio with STT
+                transcribed_text = await transcribe_audio_bytes(audio_response.content)
+                logger.info(f"Transcribed text: {transcribed_text}")
+                
+                # Process with NLU
+                intent, entities, confidence = intent_classifier.classify_intent_and_extract_entities(transcribed_text)
+                logger.info(f"Intent: {intent}, Entities: {entities}, Confidence: {confidence}")
+                
+                # Generate response
+                staff_is_available = db_ops.get_staff_availability()
+                response_text = await reply_generator.generate_response_text(
+                    intent=intent,
+                    user_text=transcribed_text,
+                    entities=entities,
+                    staff_available=staff_is_available
+                )
+                logger.info(f"Generated response: {response_text}")
+                
+                # Log the call
+                db_ops.log_call(
+                    client_intent=intent,
+                    staff_available=staff_is_available,
+                    response_given=response_text
+                )
+                
+                # Speak the response back to the caller
+                response.say(response_text)
+                response.pause(length=1)
+                response.say("Thank you for calling. Have a great day!")
+                
+            else:
+                logger.error(f"Failed to download recording: {audio_response.status_code}")
+                response.say("I'm sorry, there was an issue processing your request. Please try again.")
+                
+        except Exception as e:
+            logger.error(f"Error processing voice recording: {e}")
+            logger.error(f"Error type: {type(e).__name__}")
+            logger.error(f"Error traceback: {traceback.format_exc()}")
+            response.say("I'm sorry, there was an error processing your request. Please try again.")
+    else:
+        logger.warning("No recording URL provided")
+        response.say("I'm sorry, no recording was received. Please try again.")
+    
     return PlainTextResponse(str(response), media_type='application/xml')
 
 
@@ -361,99 +503,7 @@ async def websocket_audio_endpoint(websocket: WebSocket):
         logger.info("WebSocket connection closed.")
 
 
-@app.post("/stt/", response_model=STTResponse)
-async def speech_to_text(audio_file: UploadFile = File(...)):
-    temp_file_path = None
-    try:
-        logger.info(f"Received audio file for STT: {audio_file.filename}")
-        
-        with tempfile.NamedTemporaryFile(delete=False, suffix=os.path.splitext(audio_file.filename)[1] or '.webm') as tmp_upload:
-            content = await audio_file.read()
-            tmp_upload.write(content)
-            temp_file_path = tmp_upload.name
-        
-        logger.info(f"Audio file saved temporarily to {temp_file_path}")
-        logger.info("Sending audio file path to STT service...")
-        transcribed_text = await stt.transcribe_audio_file(temp_file_path)
-        logger.info(f"STT result: {transcribed_text}")
-        return STTResponse(transcribed_text=transcribed_text)
-    
-    except Exception as e:
-        logger.error(f"Error in STT endpoint: {e}", exc_info=True)
-        raise HTTPException(status_code=500, detail=f"Error during speech-to-text processing: {str(e)}")
-    finally:
-        if temp_file_path and os.path.exists(temp_file_path):
-            try:
-                os.remove(temp_file_path)
-                logger.info(f"Cleaned up temp STT file: {temp_file_path}")
-            except Exception as e_clean:
-                logger.error(f"Error cleaning up temp STT file {temp_file_path}: {e_clean}")
-
-@app.post("/nlu/", response_model=NLUResponse)
-async def natural_language_understanding(request: NLURequest):
-    try:
-        logger.info(f"NLU request for text: '{request.text}'")
-        intent, entities, confidence = intent_classifier.classify_intent_and_extract_entities(request.text)
-        logger.info(f"NLU result - Intent: {intent}, Entities: {entities}, Confidence: {confidence}")
-        return NLUResponse(text=request.text, intent=intent, entities=entities, confidence=confidence)
-    except Exception as e:
-        logger.error(f"Error in NLU endpoint: {e}", exc_info=True)
-        raise HTTPException(status_code=500, detail=f"Error during NLU processing: {str(e)}")
-
-@app.post("/tts/", response_class=FileResponse)
-async def text_to_speech_endpoint(request: TextToSpeechRequest):
-    temp_audio_file_path = None
-    try:
-        logger.info(f"TTS request for text: '{request.text}'")
-        temp_audio_file_path = await tts.text_to_speech_file(request.text)
-        if not temp_audio_file_path or not os.path.exists(temp_audio_file_path):
-            logger.error("TTS service failed to generate audio file.")
-            raise HTTPException(status_code=500, detail="TTS failed to generate audio file.")
-        
-        logger.info(f"TTS audio generated: {temp_audio_file_path}")
-        return FileResponse(path=temp_audio_file_path, media_type='audio/wav', filename="speech.wav")
-    except Exception as e:
-        logger.error(f"Error in TTS endpoint: {e}", exc_info=True)
-        if temp_audio_file_path and os.path.exists(temp_audio_file_path):
-            try: os.remove(temp_audio_file_path) 
-            except Exception as e_clean: logger.error(f"Error cleaning TTS temp file {temp_audio_file_path}: {e_clean}")
-        raise HTTPException(status_code=500, detail=f"Error during text-to-speech processing: {str(e)}")
-
-@app.post("/reply/", response_model=ReplyResponse)
-async def handle_reply(request_data: ReplyRequest):
-    try:
-        logger.info(f"Reply request: Intent='{request_data.intent}', User Text='{request_data.user_text}', Entities='{request_data.entities}'")
-        staff_is_available = db_ops.get_staff_availability()
-        logger.info(f"Staff availability: {staff_is_available}")
-        
-        response_text = await reply_generator.generate_response_text(
-            intent=request_data.intent,
-            user_text=request_data.user_text,
-            entities=request_data.entities,
-            staff_available=staff_is_available
-        )
-        logger.info(f"Generated reply: '{response_text}'")
-        
-        db_ops.log_call(
-            client_intent=request_data.intent,
-            staff_available=staff_is_available,
-            response_given=response_text,
-            # audio_file_path=None # Optional: path to recorded audio if saved
-        )
-        logger.info("Call logged to database.")
-        return ReplyResponse(reply_text=response_text)
-    except Exception as e:
-        logger.error(f"Error in Reply endpoint: {e}", exc_info=True)
-        raise HTTPException(status_code=500, detail=f"Error generating reply: {str(e)}")
-
-# Ensure Pydantic models used in endpoints are all defined, e.g. STTResponse
-# If STTResponse was meant to be: class STTResponse(BaseModel): transcribed_text: str
-# Make sure it's defined before its first use in @app.post("/stt/", response_model=STTResponse)
-
-# Example: If client/script.js sends the output of /nlu to /reply, then /reply should expect NLUResponse:
-# @app.post("/reply/", response_model=ReplyResponse)
-# async def handle_reply(nlu_data: NLUResponse): # This matches client/script.js logic
-# ... rest of the /reply endpoint logic ...
+# Duplicate endpoints removed - using the original definitions above
 
 
 if __name__ == "__main__":

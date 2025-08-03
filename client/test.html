@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twilio Test</title>
+</head>
+<body>
+    <h1>Twilio Device Test</h1>
+    <div id="status">Initializing...</div>
+    <div id="log"></div>
+    
+    <script src="/static/twilio.min.js"></script>
+    <script>
+        function log(message) {
+            console.log(message);
+            const logDiv = document.getElementById('log');
+            logDiv.innerHTML += '<div>' + new Date().toLocaleTimeString() + ': ' + message + '</div>';
+        }
+        
+        function updateStatus(status) {
+            document.getElementById('status').textContent = status;
+            log('Status: ' + status);
+        }
+        
+        async function testTwilio() {
+            try {
+                log('Starting Twilio test...');
+                
+                // Check if Twilio SDK is loaded
+                if (typeof Twilio === 'undefined') {
+                    log('ERROR: Twilio SDK not loaded!');
+                    updateStatus('Error: Twilio SDK not loaded');
+                    return;
+                }
+                log('Twilio SDK loaded successfully');
+                
+                // Fetch token
+                log('Fetching token...');
+                const response = await fetch('/token', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ identity: 'test_user' })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch token: ' + response.status);
+                }
+                
+                const data = await response.json();
+                log('Token received: ' + data.token.substring(0, 50) + '...');
+                
+                // Create device
+                log('Creating Twilio Device...');
+                const device = new Twilio.Device(data.token, { logLevel: 1 });
+                
+                device.on('ready', function() {
+                    log('Device ready!');
+                    updateStatus('Ready');
+                });
+                
+                device.on('error', function(error) {
+                    log('Device error: ' + error.message);
+                    updateStatus('Error: ' + error.message);
+                });
+                
+                log('Registering device...');
+                device.register();
+                log('Registration initiated');
+                
+            } catch (error) {
+                log('Error: ' + error.message);
+                updateStatus('Error: ' + error.message);
+            }
+        }
+        
+        // Start test when page loads
+        window.addEventListener('load', testTwilio);
+    </script>
+</body>
+</html>

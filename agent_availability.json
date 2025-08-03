@@ -1,0 +1,201 @@
+[
+    {
+        "name": "Catherine Torres",
+        "working_hours": "9 AM - 7 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Troy Torres",
+        "working_hours": "10 AM - 4 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Paige Johnson",
+        "working_hours": "7 AM - 3 PM",
+        "availability_days": [
+            "Monday",
+            "Wednesday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Colleen Paul",
+        "working_hours": "8 AM - 6 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Michael Jones",
+        "working_hours": "9 AM - 6 PM",
+        "availability_days": [
+            "Monday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Mark Peterson",
+        "working_hours": "9 AM - 6 PM",
+        "availability_days": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+        ]
+    },
+    {
+        "name": "Lawrence Adams",
+        "working_hours": "9 AM - 6 PM",
+        "availability_days": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Valerie Rose",
+        "working_hours": "8 AM - 7 PM",
+        "availability_days": [
+            "Tuesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "April Anderson",
+        "working_hours": "9 AM - 7 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "David Brooks",
+        "working_hours": "10 AM - 7 PM",
+        "availability_days": [
+            "Tuesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Kristina Mercado",
+        "working_hours": "8 AM - 6 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Dakota Martinez",
+        "working_hours": "10 AM - 4 PM",
+        "availability_days": [
+            "Monday",
+            "Wednesday",
+            "Thursday"
+        ]
+    },
+    {
+        "name": "Michelle Zavala",
+        "working_hours": "10 AM - 4 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Christopher Rodriguez",
+        "working_hours": "9 AM - 3 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Janet Page",
+        "working_hours": "9 AM - 4 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Erica Wilson",
+        "working_hours": "7 AM - 7 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Michael Brooks",
+        "working_hours": "10 AM - 7 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Dr. Robert Wallace",
+        "working_hours": "8 AM - 4 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "name": "Frank Abbott",
+        "working_hours": "7 AM - 5 PM",
+        "availability_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+        ]
+    },
+    {
+        "name": "Jonathan Elliott",
+        "working_hours": "8 AM - 6 PM",
+        "availability_days": [
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ]
+    }
+]

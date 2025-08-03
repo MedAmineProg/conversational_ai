@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <h1>AI Call Assistant</h1>
@@ -16,8 +16,8 @@
         <div class="controls">
             <label for="nameInput">Your Name (for Twilio Client Identity):</label>
             <input type="text" id="nameInput" placeholder="e.g., agent_alice">
-            <button id="callButton">Call Agent / Start Call</button> <!-- Changed ID from callAgentButton -->
-            <button id="hangupButton" style="display:none;">Hang Up</button>
+            <button id="callAgentButton">Call Agent / Start Call</button>
+            <button id="hangupButton" disabled>Hang Up</button>
         </div>
         <div id="callStatus">Call Status: Idle</div>
         <div id="log"></div>
@@ -34,8 +34,8 @@
     </div>
 
     <!-- Load Twilio Voice SDK locally -->
-    <script type="text/javascript" src="twilio.min.js"></script> <!-- Ensure this filename matches what you downloaded -->
-    <script src="script.js"></script>
+    <script type="text/javascript" src="/static/twilio.min.js"></script> <!-- Ensure this filename matches what you downloaded -->
+    <script src="/static/script.js?v=2.1"></script>
 
 </body>
 </html>

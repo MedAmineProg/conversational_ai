@@ -1,4 +1,6 @@
 // --- DOM ELEMENT GETTERS (Declare all at the top) ---
+console.log('Script.js loaded - version 1.8');
+appendMessageToChatLog = appendMessageToChatLog || function(msg, type) { console.log(`[${type}] ${msg}`); };
 const audioPlayback = document.getElementById('audioPlayback');
 const statusDiv = document.getElementById('status');
 const audioFileInput = document.getElementById('audioFileInput');
@@ -67,7 +69,7 @@ async function sendAudioDataToServer(audioData, fileName) {
 
     try {
         // 1. STT Call
-        const sttResponseFetch = await fetch('http://127.0.0.1:8000/stt/', {
+        const sttResponseFetch = await fetch('/stt/', {
             method: 'POST',
             body: formData
         });
@@ -80,7 +82,7 @@ async function sendAudioDataToServer(audioData, fileName) {
         if (statusDiv) statusDiv.textContent = 'Transcription received. Understanding intent...';
 
         // 2. NLU Call
-        const nluResponseFetch = await fetch('http://127.0.0.1:8000/nlu/', {
+        const nluResponseFetch = await fetch('/nlu/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ text: sttResult.transcribed_text })
@@ -94,7 +96,7 @@ async function sendAudioDataToServer(audioData, fileName) {
         if (statusDiv) statusDiv.textContent = 'Intent understood. Generating reply...';
 
         // 3. Reply Call
-        const replyResponseFetch = await fetch('http://127.0.0.1:8000/reply/', {
+        const replyResponseFetch = await fetch('/reply/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -112,7 +114,7 @@ async function sendAudioDataToServer(audioData, fileName) {
         if (statusDiv) statusDiv.textContent = 'Reply received. Generating audio...';
 
         // 4. TTS Call
-        const ttsResponseFetch = await fetch('http://127.0.0.1:8000/tts/', {
+        const ttsResponseFetch = await fetch('/tts/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ text: replyResult.reply_text })
@@ -158,23 +160,53 @@ async function sendAudioDataToServer(audioData, fileName) {
 }
 
 async function initializeTwilioDevice() {
+    console.log('Starting Twilio Device initialization...');
     appendMessageToChatLog('[Initializing Twilio Device...]', 'system');
     if (callStatusDiv) callStatusDiv.textContent = 'Initializing...';
+    
+    // Check if Twilio SDK is loaded
+    if (typeof Twilio === 'undefined') {
+        const errorMsg = 'Twilio SDK not loaded';
+        console.error(errorMsg);
+        appendMessageToChatLog(`[Error: ${errorMsg}]`, 'system');
+        if (callStatusDiv) callStatusDiv.textContent = `Error: ${errorMsg}`;
+        return;
+    }
+    
+    appendMessageToChatLog('[Twilio SDK loaded successfully]', 'system');
+    
     try {
-        const response = await fetch('http://127.0.0.1:8000/token', { method: 'POST' });
+        console.log('Fetching Twilio token...');
+        appendMessageToChatLog('[Fetching Twilio token...]', 'system');
+        
+        // Get user identity from input field
+        const userIdentity = nameInput ? nameInput.value.trim() : '';
+        const requestBody = userIdentity ? { identity: userIdentity } : {};
+        
+        const response = await fetch('/token', { 
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(requestBody)
+        });
         if (!response.ok) {
             const errorData = await response.json().catch(() => ({ detail: response.statusText }));
             throw new Error(`Failed to get Twilio token: ${errorData.detail || response.statusText}`);
         }
         const data = await response.json();
         const token = data.token;
+        console.log('Token received, creating Twilio Device...');
+        appendMessageToChatLog('[Token received, creating device...]', 'system');
 
         twilioDevice = new Twilio.Device(token, {
             logLevel: 1,
         });
+        console.log('Twilio Device created, setting up event handlers...');
+        appendMessageToChatLog('[Device created, setting up handlers...]', 'system');
 
-        twilioDevice.on("ready", function(device) {
-            appendMessageToChatLog('[Twilio Device Ready]', 'system');
+        twilioDevice.on("registered", function(device) {
+            appendMessageToChatLog('[Twilio Device Registered and Ready]', 'system');
             if (callStatusDiv) callStatusDiv.textContent = 'Ready to call';
             if (callAgentButton) callAgentButton.disabled = false;
         });
@@ -188,21 +220,41 @@ async function initializeTwilioDevice() {
 
         twilioDevice.on("connect", function(connection) {
             activeConnection = connection;
-            appendMessageToChatLog('[Call Connected]', 'system');
-            if (callStatusDiv) callStatusDiv.textContent = 'Call Connected';
+            const timestamp = new Date().toLocaleTimeString();
+            appendMessageToChatLog(`[Call Started at ${timestamp}]`, 'system');
+            updateCallStatus('Call Active - Connected');
             if (callAgentButton) callAgentButton.disabled = true;
             if (hangupButton) hangupButton.disabled = false;
+            
+            console.log('Call connected successfully');
         });
 
         twilioDevice.on("disconnect", function(connection) {
             activeConnection = null;
-            appendMessageToChatLog('[Call Disconnected]', 'system');
-            if (callStatusDiv) callStatusDiv.textContent = 'Call Disconnected. Ready for new call.';
+            const timestamp = new Date().toLocaleTimeString();
+            appendMessageToChatLog(`[Call Ended at ${timestamp}]`, 'system');
+            updateCallStatus('Call Ended - Ready for new call');
             if (callAgentButton) callAgentButton.disabled = false;
             if (hangupButton) hangupButton.disabled = true;
+            
+            // Log call duration if available
+            if (connection && connection.status() === 'closed') {
+                console.log('Call connection closed properly');
+            }
         });
 
+        console.log('Registering Twilio Device...');
+        appendMessageToChatLog('[Registering device...]', 'system');
         twilioDevice.register();
+        console.log('Twilio Device registration initiated');
+        appendMessageToChatLog('[Registration call completed, waiting for registered event...]', 'system');
+        
+        // Add a timeout to detect if registered event never fires
+        setTimeout(() => {
+            if (callAgentButton && callAgentButton.disabled) {
+                appendMessageToChatLog('[Warning: Device registered event not received after 10 seconds]', 'system');
+            }
+        }, 10000);
 
     } catch (error) {
         console.error('Error initializing Twilio Device:', error);
@@ -222,6 +274,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (callButton) {
         callButton.addEventListener('click', makeCall);
+    }
+
+    if (hangupButton) {
+        hangupButton.addEventListener('click', hangupCall);
+    }
+
+    if (callAgentButton) {
+        callAgentButton.addEventListener('click', makeCall);
     }
 
     // Initialize Twilio Device
@@ -254,9 +314,9 @@ async function makeCall() {
         return;
     }
 
-    // Optional: You might want to pass parameters to your backend TwiML app
-    // For example, the number to call or client identity if not handled by the token server
-    const params = {}; // Add any parameters Twilio Voice `connect` might need, e.g., { To: 'client_name_or_number' }
+    // Pass the destination for the call to the TwiML endpoint
+    // Using 'client:assistant' to connect to the call assistant
+    const params = { To: 'client:assistant' }; // This tells the TwiML endpoint where to route the call
 
     try {
         appendMessageToChatLog('[Attempting to connect call...]', 'system');
@@ -268,5 +328,26 @@ async function makeCall() {
         updateCallStatus(`Call Error: ${error.message}`);
         if (callAgentButton) callAgentButton.disabled = false; // Re-enable call button on failure
         if (hangupButton) hangupButton.disabled = true;
+    }
+}
+
+function hangupCall() {
+    console.log('hangupCall function initiated');
+    
+    if (activeConnection) {
+        try {
+            appendMessageToChatLog('[Hanging up call...]', 'system');
+            updateCallStatus('Hanging up...');
+            activeConnection.disconnect();
+            // The 'disconnect' event handler will update the UI
+        } catch (error) {
+            console.error('Error hanging up call:', error);
+            appendMessageToChatLog(`[Hangup Error: ${error.message}]`, 'system');
+            updateCallStatus(`Hangup Error: ${error.message}`);
+        }
+    } else {
+        appendMessageToChatLog('[No active call to hang up]', 'system');
+        updateCallStatus('No active call');
+        console.log('No active connection to hang up');
     }
 }
