@@ -15,12 +15,12 @@ from twilio.twiml.voice_response import VoiceResponse, Dial
 
 # Import your custom modules
 # Use the new byte-streaming functions
-from .audio_processing.stt import transcribe_audio_bytes, transcribe_audio_file, load_model as load_stt_model 
-from .nlu import intent_classifier
+from audio_processing.stt import transcribe_audio_bytes, transcribe_audio_file, load_model as load_stt_model 
+from nlu import enhanced_intent_classifier as intent_classifier
 # Use the new byte-streaming functions
-from .audio_processing.tts import text_to_speech_bytes, text_to_speech_file, initialize_tts_engine
-from .core import reply_generator
-from .database import operations as db_ops
+from audio_processing.tts import text_to_speech_bytes, text_to_speech_file, initialize_tts_engine
+from core import reply_generator
+from database import operations as db_ops
 
 from pydantic import BaseModel
 from fastapi.openapi.docs import get_swagger_ui_html
