@@ -11,7 +11,7 @@ twilio
 requests
 pydub
 SpeechRecognition
-openai-whisper
+openai-whisper>=20231117
 librosa
 TTS
 spacy

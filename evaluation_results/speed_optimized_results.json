@@ -1,0 +1,78 @@
+{
+  "evaluation_results": {
+    "Improved Rule-Based": {
+      "accuracy": 0.78,
+      "fuzzy_accuracy": 0.78,
+      "confidence_avg": 0.9233982481881645,
+      "total_predictions": 50,
+      "error_rate": 0.22,
+      "speed_metrics": {
+        "total_time": 0.001532099999167258,
+        "avg_time_per_prediction": 2.283600017108256e-05,
+        "predictions_per_second": 43790.505890182525,
+        "memory_usage_mb": 50.0
+      }
+    },
+    "Hybrid NLU": {
+      "accuracy": 0.78,
+      "fuzzy_accuracy": 0.78,
+      "confidence_avg": 0.9249053125523716,
+      "total_predictions": 50,
+      "error_rate": 0.22,
+      "speed_metrics": {
+        "total_time": 3.613366599998699,
+        "avg_time_per_prediction": 0.020752262000096378,
+        "predictions_per_second": 48.18751806407204,
+        "memory_usage_mb": 50.0
+      }
+    },
+    "LLM Simulated": {
+      "accuracy": 0.78,
+      "fuzzy_accuracy": 0.78,
+      "confidence_avg": 0.9276818077658416,
+      "total_predictions": 50,
+      "error_rate": 0.22,
+      "speed_metrics": {
+        "total_time": 0.0017477999990660464,
+        "avg_time_per_prediction": 2.6419999958307017e-05,
+        "predictions_per_second": 37850.11361007131,
+        "memory_usage_mb": 50.0
+      }
+    },
+    "Ensemble": {
+      "accuracy": 0.8,
+      "fuzzy_accuracy": 0.8,
+      "confidence_avg": 0.9323695939253879,
+      "total_predictions": 50,
+      "error_rate": 0.2,
+      "speed_metrics": {
+        "total_time": 4.065410700000939,
+        "avg_time_per_prediction": 0.025639393999881577,
+        "predictions_per_second": 39.00248188411235,
+        "memory_usage_mb": 50.0
+      }
+    }
+  },
+  "speed_benchmark": {
+    "Improved Rule-Based": {
+      "predictions_per_second": 33861.80323914895,
+      "avg_time_per_prediction": 2.953179997348343e-05,
+      "total_time": 0.014765899986741715
+    },
+    "Hybrid NLU": {
+      "predictions_per_second": 33661.4199334771,
+      "avg_time_per_prediction": 2.9707600035180802e-05,
+      "total_time": 0.014853800017590402
+    },
+    "LLM Simulated": {
+      "predictions_per_second": 32992.4117788497,
+      "avg_time_per_prediction": 3.0309999969176714e-05,
+      "total_time": 0.015154999984588358
+    },
+    "Ensemble": {
+      "predictions_per_second": 10637.709404072075,
+      "avg_time_per_prediction": 9.400519999326207e-05,
+      "total_time": 0.047002599996631034
+    }
+  }
+}

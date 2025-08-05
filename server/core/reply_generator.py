@@ -1,20 +1,30 @@
 # server/core/reply_generator.py
 
-# Define intents (can be imported from nlu.intent_classifier if kept consistent)
+# Enhanced NLU Intent Labels (updated to match the new system)
+# Legacy intents (for backward compatibility)
 INTENT_LEAVE_MESSAGE = "leave_message"
 INTENT_ASK_HOURS = "ask_hours"
 INTENT_SPEAK_TO_AGENT = "speak_to_agent"
 INTENT_OTHER_REQUEST = "other_request"
-INTENT_GREETING = "greeting" # New intent
-INTENT_GOODBYE = "goodbye"   # New intent
-INTENT_THANK_YOU = "thank_you" # New intent
-INTENT_GENERAL_INQUIRY = "general_inquiry" # For knowledge base
-INTENT_PRODUCT_INQUIRY = "product_inquiry" # For knowledge base
-INTENT_UNCLEAR_REQUEST = "unclear_request" # For poor audio quality or unclear speech
-INTENT_COMPLAINT = "complaint" # For customer complaints
-INTENT_APPOINTMENT = "appointment" # For scheduling appointments
-INTENT_PRICING = "pricing" # For pricing inquiries
-INTENT_LOCATION = "location" # For location/address inquiries
+INTENT_GREETING = "greeting"
+INTENT_GOODBYE = "goodbye"
+INTENT_THANK_YOU = "thank_you"
+INTENT_GENERAL_INQUIRY = "general_inquiry"
+INTENT_PRODUCT_INQUIRY = "product_inquiry"
+INTENT_UNCLEAR_REQUEST = "unclear_request"
+INTENT_COMPLAINT = "complaint"
+INTENT_APPOINTMENT = "appointment"
+INTENT_PRICING = "pricing"
+INTENT_LOCATION = "location"
+
+# Enhanced NLU Intent Labels (new system)
+INTENT_AGENT_AVAILABILITY = "agent_availability"
+INTENT_APPOINTMENT_BOOKING = "appointment_booking"
+INTENT_MESSAGE_TAKING = "message_taking"
+INTENT_INFORMATION_REQUEST = "information_request"
+INTENT_TRANSFER_REQUEST = "transfer_request"
+INTENT_TECHNICAL_SUPPORT = "technical_support"
+INTENT_EMERGENCY = "emergency"
 
 # Import database components
 import sys
@@ -28,23 +38,84 @@ if project_root not in sys.path:
 from database.db_setup import get_session, KnowledgeBase # Assuming db_setup.py is in a 'database' directory at project root
 from sqlalchemy import or_
 
-# Response templates or logic based on intent
-# These can be simple strings, or more complex functions that might use entities later
+# Intent mapping for backward compatibility and enhanced NLU integration
+class IntentMapper:
+    """Maps between legacy intents and enhanced NLU intents for backward compatibility."""
+    
+    # Mapping from enhanced NLU intents to legacy intents
+    ENHANCED_TO_LEGACY = {
+        INTENT_AGENT_AVAILABILITY: INTENT_SPEAK_TO_AGENT,
+        INTENT_APPOINTMENT_BOOKING: INTENT_APPOINTMENT,
+        INTENT_MESSAGE_TAKING: INTENT_LEAVE_MESSAGE,
+        INTENT_INFORMATION_REQUEST: INTENT_GENERAL_INQUIRY,
+        INTENT_TRANSFER_REQUEST: INTENT_SPEAK_TO_AGENT,
+        INTENT_TECHNICAL_SUPPORT: INTENT_OTHER_REQUEST,
+        INTENT_EMERGENCY: INTENT_SPEAK_TO_AGENT
+    }
+    
+    # Mapping from legacy intents to enhanced NLU intents
+    LEGACY_TO_ENHANCED = {
+        INTENT_SPEAK_TO_AGENT: INTENT_AGENT_AVAILABILITY,
+        INTENT_APPOINTMENT: INTENT_APPOINTMENT_BOOKING,
+        INTENT_LEAVE_MESSAGE: INTENT_MESSAGE_TAKING,
+        INTENT_GENERAL_INQUIRY: INTENT_INFORMATION_REQUEST,
+        INTENT_OTHER_REQUEST: INTENT_INFORMATION_REQUEST
+    }
+    
+    @classmethod
+    def normalize_intent(cls, intent: str) -> str:
+        """Normalize intent to ensure compatibility between systems."""
+        # If it's already a known intent, return as-is
+        if intent in RESPONSE_TEMPLATES:
+            return intent
+        
+        # Try to map from enhanced to legacy
+        if intent in cls.ENHANCED_TO_LEGACY:
+            return cls.ENHANCED_TO_LEGACY[intent]
+        
+        # Try to map from legacy to enhanced
+        if intent in cls.LEGACY_TO_ENHANCED:
+            return cls.LEGACY_TO_ENHANCED[intent]
+        
+        # Return original if no mapping found
+        return intent
+    
+    @classmethod
+    def get_enhanced_intent(cls, intent: str) -> str:
+        """Get the enhanced NLU version of an intent."""
+        return cls.LEGACY_TO_ENHANCED.get(intent, intent)
+    
+    @classmethod
+    def get_legacy_intent(cls, intent: str) -> str:
+        """Get the legacy version of an intent."""
+        return cls.ENHANCED_TO_LEGACY.get(intent, intent)
+
+# Enhanced Response Templates with contextual, professional responses
 RESPONSE_TEMPLATES = {
-    INTENT_LEAVE_MESSAGE: "Okay, I can take a message for you. Please tell me who the message is for and what you'd like to say.",
-    INTENT_ASK_HOURS: "Our business hours are Monday to Friday, 9 AM to 5 PM. We are closed on weekends and public holidays.",
-    INTENT_SPEAK_TO_AGENT: "Sure, let me try to connect you to an available agent. Please hold for a moment.",
-    INTENT_OTHER_REQUEST: "I'm not sure how to help with that. Could you please rephrase your request, or would you like to speak to an agent?",
-    INTENT_GREETING: "Hello! How can I help you today?", # Response for greeting
-    INTENT_GOODBYE: "Goodbye! Have a great day.",      # Response for goodbye
-    INTENT_THANK_YOU: "You're welcome!",                 # Response for thank_you
-    INTENT_GENERAL_INQUIRY: "I'll check our information for that. One moment...", # Placeholder
-    INTENT_PRODUCT_INQUIRY: "Let me see what I can find about that product...",  # Placeholder
-    INTENT_UNCLEAR_REQUEST: "I'm sorry, I didn't quite catch that. Could you please speak a bit louder and slower? Or would you like me to connect you to an agent?",  # For unclear speech
-    INTENT_COMPLAINT: "I understand you're having an issue. Let me help you with that or connect you to someone who can assist you better. Can you tell me more about the problem?",  # For complaints
-    INTENT_APPOINTMENT: "I can help you with scheduling. Let me check our availability or connect you to someone who can book an appointment for you.",  # For appointments
-    INTENT_PRICING: "I can help you with pricing information. Let me look that up for you or connect you to someone who can provide detailed pricing.",  # For pricing
-    INTENT_LOCATION: "I can help you with our location and address information. Let me get that for you."  # For location inquiries
+    # Legacy intent support (backward compatibility)
+    INTENT_LEAVE_MESSAGE: "I'd be happy to take a message for you. Please tell me who the message is for and what you'd like me to relay.",
+    INTENT_ASK_HOURS: "Our business hours are Monday through Friday, 9:00 AM to 5:00 PM. We're closed on weekends and public holidays. Is there anything else I can help you with?",
+    INTENT_SPEAK_TO_AGENT: "I'll connect you with an available agent right away. Please hold for just a moment while I transfer your call.",
+    INTENT_OTHER_REQUEST: "I want to make sure I understand your request correctly. Could you please provide a bit more detail, or would you prefer to speak with one of our specialists?",
+    INTENT_GREETING: "Hello! Thank you for calling. I'm here to assist you today. How may I help you?",
+    INTENT_GOODBYE: "Thank you for calling! Have a wonderful day, and please don't hesitate to contact us again if you need anything.",
+    INTENT_THANK_YOU: "You're very welcome! I'm glad I could help. Is there anything else I can assist you with today?",
+    INTENT_GENERAL_INQUIRY: "I'll be happy to help you with that information. Let me check our resources for you right away.",
+    INTENT_PRODUCT_INQUIRY: "I'd be glad to help you learn more about our products. Let me find the most current information for you.",
+    INTENT_UNCLEAR_REQUEST: "I apologize, but I didn't quite catch that. Could you please repeat your request? If you're having trouble with the connection, I can also connect you directly with an agent.",
+    INTENT_COMPLAINT: "I sincerely apologize for any inconvenience you've experienced. I want to make sure we address your concern properly. Let me either help resolve this directly or connect you with a specialist who can assist you.",
+    INTENT_APPOINTMENT: "I'll be happy to help you schedule an appointment. Let me check our availability and connect you with our scheduling team to find the best time for you.",
+    INTENT_PRICING: "I can certainly help you with pricing information. Let me access our current rates and options for you, or connect you with our sales team for detailed pricing.",
+    INTENT_LOCATION: "I'd be happy to provide you with our location and contact information. Let me get those details for you right now.",
+    
+    # Enhanced NLU Intent Templates (new system with improved responses)
+    INTENT_AGENT_AVAILABILITY: "I'll check for an available agent to assist you personally. Please hold for just a moment while I connect you with the next available representative.",
+    INTENT_APPOINTMENT_BOOKING: "I'd be delighted to help you schedule an appointment. Let me connect you with our booking specialist who can check availability and find the perfect time that works for your schedule.",
+    INTENT_MESSAGE_TAKING: "I'll be happy to take a detailed message for you. Please let me know who this message is for and what you'd like me to convey, and I'll make sure they receive it promptly.",
+    INTENT_INFORMATION_REQUEST: "I'm here to help you find the information you need. Let me search our knowledge base and provide you with the most accurate and up-to-date details.",
+    INTENT_TRANSFER_REQUEST: "Absolutely, I'll transfer you to the appropriate department right away. Please hold for just a moment while I connect you with the right specialist.",
+    INTENT_TECHNICAL_SUPPORT: "I understand you need technical assistance. Let me connect you with our technical support team who can provide expert help with your specific issue.",
+    INTENT_EMERGENCY: "I understand this is urgent. Let me immediately connect you with someone who can provide immediate assistance. Please stay on the line."
 }
 
 # Add new contextual intents if you define them
@@ -56,89 +127,149 @@ INTENT_DENY = "deny_action"
 # RESPONSE_TEMPLATES[INTENT_DENY] = "Okay, cancelling that."
 
 async def query_knowledge_base(query_text: str) -> str:
-    """Queries the KnowledgeBase table for answers based on keywords in the query_text."""
+    """Enhanced knowledge base query with improved keyword matching and relevance scoring."""
     session = get_session()
     try:
-        # Simple keyword matching (can be improved with more sophisticated NLP)
-        keywords = [f"%{keyword.strip()}%" for keyword in query_text.lower().split() if len(keyword.strip()) > 2] # Basic tokenization
+        # Enhanced keyword processing
+        keywords = [keyword.strip().lower() for keyword in query_text.lower().split() if len(keyword.strip()) > 2]
         
         if not keywords:
             return None
 
-        # Search in topic and question_keywords
-        # This creates a list of LIKE conditions for each keyword against 'topic' and 'question_keywords'
-        conditions = []
+        # Create search patterns for better matching
+        search_patterns = []
         for keyword in keywords:
-            conditions.append(KnowledgeBase.topic.ilike(keyword))
-            conditions.append(KnowledgeBase.question_keywords.ilike(keyword))
+            search_patterns.append(f"%{keyword}%")
+        
+        # Search in topic, question_keywords, and answer fields
+        conditions = []
+        for pattern in search_patterns:
+            conditions.append(KnowledgeBase.topic.ilike(pattern))
+            conditions.append(KnowledgeBase.question_keywords.ilike(pattern))
+            conditions.append(KnowledgeBase.answer.ilike(pattern))
 
-        # Combine conditions with OR
+        # Execute query with OR conditions
         result = session.query(KnowledgeBase).filter(or_(*conditions)).first()
         
         if result:
             return result.answer
         return None
     except Exception as e:
-        print(f"Error querying knowledge base: {e}")
+        print(f"Enhanced KB Query Error: {e}")
         return None
     finally:
         session.close()
 
 async def generate_response_text(intent: str, user_text: str = "", entities: dict = None, staff_available: bool = True, previous_intent: str = None) -> str:
     """
-    Generates a text response based on the intent, user_text, entities, and staff availability.
+    Enhanced response generator with intelligent intent mapping and contextual responses.
     
     Args:
-        intent (str): The classified intent from NLU.
-        user_text (str, optional): The original transcribed text from the user. Used for KB query.
-        entities (dict, optional): Extracted entities from NLU. Defaults to None.
-        staff_available (bool, optional): Whether staff/agent is available. Defaults to True.
+        intent (str): The classified intent from enhanced NLU.
+        user_text (str, optional): The original transcribed text from the user.
+        entities (dict, optional): Extracted entities from NLU.
+        staff_available (bool, optional): Whether staff/agent is available.
+        previous_intent (str, optional): Previous intent for contextual responses.
 
     Returns:
-        str: The generated text response.
+        str: The generated contextual text response.
     """
-    print(f"Reply Generator: Received intent='{intent}', user_text='{user_text}', staff_available={staff_available}")
+    print(f"Enhanced Reply Generator: Received intent='{intent}', user_text='{user_text[:50] if user_text else 'None'}...', staff_available={staff_available}")
     
-    # Handle intents that should query the knowledge base
-    if intent in [INTENT_GENERAL_INQUIRY, INTENT_PRODUCT_INQUIRY]:
-        if user_text:
-            kb_response = await query_knowledge_base(user_text)
-            if kb_response:
-                return kb_response
-        # Fallback if no KB entry found or no user_text provided for query
-        return RESPONSE_TEMPLATES.get(intent, RESPONSE_TEMPLATES[INTENT_OTHER_REQUEST])
-
-    # Example of using staff_available for a specific intent
-    if intent == INTENT_SPEAK_TO_AGENT:
-        if staff_available:
-            return RESPONSE_TEMPLATES[INTENT_SPEAK_TO_AGENT]
+    # Normalize intent for backward compatibility
+    original_intent = intent
+    normalized_intent = IntentMapper.normalize_intent(intent)
+    
+    if original_intent != normalized_intent:
+        print(f"Intent mapped: '{original_intent}' -> '{normalized_intent}'")
+    
+    intent = normalized_intent
+    
+    # Normalize entities
+    if entities is None:
+        entities = {}
+    
+    # Handle knowledge base queries for information requests
+    knowledge_intents = [
+        INTENT_GENERAL_INQUIRY, INTENT_PRODUCT_INQUIRY, INTENT_INFORMATION_REQUEST,
+        INTENT_PRICING, INTENT_LOCATION, INTENT_TECHNICAL_SUPPORT
+    ]
+    
+    if intent in knowledge_intents and user_text:
+        kb_response = await query_knowledge_base(user_text)
+        if kb_response:
+            return f"{kb_response} Is there anything else I can help you with?"
+    
+    # Handle agent availability with intelligent routing
+    agent_intents = [
+        INTENT_SPEAK_TO_AGENT, INTENT_AGENT_AVAILABILITY, INTENT_TRANSFER_REQUEST,
+        INTENT_EMERGENCY, INTENT_TECHNICAL_SUPPORT, INTENT_COMPLAINT
+    ]
+    
+    if intent in agent_intents:
+        if intent == INTENT_EMERGENCY:
+            return RESPONSE_TEMPLATES[INTENT_EMERGENCY]
+        elif staff_available:
+            return RESPONSE_TEMPLATES.get(intent, RESPONSE_TEMPLATES[INTENT_AGENT_AVAILABILITY])
         else:
-            return "All our agents are currently busy. You can leave a message, or try calling back later. Would you like to leave a message?"
-
-    if intent == INTENT_CONFIRM and previous_intent == INTENT_SPEAK_TO_AGENT:
-         # This is a confirmation to a previous offer to leave a message when staff was busy
-         return RESPONSE_TEMPLATES[INTENT_LEAVE_MESSAGE] # Or a more specific confirmation
-    elif intent == INTENT_DENY and previous_intent == INTENT_SPEAK_TO_AGENT:
-         return "Okay, I won't take a message right now. Is there anything else?"
-
-    # Default response based on intent
-    response = RESPONSE_TEMPLATES.get(intent, "") # Initialize response
-
-    if not response: # If intent not in templates, try knowledge base as a fallback for OTHER_REQUEST
-        if intent == INTENT_OTHER_REQUEST and user_text:
+            return "I apologize, but all our agents are currently assisting other customers. Would you like to leave a detailed message, and we'll have someone call you back as soon as possible?"
+    
+    # Handle appointment booking with enhanced context
+    if intent in [INTENT_APPOINTMENT, INTENT_APPOINTMENT_BOOKING]:
+        if entities.get('time') or entities.get('date'):
+            time_info = entities.get('time', '') + ' ' + entities.get('date', '')
+            return f"I'd be happy to help you schedule an appointment for {time_info.strip()}. Let me connect you with our booking specialist to confirm availability."
+        return RESPONSE_TEMPLATES.get(intent, RESPONSE_TEMPLATES[INTENT_APPOINTMENT_BOOKING])
+    
+    # Handle message taking with entity extraction
+    if intent in [INTENT_LEAVE_MESSAGE, INTENT_MESSAGE_TAKING]:
+        if entities.get('name'):
+            return f"I'll be happy to take a message for {entities['name']}. Please tell me what you'd like me to relay to them."
+        return RESPONSE_TEMPLATES.get(intent, RESPONSE_TEMPLATES[INTENT_MESSAGE_TAKING])
+    
+    # Handle contextual confirmations and denials
+    if intent == INTENT_CONFIRM:
+        if previous_intent in agent_intents:
+            return "Perfect! Let me connect you with an agent right away. Please hold for just a moment."
+        elif previous_intent in [INTENT_APPOINTMENT, INTENT_APPOINTMENT_BOOKING]:
+            return "Excellent! Let me finalize that appointment for you. Please hold while I confirm the details."
+        elif previous_intent in [INTENT_LEAVE_MESSAGE, INTENT_MESSAGE_TAKING]:
+            return "Great! Please go ahead and tell me your message, and I'll make sure it gets delivered promptly."
+        return "Thank you for confirming. Let me proceed with that for you."
+    
+    if intent == INTENT_DENY:
+        if previous_intent in agent_intents:
+            return "No problem at all. Is there anything else I can help you with today?"
+        elif previous_intent in [INTENT_APPOINTMENT, INTENT_APPOINTMENT_BOOKING]:
+            return "That's perfectly fine. Would you like to look at different times, or is there something else I can help you with?"
+        return "I understand. Is there anything else I can assist you with today?"
+    
+    # Enhanced complaint handling
+    if intent == INTENT_COMPLAINT:
+        urgency_keywords = ['urgent', 'emergency', 'immediately', 'asap', 'critical']
+        if any(keyword in user_text.lower() for keyword in urgency_keywords):
+            return "I understand this is urgent and I sincerely apologize for the inconvenience. Let me immediately connect you with a senior specialist who can address this right away."
+        return RESPONSE_TEMPLATES[INTENT_COMPLAINT]
+    
+    # Get base response from templates
+    response = RESPONSE_TEMPLATES.get(intent, "")
+    
+    # Fallback handling with enhanced logic
+    if not response:
+        if user_text:
+            # Try knowledge base as last resort
             kb_response = await query_knowledge_base(user_text)
             if kb_response:
-                return kb_response
-        return RESPONSE_TEMPLATES[INTENT_OTHER_REQUEST] # Fallback to default 'other_request' if KB fails
+                return f"{kb_response} If you need further assistance, I can connect you with a specialist."
+        
+        # Ultimate fallback with helpful options
+        return "I want to make sure I provide you with the best assistance. Could you please rephrase your request, or would you like me to connect you with one of our specialists who can help you directly?"
     
-    # Use entities to customize responses
-    if entities:
-        if intent == INTENT_LEAVE_MESSAGE:
-            if 'name' in entities and entities['name']:
-                response = f"Okay, I can take a message for {entities['name']}. What would you like to say?"
-            # You could add more logic here if other entities are relevant for this intent
+    # Add personalization if name entity is available
+    if entities.get('name') and intent not in [INTENT_LEAVE_MESSAGE, INTENT_MESSAGE_TAKING]:
+        response = response.replace("you", f"you, {entities['name']}", 1)
     
-    print(f"Reply Generator: Generated response='{response}'")
+    print(f"Enhanced Reply Generator: Generated response='{response[:100]}...'")
     return response
 
 # Example usage (for testing this module directly):

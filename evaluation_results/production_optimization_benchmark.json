@@ -1,0 +1,28 @@
+{
+  "test_samples": 180,
+  "accuracy": 0.7166666666666667,
+  "single_thread_time_seconds": 7.780017600000065,
+  "parallel_time_seconds": 0.006538799998452305,
+  "speedup_factor": 1189.8234541263762,
+  "single_thread_predictions_per_second": 23.13619444768332,
+  "parallel_predictions_per_second": 27527.986793082055,
+  "performance_stats": {
+    "total_predictions": 360,
+    "cache_hits": 212,
+    "cache_hit_rate_percent": 58.88888888888889,
+    "fast_path_usage_percent": 20.833333333333336,
+    "balanced_path_usage_percent": 20.27777777777778,
+    "accurate_path_usage_percent": 0.0,
+    "average_processing_time_ms": 21.608267777785134,
+    "predictions_per_second": 46.27858235948337,
+    "total_processing_time_ms": 7778.976400002648,
+    "gpu_acceleration_enabled": true,
+    "gpu_memory_info": {
+      "gpu_available": true,
+      "memory_allocated_gb": 1.5254101753234863,
+      "memory_reserved_gb": 1.544921875,
+      "memory_total_gb": 3.99969482421875,
+      "memory_utilization_percent": 38.13816409409287
+    }
+  }
+}

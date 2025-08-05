@@ -36,13 +36,20 @@ class ModelCache:
         """Get cached BART intent classifier, load if not cached"""
         if self._intent_classifier is None:
             try:
-                logger.info("Loading BART model for intent classification...")
+                import torch
+                
+                # Determine device (GPU if available, otherwise CPU)
+                device = 0 if torch.cuda.is_available() else -1
+                device_name = "GPU (CUDA)" if device == 0 else "CPU"
+                
+                logger.info(f"Loading BART model for intent classification on {device_name}...")
                 self._intent_classifier = pipeline(
                     "text-classification",
                     model="facebook/bart-large-mnli",
-                    return_all_scores=True
+                    return_all_scores=True,
+                    device=device  # Use GPU if available
                 )
-                logger.info("BART model loaded and cached successfully")
+                logger.info(f"BART model loaded and cached successfully on {device_name}")
             except Exception as e:
                 logger.warning(f"Could not load BART model: {e}")
                 self._intent_classifier = None

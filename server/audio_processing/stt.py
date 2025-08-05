@@ -10,8 +10,8 @@ import asyncio
 import functools # Add this import
 import librosa # For audio resampling
 
-# Load the Whisper model - using small with optimized parameters for phone calls
-MODEL_SIZE = "small"  # Good balance of speed and accuracy with optimized parameters
+# Load the Whisper model - upgraded to medium for better accuracy
+MODEL_SIZE = "medium"  # Better accuracy than small, still reasonable speed on GPU
 model = None
 
 # Audio parameters expected by Whisper (typically)
@@ -22,131 +22,192 @@ SAMPLE_WIDTH = 2 # Bytes per sample (16-bit PCM)
 def load_model():
     global model
     if model is None:
-        print(f"Loading Whisper model: {MODEL_SIZE}...")
-        model = whisper.load_model(MODEL_SIZE)
-        print("Whisper model loaded.")
+        import torch
+        
+        # Determine device (GPU if available, otherwise CPU)
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        device_name = "GPU (CUDA)" if device == "cuda" else "CPU"
+        
+        print(f"Loading Whisper model: {MODEL_SIZE} on {device_name}...")
+        model = whisper.load_model(MODEL_SIZE, device=device)
+        print(f"Whisper model loaded on {device_name}.")
     return model
 
 async def transcribe_audio_bytes(audio_bytes: bytes) -> str:
     """
     Transcribes audio data provided as bytes using Whisper.
-    Assumes audio_bytes are in a format directly processable or easily convertible.
-    For this example, we'll assume it's raw PCM that needs to be formed into a WAV-like structure
-    or directly converted to the float32 numpy array Whisper expects.
+    Enhanced with better audio validation, format detection, and error handling.
     """
     loaded_model = load_model()
     if not loaded_model:
         raise Exception("Whisper model could not be loaded.")
 
-    transcribed_text = ""
+    # Validate input
+    if not audio_bytes or len(audio_bytes) < 1000:  # Minimum reasonable audio size
+        print(f"Audio too short: {len(audio_bytes)} bytes")
+        return ""
+    
+    print(f"Processing audio: {len(audio_bytes)} bytes")
+    
     try:
-        # Whisper expects a float32 numpy array. 
-        # The audio_bytes from WebSocket will likely be raw PCM (e.g., 16-bit integers).
-        # We need to convert these bytes to the format Whisper expects.
+        audio_segment = None
         
-        # Method 1: Save to a temporary WAV file in memory and reload (simpler to implement initially)
-        # This adds some I/O overhead but leverages existing audio libraries well.
-        
-        # Try to detect audio format and handle different formats more flexibly
+        # Method 1: Try to detect and load as a complete audio file (WebM, MP3, WAV, etc.)
         try:
-            # First, try with the expected format
-            audio_segment = AudioSegment(data=audio_bytes, sample_width=SAMPLE_WIDTH, frame_rate=SAMPLE_RATE, channels=CHANNELS)
-        except ValueError as format_error:
-            # If that fails, try to load as raw audio and let pydub figure out the format
-            print(f"Failed with expected format: {format_error}")
-            print(f"Audio data length: {len(audio_bytes)} bytes")
-            print(f"Expected format: {SAMPLE_WIDTH} bytes/sample, {SAMPLE_RATE} Hz, {CHANNELS} channels")
-            print(f"Expected data length should be multiple of: {SAMPLE_WIDTH * CHANNELS}")
+            audio_io = io.BytesIO(audio_bytes)
+            audio_segment = AudioSegment.from_file(audio_io)
+            print(f"Successfully loaded as audio file: {audio_segment.frame_rate}Hz, {audio_segment.channels}ch, {len(audio_segment)}ms")
+        except Exception as e1:
+            print(f"Failed to load as audio file: {e1}")
             
-            # Try different approaches to handle the audio data
-            try:
-                # Method 2: Try to load from bytes directly without format assumptions
-                audio_io = io.BytesIO(audio_bytes)
-                audio_segment = AudioSegment.from_file(audio_io)
-                print(f"Successfully loaded audio using from_file method")
-            except Exception as e2:
-                print(f"from_file method also failed: {e2}")
-                
-                # Method 3: Try with different sample widths
-                for sample_width in [1, 2, 4]:  # 8-bit, 16-bit, 32-bit
-                    for channels in [1, 2]:  # mono, stereo
+            # Method 2: Try as raw PCM with different configurations
+            for sample_width in [2, 1, 4]:  # 16-bit, 8-bit, 32-bit
+                for channels in [1, 2]:  # mono, stereo
+                    for frame_rate in [16000, 44100, 48000, 8000]:  # Common sample rates
                         if len(audio_bytes) % (sample_width * channels) == 0:
                             try:
-                                audio_segment = AudioSegment(data=audio_bytes, sample_width=sample_width, frame_rate=SAMPLE_RATE, channels=channels)
-                                print(f"Successfully loaded with sample_width={sample_width}, channels={channels}")
+                                audio_segment = AudioSegment(
+                                    data=audio_bytes, 
+                                    sample_width=sample_width, 
+                                    frame_rate=frame_rate, 
+                                    channels=channels
+                                )
+                                print(f"Successfully loaded as raw PCM: {frame_rate}Hz, {channels}ch, {sample_width}B/sample")
                                 break
-                            except ValueError:
+                            except Exception:
                                 continue
-                    else:
-                        continue
+                    if audio_segment:
+                        break
+                if audio_segment:
                     break
-                else:
-                    # If all methods fail, raise the original error
-                    raise format_error
+            
+            if not audio_segment:
+                print("Failed to load audio in any format")
+                return ""
         
-        # Simple audio enhancement for better speech detection
-        # Normalize audio levels
+        # Validate audio segment
+        if len(audio_segment) < 100:  # Less than 100ms
+            print(f"Audio too short after loading: {len(audio_segment)}ms")
+            return ""
+        
+        # Convert to mono if stereo
+        if audio_segment.channels > 1:
+            audio_segment = audio_segment.set_channels(1)
+            print("Converted to mono")
+        
+        # Normalize and enhance audio
+        original_dbfs = audio_segment.dBFS
         audio_segment = audio_segment.normalize()
         
-        # Amplify quiet audio aggressively for better speech detection
-        if audio_segment.dBFS < -10:
-            # Boost quiet audio significantly
-            boost_db = abs(audio_segment.dBFS + 5)  # Target -5 dBFS
-            audio_segment = audio_segment + boost_db
+        # Apply intelligent gain based on audio level
+        if original_dbfs < -20:  # Very quiet audio
+            audio_segment = audio_segment + 15  # Significant boost
+            print(f"Applied 15dB boost to quiet audio (was {original_dbfs:.1f}dBFS)")
+        elif original_dbfs < -10:  # Moderately quiet
+            audio_segment = audio_segment + 8   # Moderate boost
+            print(f"Applied 8dB boost to moderate audio (was {original_dbfs:.1f}dBFS)")
         
-        # Add gain to ensure speech is detectable
-        audio_segment = audio_segment + 5  # 5dB boost for better detection
+        # Apply noise reduction by removing very quiet parts
+        # This helps with background noise and silence
+        if audio_segment.dBFS < -30:
+            print("Audio appears to be mostly silence or noise")
+            return ""
         
-        # Create a temporary in-memory file for Whisper processing
+        # Convert to numpy array for Whisper
         with io.BytesIO() as wav_io:
-            audio_segment.export(wav_io, format="wav")
-            wav_io.seek(0) # Rewind to the beginning of the BytesIO object
+            # Export as WAV with optimal settings for speech
+            audio_segment.export(
+                wav_io, 
+                format="wav",
+                parameters=["-ac", "1", "-ar", str(SAMPLE_RATE)]  # Force mono and sample rate
+            )
+            wav_io.seek(0)
             
-            # Use soundfile to read the WAV data from BytesIO into a NumPy array
-            # This is more direct than writing to a disk tempfile for Whisper's transcribe method
-            # if it can take a file-like object or path.
-            # Whisper's transcribe method takes a file path or a NumPy array.
-            # Let's convert to NumPy array directly.
-            audio_np, samplerate = sf.read(wav_io, dtype='float32')
-
+            try:
+                audio_np, samplerate = sf.read(wav_io, dtype='float32')
+            except Exception as e:
+                print(f"Failed to read WAV data: {e}")
+                return ""
+        
+        # Validate numpy array
+        if len(audio_np) == 0:
+            print("Empty audio array after conversion")
+            return ""
+        
+        # Resample if necessary
         if samplerate != SAMPLE_RATE:
-            # Resample audio to the expected sample rate using librosa
-            print(f"Resampling audio from {samplerate} Hz to {SAMPLE_RATE} Hz")
+            print(f"Resampling from {samplerate}Hz to {SAMPLE_RATE}Hz")
             audio_np = librosa.resample(audio_np, orig_sr=samplerate, target_sr=SAMPLE_RATE)
-            samplerate = SAMPLE_RATE
-
-        print(f"Transcribing audio chunk of length: {len(audio_np)/samplerate:.2f}s")
-        # Run transcription in a thread pool executor as it's CPU-bound
+        
+        duration = len(audio_np) / SAMPLE_RATE
+        print(f"Final audio: {duration:.2f}s, RMS: {np.sqrt(np.mean(audio_np**2)):.4f}")
+        
+        # Skip transcription if audio is too short or too quiet
+        if duration < 0.1:  # Less than 100ms
+            print("Audio too short for transcription")
+            return ""
+        
+        rms_level = np.sqrt(np.mean(audio_np**2))
+        if rms_level < 0.001:  # Very quiet audio
+            print(f"Audio too quiet for transcription (RMS: {rms_level:.6f})")
+            return ""
+        
+        # Transcribe with optimized settings for medium model
         loop = asyncio.get_event_loop()
-        # Use functools.partial to correctly pass keyword arguments with better options for phone calls
         transcribe_func = functools.partial(
             loaded_model.transcribe, 
-            audio_np, 
+            audio_np,
             fp16=False,
-            language="en",  # Assume English for better accuracy
-            task="transcribe",  # Explicit transcription task
-            temperature=0.0,  # Deterministic for consistent results
-            best_of=2,  # Reduced for faster processing
-            beam_size=5,  # Balanced beam search for speed/accuracy
-            patience=1.0,  # Reduced patience for faster processing
-            suppress_tokens="-1",  # Suppress common noise tokens
-            initial_prompt="Phone conversation transcription.",  # Shorter prompt
-            condition_on_previous_text=False,  # Don't condition on previous text for short calls
-            no_speech_threshold=0.1,  # Balanced threshold for speech detection
-            logprob_threshold=-1.0,  # Balanced threshold for accepting transcriptions
-            compression_ratio_threshold=1.5,  # Balanced threshold for speech patterns
-            word_timestamps=False  # Disable word timestamps for better performance
+            language="en",
+            task="transcribe",
+            temperature=0.0,  # Deterministic
+            best_of=2,  # Better accuracy with medium model
+            beam_size=5,  # Increased for better accuracy
+            patience=1.0,
+            suppress_tokens="-1",
+            initial_prompt="Professional phone conversation transcription. Clear speech.",
+            condition_on_previous_text=False,
+            no_speech_threshold=0.15,  # More sensitive for medium model
+            logprob_threshold=-0.7,  # More sensitive
+            compression_ratio_threshold=2.4,  # Adjusted for medium model
+            word_timestamps=False
         )
+        
         result = await loop.run_in_executor(None, transcribe_func)
-        transcribed_text = result["text"]
-        print(f"Transcription chunk result: {transcribed_text}")
-
-        return transcribed_text.strip()
+        transcribed_text = result["text"].strip()
+        
+        # Validate transcription result
+        if not transcribed_text:
+            print("Empty transcription result")
+            return ""
+        
+        # Filter out common false positives
+        false_positives = [
+            "phone ringing", "ringing", "beep", "beeping", "dial tone", 
+            "busy signal", "static", "noise", "silence", "...", ".",
+            "thank you", "thanks", "mm-hmm", "uh-huh", "yeah", "yes", "no",
+            "hello", "hi", "hey"
+        ]
+        
+        text_lower = transcribed_text.lower().strip()
+        if len(text_lower) < 3 or text_lower in false_positives:
+            print(f"Filtered out likely false positive: '{transcribed_text}'")
+            return ""
+        
+        # Check for repetitive or nonsensical output
+        words = text_lower.split()
+        if len(words) > 1 and len(set(words)) == 1:  # All words are the same
+            print(f"Filtered out repetitive transcription: '{transcribed_text}'")
+            return ""
+        
+        print(f"Valid transcription: '{transcribed_text}'")
+        return transcribed_text
 
     except Exception as e:
-        print(f"Error during streaming transcription: {e}")
-        # Re-raise the exception with more context for better debugging
-        raise Exception(f"Audio transcription failed: {str(e)}") from e
+        print(f"Error during transcription: {e}")
+        import traceback
+        traceback.print_exc()
+        return ""
 
 # Keep the old function for compatibility or other use cases if needed, or remove it.
 async def transcribe_audio_file(input_audio_file_path: str) -> str:

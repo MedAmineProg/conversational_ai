@@ -1,0 +1,1247 @@
+{
+  "metadata": {
+    "created_at": "2025-08-05T12:12:55.539144",
+    "dataset_type": "comprehensive",
+    "total_intents": 10,
+    "intent_categories": [
+      "greeting",
+      "agent_availability",
+      "appointment_booking",
+      "message_taking",
+      "information_request",
+      "complaint",
+      "transfer_request",
+      "goodbye",
+      "emergency",
+      "technical_support"
+    ]
+  },
+  "established_intents": {
+    "greeting": {
+      "description": "User greets the assistant or starts conversation",
+      "examples": [
+        "Hello",
+        "Hi there",
+        "Good morning",
+        "Hey",
+        "How are you?",
+        "Good afternoon",
+        "Good evening",
+        "Greetings"
+      ],
+      "confidence_threshold": 0.8,
+      "priority": "high"
+    },
+    "agent_availability": {
+      "description": "User asks about agent availability or wants to speak to someone",
+      "examples": [
+        "Is anyone available?",
+        "Can I speak to an agent?",
+        "Is there someone I can talk to?",
+        "I need to speak with someone",
+        "Can you connect me to a person?",
+        "Is anyone there?",
+        "I want to talk to a human",
+        "Can I get help from someone?"
+      ],
+      "confidence_threshold": 0.85,
+      "priority": "high"
+    },
+    "appointment_booking": {
+      "description": "User wants to schedule or book an appointment",
+      "examples": [
+        "I want to book an appointment",
+        "Schedule a meeting",
+        "Can I make an appointment?",
+        "I need to schedule something",
+        "Book me a slot",
+        "Set up an appointment",
+        "I'd like to schedule a consultation",
+        "Reserve a time slot"
+      ],
+      "confidence_threshold": 0.9,
+      "priority": "high"
+    },
+    "message_taking": {
+      "description": "User wants to leave a message for someone",
+      "examples": [
+        "Can you give them a message?",
+        "Leave a message",
+        "I want to leave a message",
+        "Can you tell them something?",
+        "Pass along a message",
+        "I have a message",
+        "Please relay this message",
+        "Can you take a message?"
+      ],
+      "confidence_threshold": 0.8,
+      "priority": "medium"
+    },
+    "information_request": {
+      "description": "User asks for general information about services, hours, etc.",
+      "examples": [
+        "What are your hours?",
+        "When are you open?",
+        "What services do you offer?",
+        "Can you tell me about your company?",
+        "What's your address?",
+        "How can I contact you?",
+        "What are your rates?",
+        "Do you have a website?"
+      ],
+      "confidence_threshold": 0.8,
+      "priority": "medium"
+    },
+    "complaint": {
+      "description": "User expresses dissatisfaction or has a complaint",
+      "examples": [
+        "I have a complaint",
+        "I'm not satisfied",
+        "This is unacceptable",
+        "I want to file a complaint",
+        "I'm unhappy with the service",
+        "This is terrible",
+        "I'm disappointed",
+        "Something went wrong"
+      ],
+      "confidence_threshold": 0.9,
+      "priority": "high"
+    },
+    "transfer_request": {
+      "description": "User wants to be transferred to a specific department or person",
+      "examples": [
+        "Transfer me to sales",
+        "Can you connect me to support?",
+        "I need to speak to a manager",
+        "Put me through to billing",
+        "Connect me to technical support",
+        "I want to talk to customer service",
+        "Transfer me to the right department",
+        "Can you route me to someone else?"
+      ],
+      "confidence_threshold": 0.85,
+      "priority": "high"
+    },
+    "goodbye": {
+      "description": "User ends the conversation or says goodbye",
+      "examples": [
+        "Thank you, goodbye",
+        "Have a nice day",
+        "Bye",
+        "See you later",
+        "Thanks for your help",
+        "That's all, thank you",
+        "I'm done",
+        "Talk to you later"
+      ],
+      "confidence_threshold": 0.8,
+      "priority": "medium"
+    },
+    "emergency": {
+      "description": "User has an urgent or emergency situation",
+      "examples": [
+        "This is an emergency",
+        "I need help immediately",
+        "Urgent assistance needed",
+        "This is critical",
+        "Emergency situation",
+        "I need immediate help",
+        "This can't wait",
+        "Priority issue"
+      ],
+      "confidence_threshold": 0.95,
+      "priority": "critical"
+    },
+    "technical_support": {
+      "description": "User needs technical help or support",
+      "examples": [
+        "I'm having technical issues",
+        "Something isn't working",
+        "I need tech support",
+        "There's a problem with the system",
+        "I can't access my account",
+        "The website is down",
+        "I'm getting an error",
+        "Help with technical problem"
+      ],
+      "confidence_threshold": 0.85,
+      "priority": "high"
+    }
+  },
+  "test_data": {
+    "standard_cases": [
+      {
+        "text": "Hello",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Hi there",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Good morning",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Hey",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "How are you?",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Good afternoon",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Is anyone available?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "Can I speak to an agent?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "Is there someone I can talk to?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "I need to speak with someone",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "Can you connect me to a person?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "Is anyone there?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "I want to book an appointment",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "Schedule a meeting",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "Can I make an appointment?",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "I need to schedule something",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "Book me a slot",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "Set up an appointment",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "Can you give them a message?",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "Leave a message",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "I want to leave a message",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "Can you tell them something?",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "Pass along a message",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "I have a message",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "What are your hours?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "When are you open?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "What services do you offer?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "Can you tell me about your company?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "What's your address?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "How can I contact you?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "I have a complaint",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "I'm not satisfied",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "This is unacceptable",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "I want to file a complaint",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "I'm unhappy with the service",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "This is terrible",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "Transfer me to sales",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "Can you connect me to support?",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "I need to speak to a manager",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "Put me through to billing",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "Connect me to technical support",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "I want to talk to customer service",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "Thank you, goodbye",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "Have a nice day",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "Bye",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "See you later",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "Thanks for your help",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "That's all, thank you",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "This is an emergency",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "I need help immediately",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "Urgent assistance needed",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "This is critical",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "Emergency situation",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "I need immediate help",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "I'm having technical issues",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "Something isn't working",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "I need tech support",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "There's a problem with the system",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "I can't access my account",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "The website is down",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      }
+    ],
+    "edge_cases": [
+      {
+        "text": "Hello, I need help",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.6,
+        "priority": "medium",
+        "description": "Ambiguous between greeting and help request",
+        "category": "ambiguous"
+      },
+      {
+        "text": "Hi, can someone help me book something?",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.7,
+        "priority": "medium",
+        "description": "Mixed greeting and booking request",
+        "category": "ambiguous"
+      },
+      {
+        "text": "Help",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.5,
+        "priority": "low",
+        "description": "Very short, ambiguous request",
+        "category": "short"
+      },
+      {
+        "text": "Book",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.5,
+        "priority": "low",
+        "description": "Single word booking request",
+        "category": "short"
+      },
+      {
+        "text": "Good morning, I hope you're having a great day. I was wondering if it would be possible for me to schedule an appointment sometime next week, preferably in the afternoon if that works with your schedule.",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "Long, polite booking request",
+        "category": "complex"
+      },
+      {
+        "text": "Helo, can i speek to somone?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.7,
+        "priority": "medium",
+        "description": "Request with spelling errors",
+        "category": "typos"
+      },
+      {
+        "text": "I wnat to book an apointment",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.7,
+        "priority": "medium",
+        "description": "Booking request with typos",
+        "category": "typos"
+      },
+      {
+        "text": "Yo, anyone there?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.6,
+        "priority": "medium",
+        "description": "Informal greeting and availability check",
+        "category": "informal"
+      },
+      {
+        "text": "Sup, need to set something up",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.6,
+        "priority": "medium",
+        "description": "Informal booking request",
+        "category": "informal"
+      },
+      {
+        "text": "This is ridiculous, I need to speak to someone now!",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "Angry complaint with urgency",
+        "category": "negative"
+      },
+      {
+        "text": "Hi there, I have a complaint and I also need to book an appointment",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.6,
+        "priority": "high",
+        "description": "Multiple intents - complaint and booking",
+        "category": "multi_intent"
+      }
+    ],
+    "all_examples": [
+      {
+        "text": "Hello",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Hi there",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Good morning",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Hey",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "How are you?",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Good afternoon",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Good evening",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Greetings",
+        "expected_intent": "greeting",
+        "confidence_threshold": 0.8,
+        "priority": "high",
+        "description": "User greets the assistant or starts conversation"
+      },
+      {
+        "text": "Is anyone available?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "Can I speak to an agent?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "Is there someone I can talk to?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "I need to speak with someone",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "Can you connect me to a person?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "Is anyone there?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "I want to talk to a human",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "Can I get help from someone?",
+        "expected_intent": "agent_availability",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User asks about agent availability or wants to speak to someone"
+      },
+      {
+        "text": "I want to book an appointment",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "Schedule a meeting",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "Can I make an appointment?",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "I need to schedule something",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "Book me a slot",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "Set up an appointment",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "I'd like to schedule a consultation",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "Reserve a time slot",
+        "expected_intent": "appointment_booking",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User wants to schedule or book an appointment"
+      },
+      {
+        "text": "Can you give them a message?",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "Leave a message",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "I want to leave a message",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "Can you tell them something?",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "Pass along a message",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "I have a message",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "Please relay this message",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "Can you take a message?",
+        "expected_intent": "message_taking",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User wants to leave a message for someone"
+      },
+      {
+        "text": "What are your hours?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "When are you open?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "What services do you offer?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "Can you tell me about your company?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "What's your address?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "How can I contact you?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "What are your rates?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "Do you have a website?",
+        "expected_intent": "information_request",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User asks for general information about services, hours, etc."
+      },
+      {
+        "text": "I have a complaint",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "I'm not satisfied",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "This is unacceptable",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "I want to file a complaint",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "I'm unhappy with the service",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "This is terrible",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "I'm disappointed",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "Something went wrong",
+        "expected_intent": "complaint",
+        "confidence_threshold": 0.9,
+        "priority": "high",
+        "description": "User expresses dissatisfaction or has a complaint"
+      },
+      {
+        "text": "Transfer me to sales",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "Can you connect me to support?",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "I need to speak to a manager",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "Put me through to billing",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "Connect me to technical support",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "I want to talk to customer service",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "Transfer me to the right department",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "Can you route me to someone else?",
+        "expected_intent": "transfer_request",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User wants to be transferred to a specific department or person"
+      },
+      {
+        "text": "Thank you, goodbye",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "Have a nice day",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "Bye",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "See you later",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "Thanks for your help",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "That's all, thank you",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "I'm done",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "Talk to you later",
+        "expected_intent": "goodbye",
+        "confidence_threshold": 0.8,
+        "priority": "medium",
+        "description": "User ends the conversation or says goodbye"
+      },
+      {
+        "text": "This is an emergency",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "I need help immediately",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "Urgent assistance needed",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "This is critical",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "Emergency situation",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "I need immediate help",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "This can't wait",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "Priority issue",
+        "expected_intent": "emergency",
+        "confidence_threshold": 0.95,
+        "priority": "critical",
+        "description": "User has an urgent or emergency situation"
+      },
+      {
+        "text": "I'm having technical issues",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "Something isn't working",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "I need tech support",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "There's a problem with the system",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "I can't access my account",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "The website is down",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "I'm getting an error",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      },
+      {
+        "text": "Help with technical problem",
+        "expected_intent": "technical_support",
+        "confidence_threshold": 0.85,
+        "priority": "high",
+        "description": "User needs technical help or support"
+      }
+    ]
+  }
+}

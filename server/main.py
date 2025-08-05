@@ -28,7 +28,8 @@ from twilio.twiml.voice_response import VoiceResponse, Dial
 # Import your custom modules
 # Use the new byte-streaming functions
 from audio_processing.stt import transcribe_audio_bytes, transcribe_audio_file, load_model as load_stt_model 
-from nlu import enhanced_intent_classifier as intent_classifier
+# Switch to Hybrid NLU for better performance
+from nlu import hybrid_nlu as intent_classifier
 # Use the new byte-streaming functions
 from audio_processing.tts import text_to_speech_bytes, text_to_speech_file, initialize_tts_engine
 from core import reply_generator
@@ -42,6 +43,15 @@ logging.basicConfig(level=logging.INFO,
                     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
                     handlers=[logging.StreamHandler()]) # Logs to console
 logger = logging.getLogger(__name__)
+
+# Initialize Hybrid NLU and log startup info
+try:
+    hybrid_nlu_info = intent_classifier.get_hybrid_nlu().get_classifier_info()
+    logger.info(f"🚀 Call Assistant Server starting with {hybrid_nlu_info['name']} v{hybrid_nlu_info['version']}")
+    logger.info(f"📊 NLU Performance: {hybrid_nlu_info['accuracy']} accuracy, {hybrid_nlu_info['speed']} speed")
+    logger.info(f"🔧 Method: {hybrid_nlu_info['method']}")
+except Exception as e:
+    logger.warning(f"⚠️  Could not initialize Hybrid NLU info: {e}")
 
 # --- Twilio Configuration ---
 # Make sure to set these environment variables in your system
