@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversation Test - Call Assistant</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #1e1e1e;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            margin-top: 20px;
+        }
+        h1 {
+            color: #bb86fc;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background-color: #2c2c2c;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #bb86fc;
+            font-size: 1.4em;
+            font-weight: 600;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #c0c0c0;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #2c2c2c;
+            color: #e0e0e0;
+            border: 1px solid #444;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        textarea {
+            height: 80px;
+            resize: vertical;
+            font-size: 1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #bb86fc;
+            box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.25);
+        }
+        button {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            margin-right: 10px;
+            margin-bottom: 10px;
+            background-color: #bb86fc;
+            color: #121212;
+        }
+        button:hover {
+            background-color: #a06cd5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        button:active {
+            transform: translateY(0px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        button:disabled {
+            background-color: #444 !important;
+            color: #777 !important;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .recording {
+            background-color: #dc3545;
+        }
+        .recording:hover {
+            background-color: #c82333;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #2c2c2c;
+            border: 1px solid #444;
+        }
+        .error {
+            background-color: #b71c1c;
+            border-color: #d32f2f;
+            color: #ffcdd2;
+        }
+        .success {
+            background-color: #1b5e20;
+            border-color: #2e7d32;
+            color: #a5d6a7;
+        }
+        .conversation-history {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #444;
+            padding: 15px;
+            background-color: #252525;
+            border-radius: 8px;
+        }
+        .message {
+            margin-bottom: 12px;
+            padding: 12px 18px;
+            border-radius: 20px;
+        }
+        .user-message {
+            background-color: #bb86fc;
+            color: #121212;
+            text-align: right;
+            margin-left: 20%;
+        }
+        .assistant-message {
+            background-color: #2c2c2c;
+            color: #e0e0e0;
+            margin-right: 20%;
+        }
+        .audio-controls {
+            margin-top: 10px;
+        }
+        audio {
+            width: 100%;
+            margin-top: 10px;
+            filter: invert(1) hue-rotate(180deg);
+        }
+        .system-status {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .status-item {
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            background-color: #2c2c2c;
+            border: 1px solid #444;
+        }
+        .status-healthy {
+            background-color: #1b5e20;
+            color: #a5d6a7;
+            border-color: #2e7d32;
+        }
+        .status-error {
+            background-color: #b71c1c;
+            color: #ffcdd2;
+            border-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Conversation Test Interface</h1>
+        
+        <!-- Text-based NLU Test -->
+        <div class="test-section">
+            <h3>📝 Text-based NLU & Response Test</h3>
+            <div class="input-group">
+                <label for="textInput">Enter your message:</label>
+                <textarea id="textInput" placeholder="Type your message here... (e.g., 'Hello, I need help with my account')"></textarea>
+            </div>
+            <button onclick="testTextConversation()">Send Message</button>
+            <button onclick="clearConversation()">Clear History</button>
+            <div id="textResult" class="result" style="display: none;"></div>
+        </div>
+
+        <!-- Audio Recording Test -->
+        <div class="test-section">
+            <h3>🎤 Audio Recording & Speech Test</h3>
+            <p>Test the complete audio pipeline: recording → speech-to-text → NLU → response generation → text-to-speech</p>
+            <button id="recordBtn" onclick="toggleRecording()">🎤 Start Recording</button>
+            <button onclick="testAudioPlayback()">🔊 Test TTS</button>
+            <div class="audio-controls">
+                <audio id="recordedAudio" controls style="display: none;"></audio>
+                <audio id="responseAudio" controls style="display: none;"></audio>
+            </div>
+            <div id="audioResult" class="result" style="display: none;"></div>
+        </div>
+
+        <!-- Conversation History -->
+        <div class="test-section">
+            <h3>💬 Conversation History</h3>
+            <div id="conversationHistory" class="conversation-history">
+                <p style="text-align: center; color: #666;">No conversation yet. Start by sending a message above!</p>
+            </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="test-section">
+            <h3>⚡ System Status</h3>
+            <button onclick="checkSystemStatus()">Check Status</button>
+            <div id="statusResult" class="result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        let mediaRecorder;
+        let audioChunks = [];
+        let isRecording = false;
+        let conversationHistory = [];
+
+        // Test text-based conversation
+        async function testTextConversation() {
+            const textInput = document.getElementById('textInput');
+            const resultDiv = document.getElementById('textResult');
+            const userText = textInput.value.trim();
+            
+            if (!userText) {
+                showResult(resultDiv, 'Please enter a message', 'error');
+                return;
+            }
+
+            try {
+                showResult(resultDiv, 'Processing...', '');
+                
+                // Test NLU
+                const nluResponse = await fetch('/nlu/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: userText })
+                });
+                
+                if (!nluResponse.ok) {
+                    throw new Error(`NLU failed: ${nluResponse.status}`);
+                }
+                
+                const nluData = await nluResponse.json();
+                
+                // Test reply generation
+                const replyResponse = await fetch('/generate-reply/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        intent: nluData.intent,
+                        user_text: userText,
+                        entities: nluData.entities || {},
+                        staff_available: true
+                    })
+                });
+                
+                if (!replyResponse.ok) {
+                    throw new Error(`Reply generation failed: ${replyResponse.status}`);
+                }
+                
+                const replyData = await replyResponse.json();
+                
+                // Add to conversation history
+                addToConversation(userText, replyData.reply_text, nluData);
+                
+                // Show results
+                const resultText = `
+                    <strong>Intent:</strong> ${nluData.intent} (${(nluData.confidence * 100).toFixed(1)}%)<br>
+                    <strong>Entities:</strong> ${JSON.stringify(nluData.entities || {})}<br>
+                    <strong>Response:</strong> ${replyData.reply_text}
+                `;
+                
+                showResult(resultDiv, resultText, 'success');
+                textInput.value = '';
+                
+            } catch (error) {
+                showResult(resultDiv, `Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Audio recording functionality
+        async function toggleRecording() {
+            const recordBtn = document.getElementById('recordBtn');
+            const resultDiv = document.getElementById('audioResult');
+            
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+                    
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+                    
+                    mediaRecorder.onstop = async () => {
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                        const audioUrl = URL.createObjectURL(audioBlob);
+                        
+                        const recordedAudio = document.getElementById('recordedAudio');
+                        recordedAudio.src = audioUrl;
+                        recordedAudio.style.display = 'block';
+                        
+                        // Process the audio
+                        await processAudioRecording(audioBlob);
+                    };
+                    
+                    mediaRecorder.start();
+                    isRecording = true;
+                    recordBtn.textContent = '⏹️ Stop Recording';
+                    recordBtn.classList.add('recording');
+                    showResult(resultDiv, 'Recording... Speak now!', '');
+                    
+                } catch (error) {
+                    showResult(resultDiv, `Error accessing microphone: ${error.message}`, 'error');
+                }
+            } else {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                isRecording = false;
+                recordBtn.textContent = '🎤 Start Recording';
+                recordBtn.classList.remove('recording');
+                showResult(resultDiv, 'Processing audio...', '');
+            }
+        }
+
+        // Process recorded audio
+        async function processAudioRecording(audioBlob) {
+            const resultDiv = document.getElementById('audioResult');
+            
+            try {
+                const formData = new FormData();
+                formData.append('audio', audioBlob, 'recording.wav');
+                
+                const response = await fetch('/process-audio/', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Audio processing failed: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Add to conversation history
+                addToConversation(data.transcription, data.response, {
+                    intent: data.intent,
+                    confidence: data.confidence,
+                    entities: data.entities
+                });
+                
+                // Show results
+                const resultText = `
+                    <strong>Transcription:</strong> "${data.transcription}"<br>
+                    <strong>Intent:</strong> ${data.intent} (${(data.confidence * 100).toFixed(1)}%)<br>
+                    <strong>Response:</strong> ${data.response}
+                `;
+                
+                showResult(resultDiv, resultText, 'success');
+                
+                // Play TTS response if available
+                if (data.audio_response) {
+                    const responseAudio = document.getElementById('responseAudio');
+                    responseAudio.src = `data:audio/wav;base64,${data.audio_response}`;
+                    responseAudio.style.display = 'block';
+                    responseAudio.play();
+                }
+                
+            } catch (error) {
+                showResult(resultDiv, `Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Test TTS with sample text
+        async function testAudioPlayback() {
+            const resultDiv = document.getElementById('audioResult');
+            
+            try {
+                showResult(resultDiv, 'Generating speech...', '');
+                
+                const response = await fetch('/tts/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: 'Hello! This is a test of the text-to-speech system. How does it sound?' })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`TTS failed: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                const responseAudio = document.getElementById('responseAudio');
+                responseAudio.src = `data:audio/wav;base64,${data.audio}`;
+                responseAudio.style.display = 'block';
+                responseAudio.play();
+                
+                showResult(resultDiv, 'TTS test completed successfully!', 'success');
+                
+            } catch (error) {
+                showResult(resultDiv, `Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Check system status
+        async function checkSystemStatus() {
+            const resultDiv = document.getElementById('statusResult');
+            
+            try {
+                showResult(resultDiv, 'Checking system status...', '');
+                
+                const response = await fetch('/health');
+                
+                if (!response.ok) {
+                    throw new Error(`Health check failed: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                const statusText = `
+                    <strong>Status:</strong> ${data.status}<br>
+                    <strong>Whisper Model:</strong> ${data.whisper_loaded ? '✅ Loaded' : '❌ Not loaded'}<br>
+                    <strong>TTS Engine:</strong> ${data.tts_loaded ? '✅ Loaded' : '❌ Not loaded'}<br>
+                    <strong>NLU Model:</strong> ${data.nlu_loaded ? '✅ Loaded' : '❌ Not loaded'}<br>
+                    <strong>Uptime:</strong> ${data.uptime || 'Unknown'}
+                `;
+                
+                showResult(resultDiv, statusText, 'success');
+                
+            } catch (error) {
+                showResult(resultDiv, `Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Add message to conversation history
+        function addToConversation(userText, assistantResponse, nluData) {
+            conversationHistory.push({
+                user: userText,
+                assistant: assistantResponse,
+                intent: nluData.intent,
+                confidence: nluData.confidence,
+                timestamp: new Date()
+            });
+            
+            updateConversationDisplay();
+        }
+
+        // Update conversation display
+        function updateConversationDisplay() {
+            const historyDiv = document.getElementById('conversationHistory');
+            
+            if (conversationHistory.length === 0) {
+                historyDiv.innerHTML = '<p style="text-align: center; color: #666;">No conversation yet. Start by sending a message above!</p>';
+                return;
+            }
+            
+            let html = '';
+            conversationHistory.forEach((exchange, index) => {
+                html += `
+                    <div class="message user-message">
+                        <strong>You:</strong> ${exchange.user}
+                        <small style="display: block; margin-top: 5px; opacity: 0.7;">
+                            Intent: ${exchange.intent} (${(exchange.confidence * 100).toFixed(1)}%)
+                        </small>
+                    </div>
+                    <div class="message assistant-message">
+                        <strong>Assistant:</strong> ${exchange.assistant}
+                    </div>
+                `;
+            });
+            
+            historyDiv.innerHTML = html;
+            historyDiv.scrollTop = historyDiv.scrollHeight;
+        }
+
+        // Clear conversation history
+        function clearConversation() {
+            conversationHistory = [];
+            updateConversationDisplay();
+        }
+
+        // Show result in a div
+        function showResult(div, message, type) {
+            div.innerHTML = message;
+            div.className = 'result ' + type;
+            div.style.display = 'block';
+        }
+
+        // Allow Enter key to send message
+        document.getElementById('textInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                testTextConversation();
+            }
+        });
+
+        // Check system status on page load
+        window.addEventListener('load', checkSystemStatus);
+    </script>
+</body>
+</html>

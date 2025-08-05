@@ -1,5 +1,15 @@
 import logging
 import traceback
+import html
+
+def escape_xml_minimal(text: str) -> str:
+    """Custom XML escaping that only escapes essential characters (&, <, >) for TwiML.
+    Leaves apostrophes and quotes as they are since they don't break XML parsing
+    in the context of TwiML Say elements.
+    """
+    if not text:
+        return text
+    return text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 from fastapi import FastAPI, HTTPException, Body, File, UploadFile, Request, WebSocket, WebSocketDisconnect # Added WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse # Added PlainTextResponse for TwiML
 from fastapi.middleware.cors import CORSMiddleware
@@ -7,6 +17,8 @@ from fastapi.staticfiles import StaticFiles
 import os
 import tempfile
 import base64
+import hashlib
+import time
 from typing import Optional, Dict, Any
 from pathlib import Path
 from twilio.jwt.access_token import AccessToken
@@ -42,6 +54,80 @@ TWILIO_TWIML_APP_SID = os.environ.get("TWILIO_TWIML_APP_SID")
 CLIENT_IDENTITY = "browser_client_user" 
 # --------------------------------------------------------------------------------------
 
+# --- Response Cache ---
+# Simple in-memory cache for NLU responses
+response_cache = {}
+CACHE_TTL = 3600  # 1 hour cache TTL
+
+# --- Conversation State ---
+# Track conversation state for multi-turn dialogues
+conversation_state = {}  # Store by CallSid
+CONVERSATION_TIMEOUT = 300  # 5 minutes timeout for conversations
+
+def get_cache_key(text: str) -> str:
+    """Generate cache key from text"""
+    return hashlib.md5(text.lower().strip().encode()).hexdigest()
+
+def is_cache_valid(timestamp: float) -> bool:
+    """Check if cache entry is still valid"""
+    return time.time() - timestamp < CACHE_TTL
+
+def get_conversation_state(call_sid: str) -> Dict[str, Any]:
+    """Get or create conversation state for a call"""
+    if call_sid not in conversation_state:
+        conversation_state[call_sid] = {
+            'turn_count': 0,
+            'previous_intent': None,
+            'context': [],
+            'start_time': time.time()
+        }
+    return conversation_state[call_sid]
+
+def cleanup_old_conversations():
+    """Remove expired conversation states"""
+    current_time = time.time()
+    expired_calls = [
+        call_sid for call_sid, state in conversation_state.items()
+        if current_time - state['start_time'] > CONVERSATION_TIMEOUT
+    ]
+    for call_sid in expired_calls:
+        del conversation_state[call_sid]
+
+def get_recording_length(previous_intent: str = None, turn_count: int = 0) -> int:
+    """Determine recording length based on context"""
+    if turn_count == 0:  # First turn
+        return 15
+    elif previous_intent in ['greeting', 'yes_no_question', 'confirmation']:
+        return 8  # Short responses expected
+    elif previous_intent in ['complex_request', 'complaint', 'technical_issue']:
+        return 20  # Longer explanations expected
+    else:
+        return 12  # Default for follow-up
+
+def should_continue_conversation(intent: str, turn_count: int) -> bool:
+    """Determine if conversation should continue"""
+    if turn_count >= 5:  # Limit conversation length
+        return False
+    
+    # Continue for these intents
+    continue_intents = [
+        'greeting', 'question', 'request_info', 'clarification',
+        'yes_no_question', 'follow_up', 'partial_request'
+    ]
+    
+    # End conversation for these intents
+    end_intents = [
+        'goodbye', 'thank_you', 'complaint_resolved', 'transfer_request',
+        'emergency', 'satisfied'
+    ]
+    
+    if intent in end_intents:
+        return False
+    elif intent in continue_intents:
+        return True
+    else:
+        return turn_count < 3  # Default: continue for first few turns
+
 # --- Pydantic Models (ensure they are defined correctly) ---
 class STTResponse(BaseModel):
     transcribed_text: str
@@ -67,6 +153,12 @@ class ReplyRequest(BaseModel):
     user_text: str # Add this field to carry the original transcribed text
     entities: Optional[Dict[str, Any]] = None
     # text: str # This field was a bit ambiguous, user_text is clearer
+
+class GenerateReplyRequest(BaseModel):
+    intent: str
+    user_text: str
+    entities: Optional[Dict[str, Any]] = None
+    staff_available: Optional[bool] = True
 
 class ReplyResponse(BaseModel):
     reply_text: str
@@ -131,6 +223,7 @@ else:
 @app.on_event("startup")
 async def startup_event():
     logger.info("FastAPI Application Startup...")
+    app.state.start_time = time.time()  # Track startup time for uptime calculation
     load_stt_model()  # Pre-load Whisper model using the renamed import
     initialize_tts_engine() # Initialize TTS engine
     logger.info("Startup complete.")
@@ -146,6 +239,28 @@ async def read_root():
         logger.error(f"index.html not found at {html_file}")
         return {"message": "Welcome to the Voice Assistant API - Client files not found"}
 
+@app.get("/conversation-test.html")
+async def conversation_test():
+    logger.info("Conversation test endpoint accessed.")
+    # Serve the conversation test HTML file
+    html_file = CLIENT_DIR / "conversation-test.html"
+    if html_file.exists():
+        return FileResponse(html_file)
+    else:
+        logger.error(f"conversation-test.html not found at {html_file}")
+        return {"message": "Conversation test file not found"}
+
+@app.get("/test.html")
+async def twilio_test():
+    logger.info("Twilio test endpoint accessed.")
+    # Serve the Twilio test HTML file
+    html_file = CLIENT_DIR / "test.html"
+    if html_file.exists():
+        return FileResponse(html_file)
+    else:
+        logger.error(f"test.html not found at {html_file}")
+        return {"message": "Twilio test file not found"}
+
 @app.post("/")
 async def root_post_redirect(request: Request):
     logger.warning("POST request received at root '/'. Redirecting to '/voice' endpoint.")
@@ -157,7 +272,7 @@ async def root_post_redirect(request: Request):
     response = VoiceResponse()
     response.redirect('/voice', method='POST')
     
-    return PlainTextResponse(str(response), media_type="application/xml")
+    return PlainTextResponse(str(response), media_type="text/xml")
 
 class TokenRequest(BaseModel):
     identity: Optional[str] = None
@@ -224,28 +339,35 @@ async def speech_to_text(audio_file: UploadFile = File(...)):
 async def natural_language_understanding(request: NLURequest):
     try:
         logger.info(f"NLU request for text: '{request.text}'")
+        
+        # Check cache first
+        cache_key = get_cache_key(request.text)
+        if cache_key in response_cache:
+            cached_data, timestamp = response_cache[cache_key]
+            if is_cache_valid(timestamp):
+                logger.info(f"Cache hit for text: '{request.text}'")
+                return cached_data
+            else:
+                # Remove expired cache entry
+                del response_cache[cache_key]
+        
+        # Process request if not in cache or cache expired
         intent, entities, confidence = intent_classifier.classify_intent_and_extract_entities(request.text)
         logger.info(f"NLU result - Intent: {intent}, Entities: {entities}, Confidence: {confidence}")
-        return NLUResponse(text=request.text, intent=intent, entities=entities, confidence=confidence)
+        
+        # Create response
+        response = NLUResponse(text=request.text, intent=intent, entities=entities, confidence=confidence)
+        
+        # Cache the response
+        response_cache[cache_key] = (response, time.time())
+        logger.info(f"Response cached for text: '{request.text}'")
+        
+        return response
     except Exception as e:
         logger.error(f"Error in NLU endpoint: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Error during NLU processing: {str(e)}")
 
-@app.post("/tts/", response_class=FileResponse)
-async def text_to_speech_endpoint(request: TextToSpeechRequest):
-    temp_audio_file_path = None
-    try:
-        logger.info(f"TTS request for text: '{request.text}'")
-        # Using the original file-based TTS function here
-        temp_audio_file_path = await text_to_speech_file(request.text)
-        logger.info(f"TTS audio saved to {temp_audio_file_path}")
-        return FileResponse(path=temp_audio_file_path, media_type="audio/wav", filename="speech.wav")
-    except Exception as e:
-        logger.error(f"Error in TTS endpoint: {e}", exc_info=True)
-        if temp_audio_file_path and os.path.exists(temp_audio_file_path):
-            try: os.remove(temp_audio_file_path) 
-            except Exception as e_clean: logger.error(f"Error cleaning TTS temp file {temp_audio_file_path}: {e_clean}")
-        raise HTTPException(status_code=500, detail=f"Error during text-to-speech processing: {str(e)}")
+# Removed duplicate TTS endpoint - using the JSON-based one for frontend compatibility
 
 @app.post("/reply/", response_model=ReplyResponse)
 async def handle_reply(request_data: ReplyRequest):
@@ -272,6 +394,24 @@ async def handle_reply(request_data: ReplyRequest):
         return ReplyResponse(reply_text=response_text)
     except Exception as e:
         logger.error(f"Error in Reply endpoint: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Error generating reply: {str(e)}")
+
+@app.post("/generate-reply/", response_model=ReplyResponse)
+async def generate_reply_endpoint(request_data: GenerateReplyRequest):
+    try:
+        logger.info(f"Generate reply request: Intent='{request_data.intent}', User Text='{request_data.user_text}', Entities='{request_data.entities}', Staff Available='{request_data.staff_available}'")
+        
+        response_text = await reply_generator.generate_response_text(
+            intent=request_data.intent,
+            user_text=request_data.user_text,
+            entities=request_data.entities,
+            staff_available=request_data.staff_available
+        )
+        logger.info(f"Generated reply: '{response_text}'")
+        
+        return ReplyResponse(reply_text=response_text)
+    except Exception as e:
+        logger.error(f"Error in Generate Reply endpoint: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Error generating reply: {str(e)}")
 
 # Ensure Pydantic models used in endpoints are all defined, e.g. STTResponse
@@ -317,12 +457,16 @@ async def handle_voice(request_form: Request): # FastAPI will parse form data if
         protocol = "https" if "ngrok" in host else "http"
         recording_url = f"{protocol}://{host}/voice/recording"
         
+        # Use dynamic recording length for first turn
+        recording_length = get_recording_length(turn_count=0)
+        
         response.record(
             action=recording_url,  # Full URL for the recording endpoint
             method="POST",
-            max_length=30,  # Maximum recording length in seconds
+            max_length=recording_length,  # Dynamic recording length
             finish_on_key="#",  # Allow caller to finish with #
-            play_beep=True
+            play_beep=False,  # No beep for natural conversation
+            timeout=8  # Give users more time to respond
         )
     elif to_target:
         logger.info(f"TwiML /voice: Dialing external target: {to_target}")
@@ -345,20 +489,27 @@ async def handle_voice(request_form: Request): # FastAPI will parse form data if
         protocol = "https" if "ngrok" in host else "http"
         recording_url = f"{protocol}://{host}/voice/recording"
         
+        # Use dynamic recording length for first turn
+        recording_length = get_recording_length(turn_count=0)
+        
         response.record(
             action=recording_url,  # Full URL for the recording endpoint
             method="POST",
-            max_length=30,  # Maximum recording length in seconds
+            max_length=recording_length,  # Dynamic recording length
             finish_on_key="#",  # Allow caller to finish with #
-            play_beep=True
+            play_beep=False,  # No beep for natural conversation
+            timeout=8  # Give users more time to respond
         )
 
-    return PlainTextResponse(str(response), media_type='application/xml')
+    # Debug: Log the TwiML response being returned
+    twiml_response = str(response)
+    logger.info(f"Returning TwiML response: {twiml_response}")
+    return PlainTextResponse(twiml_response, media_type='text/xml')
 
 
 @app.post("/voice/recording")
 async def handle_voice_recording(request: Request):
-    """Handle recorded audio from Twilio voice calls"""
+    """Handle recorded audio from Twilio voice calls with multi-turn conversation"""
     logger.info(f"=== VOICE RECORDING ENDPOINT HIT ===")
     logger.info(f"Request method: {request.method}")
     logger.info(f"Request URL: {request.url}")
@@ -370,6 +521,13 @@ async def handle_voice_recording(request: Request):
     
     recording_url = form_data.get("RecordingUrl")
     call_sid = form_data.get("CallSid")
+    
+    # Clean up old conversations periodically
+    cleanup_old_conversations()
+    
+    # Get or create conversation state
+    conv_state = get_conversation_state(call_sid)
+    conv_state['turn_count'] += 1
     
     response = VoiceResponse()
     
@@ -392,15 +550,47 @@ async def handle_voice_recording(request: Request):
             logger.info(f"Recording download status: {audio_response.status_code}")
             
             if audio_response.status_code == 200:
-                # Process the audio with STT
-                transcribed_text = await transcribe_audio_bytes(audio_response.content)
-                logger.info(f"Transcribed text: {transcribed_text}")
+                # Process the audio with STT with better error handling
+                try:
+                    transcribed_text = await transcribe_audio_bytes(audio_response.content)
+                    logger.info(f"Transcribed text: {transcribed_text}")
+                    
+                    # Check if transcription is empty or too short
+                    if not transcribed_text or len(transcribed_text.strip()) < 2:
+                        logger.warning(f"Transcription too short or empty: '{transcribed_text}'")
+                        transcribed_text = "I didn't catch that"
+                        
+                except Exception as stt_error:
+                    logger.error(f"STT transcription failed: {str(stt_error)}")
+                    transcribed_text = "I'm having trouble hearing you"
                 
-                # Process with NLU
-                intent, entities, confidence = intent_classifier.classify_intent_and_extract_entities(transcribed_text)
-                logger.info(f"Intent: {intent}, Entities: {entities}, Confidence: {confidence}")
+                # Process with NLU with fallback handling
+                try:
+                    intent, entities, confidence = intent_classifier.classify_intent_and_extract_entities(transcribed_text)
+                    logger.info(f"Intent: {intent}, Entities: {entities}, Confidence: {confidence}")
+                    
+                    # If confidence is very low, treat as unclear request
+                    if confidence < 0.2:
+                        logger.warning(f"Low confidence transcription: {confidence}")
+                        intent = "unclear_request"
+                        entities = {}
+                        
+                except Exception as nlu_error:
+                    logger.error(f"NLU processing failed: {str(nlu_error)}")
+                    intent = "unclear_request"
+                    entities = {}
+                    confidence = 0.1
                 
-                # Generate response
+                # Update conversation context
+                conv_state['context'].append({
+                    'turn': conv_state['turn_count'],
+                    'user_text': transcribed_text,
+                    'intent': intent,
+                    'entities': entities,
+                    'confidence': confidence
+                })
+                
+                # Generate response with conversation context
                 staff_is_available = db_ops.get_staff_availability()
                 response_text = await reply_generator.generate_response_text(
                     intent=intent,
@@ -410,32 +600,86 @@ async def handle_voice_recording(request: Request):
                 )
                 logger.info(f"Generated response: {response_text}")
                 
-                # Log the call
-                db_ops.log_call(
-                    client_intent=intent,
-                    staff_available=staff_is_available,
-                    response_given=response_text
-                )
+                # Log the call (only on first turn or final turn)
+                if conv_state['turn_count'] == 1 or not should_continue_conversation(intent, conv_state['turn_count']):
+                    db_ops.log_call(
+                        client_intent=intent,
+                        staff_available=staff_is_available,
+                        response_given=response_text
+                    )
                 
-                # Speak the response back to the caller
-                response.say(response_text)
+                # Speak the response back to the caller (escape XML characters)
+                escaped_response_text = escape_xml_minimal(response_text)
+                response.say(escaped_response_text)
                 response.pause(length=1)
-                response.say("Thank you for calling. Have a great day!")
+                
+                # Determine if conversation should continue
+                if should_continue_conversation(intent, conv_state['turn_count']):
+                    # Continue conversation
+                    logger.info(f"Continuing conversation for call {call_sid}, turn {conv_state['turn_count']}")
+                    
+                    # Add appropriate follow-up prompt based on intent
+                    if intent in ['greeting', 'general_inquiry']:
+                        response.say(escape_xml_minimal("Is there anything specific I can help you with?"))
+                    elif intent in ['question', 'request_info']:
+                        response.say(escape_xml_minimal("Do you have any other questions?"))
+                    elif intent in ['complaint', 'technical_issue']:
+                        response.say(escape_xml_minimal("Is there anything else about this issue I can help clarify?"))
+                    else:
+                        response.say(escape_xml_minimal("Is there anything else I can help you with?"))
+                    
+                    # Set up next recording with dynamic length
+                    host = request.headers.get("host", "localhost:8000")
+                    protocol = "https" if "ngrok" in host else "http"
+                    recording_url = f"{protocol}://{host}/voice/recording"
+                    
+                    recording_length = get_recording_length(conv_state['previous_intent'], conv_state['turn_count'])
+                    
+                    response.record(
+                        action=recording_url,
+                        method="POST",
+                        max_length=recording_length,
+                        finish_on_key="#",
+                        play_beep=False,
+                        timeout=8  # Give users more time to respond
+                    )
+                else:
+                    # End conversation
+                    logger.info(f"Ending conversation for call {call_sid} after {conv_state['turn_count']} turns")
+                    response.say(escape_xml_minimal("Thank you for calling. Have a great day!"))
+                    # Clean up conversation state
+                    if call_sid in conversation_state:
+                        del conversation_state[call_sid]
+                
+                # Update previous intent for next turn
+                conv_state['previous_intent'] = intent
                 
             else:
                 logger.error(f"Failed to download recording: {audio_response.status_code}")
-                response.say("I'm sorry, there was an issue processing your request. Please try again.")
+                response.say(escape_xml_minimal("I'm sorry, there was an issue processing your request. Please try again."))
+                # Clean up conversation state on error
+                if call_sid in conversation_state:
+                    del conversation_state[call_sid]
                 
         except Exception as e:
             logger.error(f"Error processing voice recording: {e}")
             logger.error(f"Error type: {type(e).__name__}")
             logger.error(f"Error traceback: {traceback.format_exc()}")
-            response.say("I'm sorry, there was an error processing your request. Please try again.")
+            response.say(escape_xml_minimal("I'm sorry, there was an error processing your request. Please try again."))
+            # Clean up conversation state on error
+            if call_sid in conversation_state:
+                del conversation_state[call_sid]
     else:
         logger.warning("No recording URL provided")
-        response.say("I'm sorry, no recording was received. Please try again.")
+        response.say(escape_xml_minimal("I'm sorry, no recording was received. Please try again."))
+        # Clean up conversation state on error
+        if call_sid in conversation_state:
+            del conversation_state[call_sid]
     
-    return PlainTextResponse(str(response), media_type='application/xml')
+    # Debug: Log the TwiML response being returned
+    twiml_response = str(response)
+    logger.info(f"Recording endpoint returning TwiML response: {twiml_response}")
+    return PlainTextResponse(twiml_response, media_type='text/xml')
 
 
 @app.websocket("/ws/audio")
@@ -503,7 +747,117 @@ async def websocket_audio_endpoint(websocket: WebSocket):
         logger.info("WebSocket connection closed.")
 
 
-# Duplicate endpoints removed - using the original definitions above
+# Additional endpoints for conversation testing
+
+@app.post("/process-audio/")
+async def process_audio_endpoint(audio: UploadFile = File(...)):
+    """Process uploaded audio file for conversation testing"""
+    try:
+        # Read audio file
+        audio_content = await audio.read()
+        
+        # Transcribe audio
+        transcribed_text = await transcribe_audio_bytes(audio_content)
+        
+        if not transcribed_text or not transcribed_text.strip():
+            logger.warning(f"Empty transcription result for audio of {len(audio_content)} bytes")
+            # Return a more helpful response instead of failing completely
+            return {
+                "transcribed_text": "",
+                "intent": "unclear",
+                "entities": [],
+                "confidence": 0.0,
+                "reply_text": "I'm sorry, I couldn't hear you clearly. Could you please repeat that?",
+                "reply_audio": ""
+            }
+        
+        logger.info(f"Audio processing - Transcribed: '{transcribed_text}'")
+        
+        # Process with NLU
+        intent, entities, confidence = intent_classifier.classify_intent_and_extract_entities(transcribed_text)
+        logger.info(f"Audio processing - Intent: {intent}, Confidence: {confidence}")
+        
+        # Generate reply
+        assistant_reply = await reply_generator.generate_response_text(
+            intent=intent,
+            user_text=transcribed_text,
+            entities=entities,
+            staff_available=True
+        )
+        
+        # Generate TTS audio
+        tts_audio_bytes = await text_to_speech_bytes(assistant_reply)
+        audio_base64 = None
+        if tts_audio_bytes:
+            audio_base64 = base64.b64encode(tts_audio_bytes).decode('utf-8')
+        
+        return {
+            "transcription": transcribed_text,
+            "intent": intent,
+            "confidence": confidence,
+            "entities": entities,
+            "response": assistant_reply,
+            "audio_response": audio_base64
+        }
+        
+    except Exception as e:
+        logger.error(f"Error processing audio: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/tts/")
+async def text_to_speech_endpoint(request: dict = Body(...)):
+    """Convert text to speech for testing"""
+    try:
+        text = request.get('text', '')
+        if not text:
+            raise HTTPException(status_code=400, detail="No text provided")
+        
+        # Generate TTS audio
+        tts_audio_bytes = await text_to_speech_bytes(text)
+        
+        if not tts_audio_bytes:
+            raise HTTPException(status_code=500, detail="Failed to generate speech")
+        
+        audio_base64 = base64.b64encode(tts_audio_bytes).decode('utf-8')
+        
+        return {
+            "text": text,
+            "audio": audio_base64
+        }
+        
+    except Exception as e:
+        logger.error(f"Error in TTS: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/health")
+async def health_check():
+    """System health check for testing interface"""
+    try:
+        # Check if models are loaded by importing and checking global variables
+        from audio_processing.stt import model as whisper_model
+        from audio_processing.tts import engine as tts_engine
+        
+        whisper_loaded = whisper_model is not None
+        tts_loaded = tts_engine is not None
+        nlu_loaded = intent_classifier is not None
+        
+        return {
+            "status": "healthy",
+            "whisper_loaded": whisper_loaded,
+            "tts_loaded": tts_loaded,
+            "nlu_loaded": nlu_loaded,
+            "uptime": f"{time.time() - app.state.start_time:.1f} seconds" if hasattr(app.state, 'start_time') else "unknown"
+        }
+        
+    except Exception as e:
+        logger.error(f"Health check error: {e}")
+        return {
+            "status": "error",
+            "error": str(e),
+            "whisper_loaded": False,
+            "tts_loaded": False,
+            "nlu_loaded": False
+        }
 
 
 if __name__ == "__main__":

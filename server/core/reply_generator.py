@@ -10,6 +10,11 @@ INTENT_GOODBYE = "goodbye"   # New intent
 INTENT_THANK_YOU = "thank_you" # New intent
 INTENT_GENERAL_INQUIRY = "general_inquiry" # For knowledge base
 INTENT_PRODUCT_INQUIRY = "product_inquiry" # For knowledge base
+INTENT_UNCLEAR_REQUEST = "unclear_request" # For poor audio quality or unclear speech
+INTENT_COMPLAINT = "complaint" # For customer complaints
+INTENT_APPOINTMENT = "appointment" # For scheduling appointments
+INTENT_PRICING = "pricing" # For pricing inquiries
+INTENT_LOCATION = "location" # For location/address inquiries
 
 # Import database components
 import sys
@@ -34,7 +39,12 @@ RESPONSE_TEMPLATES = {
     INTENT_GOODBYE: "Goodbye! Have a great day.",      # Response for goodbye
     INTENT_THANK_YOU: "You're welcome!",                 # Response for thank_you
     INTENT_GENERAL_INQUIRY: "I'll check our information for that. One moment...", # Placeholder
-    INTENT_PRODUCT_INQUIRY: "Let me see what I can find about that product..."  # Placeholder
+    INTENT_PRODUCT_INQUIRY: "Let me see what I can find about that product...",  # Placeholder
+    INTENT_UNCLEAR_REQUEST: "I'm sorry, I didn't quite catch that. Could you please speak a bit louder and slower? Or would you like me to connect you to an agent?",  # For unclear speech
+    INTENT_COMPLAINT: "I understand you're having an issue. Let me help you with that or connect you to someone who can assist you better. Can you tell me more about the problem?",  # For complaints
+    INTENT_APPOINTMENT: "I can help you with scheduling. Let me check our availability or connect you to someone who can book an appointment for you.",  # For appointments
+    INTENT_PRICING: "I can help you with pricing information. Let me look that up for you or connect you to someone who can provide detailed pricing.",  # For pricing
+    INTENT_LOCATION: "I can help you with our location and address information. Let me get that for you."  # For location inquiries
 }
 
 # Add new contextual intents if you define them

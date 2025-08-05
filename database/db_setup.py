@@ -74,8 +74,8 @@ def setup_database():
                 BusinessHours(day_of_week=2, open_time="09:00", close_time="18:00"), # Wednesday (extended)
                 BusinessHours(day_of_week=3, open_time="09:00", close_time="17:00"), # Thursday
                 BusinessHours(day_of_week=4, open_time="10:00", close_time="16:00"), # Friday (shorter)
-                BusinessHours(day_of_week=5, is_closed=True), # Saturday
-                BusinessHours(day_of_week=6, is_closed=True)  # Sunday
+                BusinessHours(day_of_week=5, open_time="00:00", close_time="00:00", is_closed=True), # Saturday
+                BusinessHours(day_of_week=6, open_time="00:00", close_time="00:00", is_closed=True)  # Sunday
             ]
             session.add_all(default_hours)
             # Add a special holiday closure

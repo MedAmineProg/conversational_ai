@@ -8,9 +8,10 @@ import tempfile
 from pydub import AudioSegment
 import asyncio
 import functools # Add this import
+import librosa # For audio resampling
 
-# Load the Whisper model
-MODEL_SIZE = "base"
+# Load the Whisper model - using small with optimized parameters for phone calls
+MODEL_SIZE = "small"  # Good balance of speed and accuracy with optimized parameters
 model = None
 
 # Audio parameters expected by Whisper (typically)
@@ -45,7 +46,56 @@ async def transcribe_audio_bytes(audio_bytes: bytes) -> str:
         
         # Method 1: Save to a temporary WAV file in memory and reload (simpler to implement initially)
         # This adds some I/O overhead but leverages existing audio libraries well.
-        audio_segment = AudioSegment(data=audio_bytes, sample_width=SAMPLE_WIDTH, frame_rate=SAMPLE_RATE, channels=CHANNELS)
+        
+        # Try to detect audio format and handle different formats more flexibly
+        try:
+            # First, try with the expected format
+            audio_segment = AudioSegment(data=audio_bytes, sample_width=SAMPLE_WIDTH, frame_rate=SAMPLE_RATE, channels=CHANNELS)
+        except ValueError as format_error:
+            # If that fails, try to load as raw audio and let pydub figure out the format
+            print(f"Failed with expected format: {format_error}")
+            print(f"Audio data length: {len(audio_bytes)} bytes")
+            print(f"Expected format: {SAMPLE_WIDTH} bytes/sample, {SAMPLE_RATE} Hz, {CHANNELS} channels")
+            print(f"Expected data length should be multiple of: {SAMPLE_WIDTH * CHANNELS}")
+            
+            # Try different approaches to handle the audio data
+            try:
+                # Method 2: Try to load from bytes directly without format assumptions
+                audio_io = io.BytesIO(audio_bytes)
+                audio_segment = AudioSegment.from_file(audio_io)
+                print(f"Successfully loaded audio using from_file method")
+            except Exception as e2:
+                print(f"from_file method also failed: {e2}")
+                
+                # Method 3: Try with different sample widths
+                for sample_width in [1, 2, 4]:  # 8-bit, 16-bit, 32-bit
+                    for channels in [1, 2]:  # mono, stereo
+                        if len(audio_bytes) % (sample_width * channels) == 0:
+                            try:
+                                audio_segment = AudioSegment(data=audio_bytes, sample_width=sample_width, frame_rate=SAMPLE_RATE, channels=channels)
+                                print(f"Successfully loaded with sample_width={sample_width}, channels={channels}")
+                                break
+                            except ValueError:
+                                continue
+                    else:
+                        continue
+                    break
+                else:
+                    # If all methods fail, raise the original error
+                    raise format_error
+        
+        # Simple audio enhancement for better speech detection
+        # Normalize audio levels
+        audio_segment = audio_segment.normalize()
+        
+        # Amplify quiet audio aggressively for better speech detection
+        if audio_segment.dBFS < -10:
+            # Boost quiet audio significantly
+            boost_db = abs(audio_segment.dBFS + 5)  # Target -5 dBFS
+            audio_segment = audio_segment + boost_db
+        
+        # Add gain to ensure speech is detectable
+        audio_segment = audio_segment + 5  # 5dB boost for better detection
         
         # Create a temporary in-memory file for Whisper processing
         with io.BytesIO() as wav_io:
@@ -60,16 +110,33 @@ async def transcribe_audio_bytes(audio_bytes: bytes) -> str:
             audio_np, samplerate = sf.read(wav_io, dtype='float32')
 
         if samplerate != SAMPLE_RATE:
-            # Resample if necessary, though client should send at correct rate
-            # This is a more complex step, ideally client sends correct format
-            print(f"Warning: Audio sample rate {samplerate} differs from expected {SAMPLE_RATE}. Resampling not implemented here.")
-            # For simplicity, we'll proceed, but this could affect accuracy.
+            # Resample audio to the expected sample rate using librosa
+            print(f"Resampling audio from {samplerate} Hz to {SAMPLE_RATE} Hz")
+            audio_np = librosa.resample(audio_np, orig_sr=samplerate, target_sr=SAMPLE_RATE)
+            samplerate = SAMPLE_RATE
 
         print(f"Transcribing audio chunk of length: {len(audio_np)/samplerate:.2f}s")
         # Run transcription in a thread pool executor as it's CPU-bound
         loop = asyncio.get_event_loop()
-        # Use functools.partial to correctly pass keyword arguments
-        transcribe_func = functools.partial(loaded_model.transcribe, audio_np, fp16=False)
+        # Use functools.partial to correctly pass keyword arguments with better options for phone calls
+        transcribe_func = functools.partial(
+            loaded_model.transcribe, 
+            audio_np, 
+            fp16=False,
+            language="en",  # Assume English for better accuracy
+            task="transcribe",  # Explicit transcription task
+            temperature=0.0,  # Deterministic for consistent results
+            best_of=2,  # Reduced for faster processing
+            beam_size=5,  # Balanced beam search for speed/accuracy
+            patience=1.0,  # Reduced patience for faster processing
+            suppress_tokens="-1",  # Suppress common noise tokens
+            initial_prompt="Phone conversation transcription.",  # Shorter prompt
+            condition_on_previous_text=False,  # Don't condition on previous text for short calls
+            no_speech_threshold=0.1,  # Balanced threshold for speech detection
+            logprob_threshold=-1.0,  # Balanced threshold for accepting transcriptions
+            compression_ratio_threshold=1.5,  # Balanced threshold for speech patterns
+            word_timestamps=False  # Disable word timestamps for better performance
+        )
         result = await loop.run_in_executor(None, transcribe_func)
         transcribed_text = result["text"]
         print(f"Transcription chunk result: {transcribed_text}")
@@ -78,8 +145,8 @@ async def transcribe_audio_bytes(audio_bytes: bytes) -> str:
 
     except Exception as e:
         print(f"Error during streaming transcription: {e}")
-        # Depending on the error, you might want to return empty string or re-raise
-        return "" # Return empty on error to avoid breaking flow
+        # Re-raise the exception with more context for better debugging
+        raise Exception(f"Audio transcription failed: {str(e)}") from e
 
 # Keep the old function for compatibility or other use cases if needed, or remove it.
 async def transcribe_audio_file(input_audio_file_path: str) -> str:

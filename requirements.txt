@@ -12,6 +12,7 @@ requests
 pydub
 SpeechRecognition
 openai-whisper
+librosa
 TTS
 spacy
 Faker

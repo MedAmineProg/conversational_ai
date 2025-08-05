@@ -5,10 +5,63 @@ from typing import Tuple, Dict, Any, Optional, List
 from transformers import pipeline, AutoTokenizer, AutoModelForSequenceClassification
 import logging
 from functools import lru_cache
+import threading
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+# Global model cache singleton
+class ModelCache:
+    """Singleton class to cache heavy ML models and prevent reloading"""
+    _instance = None
+    _lock = threading.Lock()
+    
+    def __new__(cls):
+        if cls._instance is None:
+            with cls._lock:
+                if cls._instance is None:
+                    cls._instance = super().__new__(cls)
+                    cls._instance._initialized = False
+        return cls._instance
+    
+    def __init__(self):
+        if not self._initialized:
+            self._intent_classifier = None
+            self._nlp_model = None
+            self._initialized = True
+            logger.info("ModelCache initialized")
+    
+    def get_intent_classifier(self):
+        """Get cached BART intent classifier, load if not cached"""
+        if self._intent_classifier is None:
+            try:
+                logger.info("Loading BART model for intent classification...")
+                self._intent_classifier = pipeline(
+                    "text-classification",
+                    model="facebook/bart-large-mnli",
+                    return_all_scores=True
+                )
+                logger.info("BART model loaded and cached successfully")
+            except Exception as e:
+                logger.warning(f"Could not load BART model: {e}")
+                self._intent_classifier = None
+        return self._intent_classifier
+    
+    def get_nlp_model(self):
+        """Get cached spaCy model, load if not cached"""
+        if self._nlp_model is None:
+            try:
+                logger.info("Loading spaCy model...")
+                self._nlp_model = spacy.load("en_core_web_sm")
+                logger.info("spaCy model loaded and cached successfully")
+            except OSError:
+                logger.warning("spaCy en_core_web_sm model not found. Using basic entity extraction.")
+                self._nlp_model = None
+        return self._nlp_model
+
+# Global cache instance
+model_cache = ModelCache()
 
 # --- Intent Definitions ---
 INTENT_LEAVE_MESSAGE = "leave_message"
@@ -112,7 +165,8 @@ INTENT_KEYWORDS = {
     ],
     INTENT_SPEAK_TO_AGENT: [
         r"speak to.*", r"talk to.*agent", r"human", r"representative",
-        r"customer service", r"connect me", r"operator", r"person"
+        r"customer service", r"connect me", r"operator", r"person",
+        r"don't.*have.*agent", r"need.*agent", r"want.*agent", r"get.*agent"
     ],
     INTENT_GREETING: [
         r"hello", r"hi", r"hey", r"good morning", r"good afternoon", r"howdy"
@@ -151,32 +205,12 @@ class EnhancedIntentClassifier:
         self._initialize_models()
     
     def _initialize_models(self):
-        """Initialize spaCy and transformer models"""
-        try:
-            # Load spaCy model for entity extraction
-            self.nlp = spacy.load("en_core_web_sm")
-            logger.info("spaCy model loaded successfully")
-        except OSError:
-            logger.warning("spaCy en_core_web_sm model not found. Using basic entity extraction.")
-            self.nlp = None
+        """Initialize models using cached instances"""
+        # Use cached models from the global cache
+        self.nlp = model_cache.get_nlp_model()
+        self.intent_classifier = model_cache.get_intent_classifier()
         
-        try:
-            # Use a lightweight transformer model for intent classification
-            model_name = "microsoft/DialoGPT-medium"
-            # Fallback to a simpler model if the above is not available
-            try:
-                self.intent_classifier = pipeline(
-                    "text-classification",
-                    model="facebook/bart-large-mnli",
-                    return_all_scores=True
-                )
-                logger.info("BART model loaded for intent classification")
-            except Exception:
-                logger.warning("BART model not available, using rule-based classification")
-                self.intent_classifier = None
-        except Exception as e:
-            logger.warning(f"Could not load transformer model: {e}")
-            self.intent_classifier = None
+        logger.info("Models initialized from cache")
     
     @lru_cache(maxsize=128)
     def _classify_with_transformer(self, text: str) -> Tuple[str, float]:
@@ -327,9 +361,9 @@ class EnhancedIntentClassifier:
         positive_patterns = [r'^yes$', r'^yeah$', r'^yep$', r'^sure$', r'^ok$', r'^alright$', 
                            r'^absolutely$', r'^definitely$', r'please do', r'go ahead']
         
-        # Negative responses
-        negative_patterns = [r'^no$', r'^nope$', r'^nah$', r'^not really$', r"don't", 
-                           r'^negative$', r"i don't think so"]
+        # Negative responses (more specific to avoid false matches)
+        negative_patterns = [r'^no$', r'^nope$', r'^nah$', r'^not really$', r"^don't$", 
+                           r'^negative$', r"^i don't think so$", r"^no thanks$"]
         
         for pattern in positive_patterns:
             if re.search(pattern, text_lower):

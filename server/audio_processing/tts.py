@@ -12,12 +12,32 @@ def initialize_tts_engine():
     if engine is None:
         print("Initializing TTS engine...")
         engine = pyttsx3.init()
-        # Optional: Configure voice, rate, volume
-        # voices = engine.getProperty('voices')
-        # engine.setProperty('voice', voices[0].id) 
-        # engine.setProperty('rate', 150)
-        # engine.setProperty('volume', 0.9)
-        print("TTS engine initialized.")
+        
+        # Configure voice properties for more natural speech
+        voices = engine.getProperty('voices')
+        
+        # Try to find a female voice for more pleasant sound
+        selected_voice = None
+        for voice in voices:
+            if 'female' in voice.name.lower() or 'zira' in voice.name.lower() or 'hazel' in voice.name.lower():
+                selected_voice = voice
+                break
+        
+        # If no female voice found, use the first available voice
+        if selected_voice is None and voices:
+            selected_voice = voices[0]
+        
+        if selected_voice:
+            engine.setProperty('voice', selected_voice.id)
+            print(f"Selected voice: {selected_voice.name}")
+        
+        # Set slower speech rate for more natural delivery (default is usually 200)
+        engine.setProperty('rate', 120)  # Slower rate for clearer speech
+        
+        # Set volume to comfortable level
+        engine.setProperty('volume', 0.85)  # Slightly lower volume
+        
+        print("TTS engine initialized with improved voice settings.")
     return engine
 
 def _save_to_bytes_sync(tts_engine, text: str) -> bytes:
