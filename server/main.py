@@ -236,6 +236,15 @@ async def startup_event():
     app.state.start_time = time.time()  # Track startup time for uptime calculation
     load_stt_model()  # Pre-load Whisper model using the renamed import
     initialize_tts_engine() # Initialize TTS engine
+    
+    # Initialize LLM integration for enhanced responses
+    try:
+        await reply_generator.initialize_llm_integration()
+        logger.info("✅ LLM integration initialized successfully")
+    except Exception as e:
+        logger.warning(f"⚠️ LLM integration failed to initialize: {e}")
+        logger.info("📝 System will use template-based responses as fallback")
+    
     logger.info("Startup complete.")
 
 @app.get("/")
@@ -851,22 +860,34 @@ async def health_check():
         tts_loaded = tts_engine is not None
         nlu_loaded = intent_classifier is not None
         
+        # Get LLM status
+        llm_status = reply_generator.get_llm_status()
+        
         return {
             "status": "healthy",
             "whisper_loaded": whisper_loaded,
             "tts_loaded": tts_loaded,
             "nlu_loaded": nlu_loaded,
+            "llm_status": llm_status,
             "uptime": f"{time.time() - app.state.start_time:.1f} seconds" if hasattr(app.state, 'start_time') else "unknown"
         }
         
     except Exception as e:
         logger.error(f"Health check error: {e}")
+        
+        # Try to get LLM status even during errors
+        try:
+            llm_status = reply_generator.get_llm_status()
+        except:
+            llm_status = {"llm_available": False, "error": "Status check failed"}
+        
         return {
             "status": "error",
             "error": str(e),
             "whisper_loaded": False,
             "tts_loaded": False,
-            "nlu_loaded": False
+            "nlu_loaded": False,
+            "llm_status": llm_status
         }
 
 

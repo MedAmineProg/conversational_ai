@@ -1,0 +1,51 @@
+# LLM Integration Dependencies
+# Install with: pip install -r requirements_llm.txt
+
+# Core LLM libraries
+openai>=1.0.0                    # OpenAI API client (compatible with Groq, OpenRouter)
+aiohttp>=3.8.0                   # Async HTTP client
+httpx>=0.24.0                    # Modern HTTP client with async support
+
+# Google AI
+google-generativeai>=0.3.0       # Google Gemini API
+
+# HuggingFace
+transformers>=4.30.0              # HuggingFace transformers
+huggingface-hub>=0.16.0           # HuggingFace Hub API
+
+# Data processing and analysis
+pandas>=1.5.0                    # Data analysis for benchmarking
+numpy>=1.21.0                     # Numerical computing
+matplotlib>=3.5.0                 # Plotting for performance charts
+seaborn>=0.11.0                   # Statistical plotting
+
+# Async and concurrency
+aiofiles>=23.0.0                  # Async file operations
+asyncio-throttle>=1.0.0           # Rate limiting for API calls
+
+# Caching and optimization
+cachetools>=5.0.0                 # In-memory caching
+redis>=4.5.0                      # Redis caching (optional)
+
+# Monitoring and logging
+psutil>=5.9.0                     # System monitoring
+rich>=13.0.0                      # Rich console output
+
+# Configuration and utilities
+python-dotenv>=1.0.0              # Environment variable management
+pydantic>=2.0.0                   # Data validation
+typing-extensions>=4.5.0          # Extended typing support
+
+# Testing and development
+pytest>=7.0.0                     # Testing framework
+pytest-asyncio>=0.21.0            # Async testing
+pytest-mock>=3.10.0               # Mocking for tests
+
+# Optional: Local LLM support
+# ollama>=0.1.0                   # Ollama Python client (uncomment if using local LLMs)
+# llama-cpp-python>=0.2.0         # Local LLM inference (uncomment if needed)
+
+# Optional: Advanced features
+# tiktoken>=0.5.0                 # Token counting for OpenAI models
+# sentence-transformers>=2.2.0    # Semantic similarity
+# faiss-cpu>=1.7.0                # Vector similarity search

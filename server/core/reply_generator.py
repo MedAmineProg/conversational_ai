@@ -29,6 +29,9 @@ INTENT_EMERGENCY = "emergency"
 # Import database components
 import sys
 import os
+import asyncio
+import logging
+from typing import Optional, Dict, Any
 
 # Adjust the path to include the project root directory if reply_generator.py is in a subdirectory
 project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -37,6 +40,179 @@ if project_root not in sys.path:
 
 from database.db_setup import get_session, KnowledgeBase # Assuming db_setup.py is in a 'database' directory at project root
 from sqlalchemy import or_
+
+# LLM Integration imports
+try:
+    from .llm_manager import CloudLLMManager, QueryComplexity
+    from .llm_config import LLMConfig
+    LLM_AVAILABLE = True
+except ImportError as e:
+    print(f"Warning: LLM integration not available: {e}")
+    LLM_AVAILABLE = False
+
+# Configure logging
+logger = logging.getLogger(__name__)
+
+# Global LLM manager instance
+_llm_manager = None
+
+class LLMEnhancedReplyGenerator:
+    """LLM-Enhanced Reply Generator for intelligent, contextual responses"""
+    
+    def __init__(self):
+        self.llm_manager = None
+        self.fallback_mode = True
+        self.llm_enabled = LLM_AVAILABLE
+        
+    async def initialize(self):
+        """Initialize LLM manager if available"""
+        if not self.llm_enabled:
+            logger.info("LLM integration disabled - using template-based responses")
+            return
+        
+        try:
+            config = LLMConfig()
+            enabled_providers = config.get_enabled_providers()
+            
+            if not enabled_providers:
+                logger.warning("No LLM providers enabled - using template-based responses")
+                self.fallback_mode = True
+                return
+            
+            self.llm_manager = CloudLLMManager()
+            # Initialize providers based on config
+            for provider_name, provider_config in enabled_providers.items():
+                # Add providers to the manager based on configuration
+                # This will be handled by the CloudLLMManager's internal logic
+                pass
+            self.fallback_mode = False
+            
+            logger.info(f"LLM integration initialized with {len(enabled_providers)} provider(s)")
+            
+        except Exception as e:
+            logger.error(f"Failed to initialize LLM manager: {e}")
+            self.fallback_mode = True
+    
+    def _determine_query_complexity(self, intent: str, user_text: str, entities: dict) -> QueryComplexity:
+        """Determine query complexity based on intent and content"""
+        # Simple intents
+        simple_intents = [INTENT_GREETING, INTENT_GOODBYE, INTENT_THANK_YOU, INTENT_ASK_HOURS]
+        if intent in simple_intents:
+            return QueryComplexity.SIMPLE
+        
+        # Complex intents
+        complex_intents = [INTENT_TECHNICAL_SUPPORT, INTENT_COMPLAINT, INTENT_PRICING]
+        if intent in complex_intents:
+            return QueryComplexity.COMPLEX
+        
+        # Reasoning intents
+        reasoning_intents = [INTENT_PRODUCT_INQUIRY, INTENT_INFORMATION_REQUEST]
+        if intent in reasoning_intents:
+            return QueryComplexity.REASONING
+        
+        # Determine by text length and complexity
+        if len(user_text.split()) > 20:
+            return QueryComplexity.COMPLEX
+        elif len(user_text.split()) > 10:
+            return QueryComplexity.MEDIUM
+        else:
+            return QueryComplexity.SIMPLE
+    
+    def _create_llm_prompt(self, intent: str, user_text: str, entities: dict, 
+                          staff_available: bool, previous_intent: str = None) -> str:
+        """Create an optimized prompt for LLM response generation"""
+        
+        # Base context
+        context = [
+            "You are a professional call center assistant for a business.",
+            "Provide helpful, concise, and friendly responses.",
+            "Always maintain a professional and courteous tone."
+        ]
+        
+        # Add intent-specific context
+        if intent in [INTENT_EMERGENCY, INTENT_TECHNICAL_SUPPORT]:
+            context.append("This is an urgent matter requiring immediate attention.")
+        elif intent in [INTENT_COMPLAINT]:
+            context.append("The caller has a complaint. Be empathetic and solution-focused.")
+        elif intent in [INTENT_APPOINTMENT, INTENT_APPOINTMENT_BOOKING]:
+            context.append("The caller wants to schedule an appointment. Be helpful with scheduling.")
+        
+        # Add availability context
+        if not staff_available:
+            context.append("No agents are currently available. Offer alternatives like callbacks or messages.")
+        
+        # Add entity context
+        if entities:
+            entity_info = ", ".join([f"{k}: {v}" for k, v in entities.items()])
+            context.append(f"Extracted information: {entity_info}")
+        
+        # Add previous context
+        if previous_intent:
+            context.append(f"Previous intent was: {previous_intent}")
+        
+        # Create the prompt
+        prompt = "\n".join(context) + "\n\n"
+        prompt += f"Intent: {intent}\n"
+        prompt += f"Caller said: \"{user_text}\"\n\n"
+        prompt += "Provide a helpful response (keep it under 100 words):"
+        
+        return prompt
+    
+    async def generate_llm_response(self, intent: str, user_text: str = "", 
+                                  entities: dict = None, staff_available: bool = True, 
+                                  previous_intent: str = None) -> Optional[str]:
+        """Generate response using LLM"""
+        if self.fallback_mode or not self.llm_manager:
+            return None
+        
+        try:
+            # Determine complexity
+            complexity = self._determine_query_complexity(intent, user_text, entities or {})
+            
+            # Create optimized prompt
+            prompt = self._create_llm_prompt(intent, user_text, entities or {}, 
+                                           staff_available, previous_intent)
+            
+            # Generate response
+            response = await self.llm_manager.generate_response(
+                prompt, 
+                complexity=complexity
+            )
+            
+            if response and response.content:
+                logger.info(f"LLM response generated using {response.provider} ({response.response_time:.2f}s)")
+                return response.content.strip()
+            
+        except Exception as e:
+            logger.error(f"LLM response generation failed: {e}")
+        
+        return None
+    
+    async def generate_enhanced_response(self, intent: str, user_text: str = "", 
+                                       entities: dict = None, staff_available: bool = True, 
+                                       previous_intent: str = None) -> str:
+        """Generate enhanced response with LLM fallback to templates"""
+        
+        # Try LLM first for complex queries
+        complex_intents = [
+            INTENT_GENERAL_INQUIRY, INTENT_PRODUCT_INQUIRY, INTENT_INFORMATION_REQUEST,
+            INTENT_TECHNICAL_SUPPORT, INTENT_COMPLAINT, INTENT_OTHER_REQUEST
+        ]
+        
+        if intent in complex_intents and user_text:
+            llm_response = await self.generate_llm_response(
+                intent, user_text, entities, staff_available, previous_intent
+            )
+            if llm_response:
+                return llm_response
+        
+        # Fallback to template-based response
+        return await generate_template_response(
+            intent, user_text, entities, staff_available, previous_intent
+        )
+
+# Global instance
+_enhanced_generator = LLMEnhancedReplyGenerator()
 
 # Intent mapping for backward compatibility and enhanced NLU integration
 class IntentMapper:
@@ -160,7 +336,7 @@ async def query_knowledge_base(query_text: str) -> str:
     finally:
         session.close()
 
-async def generate_response_text(intent: str, user_text: str = "", entities: dict = None, staff_available: bool = True, previous_intent: str = None) -> str:
+async def generate_template_response(intent: str, user_text: str = "", entities: dict = None, staff_available: bool = True, previous_intent: str = None) -> str:
     """
     Enhanced response generator with intelligent intent mapping and contextual responses.
     
@@ -174,7 +350,7 @@ async def generate_response_text(intent: str, user_text: str = "", entities: dic
     Returns:
         str: The generated contextual text response.
     """
-    print(f"Enhanced Reply Generator: Received intent='{intent}', user_text='{user_text[:50] if user_text else 'None'}...', staff_available={staff_available}")
+    print(f"Template Reply Generator: Received intent='{intent}', user_text='{user_text[:50] if user_text else 'None'}...', staff_available={staff_available}")
     
     # Normalize intent for backward compatibility
     original_intent = intent
@@ -269,23 +445,124 @@ async def generate_response_text(intent: str, user_text: str = "", entities: dic
     if entities.get('name') and intent not in [INTENT_LEAVE_MESSAGE, INTENT_MESSAGE_TAKING]:
         response = response.replace("you", f"you, {entities['name']}", 1)
     
-    print(f"Enhanced Reply Generator: Generated response='{response[:100]}...'")
+    print(f"Template Reply Generator: Generated response='{response[:100]}...'")
     return response
 
-# Example usage (for testing this module directly):
-# if __name__ == "__main__":
-#     import asyncio
-#     async def test_responses():
-#         test_cases = [
-#             (INTENT_LEAVE_MESSAGE, {}, True),
-#             (INTENT_ASK_HOURS, {}, True),
-#             (INTENT_SPEAK_TO_AGENT, {}, True),
-#             (INTENT_SPEAK_TO_AGENT, {}, False),
-#             (INTENT_OTHER_REQUEST, {}, True),
-#             ("some_unknown_intent", {}, True),
-#         ]
-#         for intent, entities, staff_status in test_cases:
-#             response = await generate_response_text(intent, entities, staff_status)
-#             print(f"Intent: {intent}, Staff: {staff_status} -> Response: {response}")
+async def generate_response_text(intent: str, user_text: str = "", entities: dict = None, staff_available: bool = True, previous_intent: str = None) -> str:
+    """
+    Main response generation function with LLM enhancement.
+    
+    This function first attempts to use LLM for intelligent responses,
+    then falls back to template-based responses if needed.
+    
+    Args:
+        intent (str): The classified intent from enhanced NLU.
+        user_text (str, optional): The original transcribed text from the user.
+        entities (dict, optional): Extracted entities from NLU.
+        staff_available (bool, optional): Whether staff/agent is available.
+        previous_intent (str, optional): Previous intent for contextual responses.
 
-#     asyncio.run(test_responses())
+    Returns:
+        str: The generated contextual text response.
+    """
+    global _enhanced_generator
+    
+    # Initialize LLM generator if not already done
+    if _enhanced_generator.llm_manager is None and _enhanced_generator.llm_enabled:
+        try:
+            await _enhanced_generator.initialize()
+        except Exception as e:
+            logger.error(f"Failed to initialize LLM generator: {e}")
+    
+    # Generate enhanced response
+    try:
+        response = await _enhanced_generator.generate_enhanced_response(
+            intent, user_text, entities, staff_available, previous_intent
+        )
+        
+        print(f"Enhanced Reply Generator: Generated response='{response[:100]}...'")
+        return response
+        
+    except Exception as e:
+        logger.error(f"Enhanced response generation failed: {e}")
+        
+        # Ultimate fallback to template response
+        return await generate_template_response(
+            intent, user_text, entities, staff_available, previous_intent
+        )
+
+async def initialize_llm_integration():
+    """
+    Initialize LLM integration for the reply generator.
+    Call this during application startup.
+    """
+    global _enhanced_generator
+    
+    try:
+        await _enhanced_generator.initialize()
+        if not _enhanced_generator.fallback_mode:
+            logger.info("✅ LLM-enhanced reply generation is ready")
+        else:
+            logger.info("⚠️ Using template-based reply generation (LLM not available)")
+    except Exception as e:
+        logger.error(f"Failed to initialize LLM integration: {e}")
+
+def get_llm_status() -> Dict[str, Any]:
+    """
+    Get current LLM integration status.
+    
+    Returns:
+        Dict containing LLM status information.
+    """
+    global _enhanced_generator
+    
+    return {
+        "llm_available": LLM_AVAILABLE,
+        "llm_enabled": _enhanced_generator.llm_enabled,
+        "fallback_mode": _enhanced_generator.fallback_mode,
+        "manager_initialized": _enhanced_generator.llm_manager is not None
+    }
+
+# Global instance of the enhanced generator
+_enhanced_generator = LLMEnhancedReplyGenerator()
+
+# Example usage and testing
+if __name__ == "__main__":
+    import asyncio
+    
+    async def test_responses():
+        """Test both template and LLM-enhanced responses"""
+        
+        # Initialize LLM integration
+        await initialize_llm_integration()
+        
+        # Print LLM status
+        status = get_llm_status()
+        print(f"LLM Status: {status}")
+        
+        test_cases = [
+            (INTENT_GREETING, "Hello there!", {}, True),
+            (INTENT_GENERAL_INQUIRY, "What services do you offer?", {}, True),
+            (INTENT_TECHNICAL_SUPPORT, "I'm having trouble with my account login", {}, True),
+            (INTENT_COMPLAINT, "I'm very unhappy with the service I received", {}, True),
+            (INTENT_APPOINTMENT, "I need to schedule an appointment for next week", {'time': 'next week'}, True),
+            (INTENT_SPEAK_TO_AGENT, "Can I talk to someone?", {}, False),
+            ("unknown_intent", "This is a complex query about something unusual", {}, True),
+        ]
+        
+        print("\n" + "="*80)
+        print("TESTING ENHANCED REPLY GENERATOR")
+        print("="*80)
+        
+        for intent, user_text, entities, staff_status in test_cases:
+            print(f"\n🔄 Testing: {intent}")
+            print(f"   Input: '{user_text}'")
+            print(f"   Staff Available: {staff_status}")
+            
+            try:
+                response = await generate_response_text(intent, user_text, entities, staff_status)
+                print(f"   ✅ Response: {response}")
+            except Exception as e:
+                print(f"   ❌ Error: {e}")
+    
+    asyncio.run(test_responses())
