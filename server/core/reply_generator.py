@@ -31,6 +31,7 @@ import sys
 import os
 import asyncio
 import logging
+import time
 from typing import Optional, Dict, Any
 
 # Adjust the path to include the project root directory if reply_generator.py is in a subdirectory
@@ -120,68 +121,112 @@ class LLMEnhancedReplyGenerator:
     
     def _create_llm_prompt(self, intent: str, user_text: str, entities: dict, 
                           staff_available: bool, previous_intent: str = None) -> str:
-        """Create an optimized prompt for LLM response generation"""
+        """Create an enhanced, context-aware prompt for LLM response generation"""
         
-        # Base context
-        context = [
-            "You are a professional call center assistant for a business.",
-            "Provide helpful, concise, and friendly responses.",
-            "Always maintain a professional and courteous tone."
-        ]
-        
-        # Add intent-specific context
-        if intent in [INTENT_EMERGENCY, INTENT_TECHNICAL_SUPPORT]:
-            context.append("This is an urgent matter requiring immediate attention.")
-        elif intent in [INTENT_COMPLAINT]:
-            context.append("The caller has a complaint. Be empathetic and solution-focused.")
-        elif intent in [INTENT_APPOINTMENT, INTENT_APPOINTMENT_BOOKING]:
-            context.append("The caller wants to schedule an appointment. Be helpful with scheduling.")
-        
-        # Add availability context
-        if not staff_available:
-            context.append("No agents are currently available. Offer alternatives like callbacks or messages.")
-        
-        # Add entity context
-        if entities:
-            entity_info = ", ".join([f"{k}: {v}" for k, v in entities.items()])
-            context.append(f"Extracted information: {entity_info}")
-        
-        # Add previous context
-        if previous_intent:
-            context.append(f"Previous intent was: {previous_intent}")
-        
-        # Create the prompt
-        prompt = "\n".join(context) + "\n\n"
-        prompt += f"Intent: {intent}\n"
-        prompt += f"Caller said: \"{user_text}\"\n\n"
-        prompt += "Provide a helpful response (keep it under 100 words):"
-        
-        return prompt
+        # Import enhanced prompts
+        try:
+            from .enhanced_prompts import get_enhanced_prompt, get_fallback_prompt
+            
+            # Use enhanced prompt system
+            return get_enhanced_prompt(
+                intent=intent,
+                user_text=user_text,
+                entities=entities or {},
+                staff_available=staff_available,
+                previous_intent=previous_intent
+            )
+            
+        except ImportError as e:
+            logger.warning(f"Enhanced prompts not available, using basic prompt: {e}")
+            
+            # Fallback to basic prompt system
+            context = [
+                "You are a professional call center assistant for a business.",
+                "Provide helpful, concise, and friendly responses.",
+                "Always maintain a professional and courteous tone."
+            ]
+            
+            # Add intent-specific context
+            if intent in [INTENT_EMERGENCY, INTENT_TECHNICAL_SUPPORT]:
+                context.append("This is an urgent matter requiring immediate attention.")
+            elif intent in [INTENT_COMPLAINT]:
+                context.append("The caller has a complaint. Be empathetic and solution-focused.")
+            elif intent in [INTENT_APPOINTMENT, INTENT_APPOINTMENT_BOOKING]:
+                context.append("The caller wants to schedule an appointment. Be helpful with scheduling.")
+            
+            # Add availability context
+            if not staff_available:
+                context.append("No agents are currently available. Offer alternatives like callbacks or messages.")
+            
+            # Add entity context
+            if entities:
+                entity_info = ", ".join([f"{k}: {v}" for k, v in entities.items()])
+                context.append(f"Extracted information: {entity_info}")
+            
+            # Add previous context
+            if previous_intent:
+                context.append(f"Previous intent was: {previous_intent}")
+            
+            # Create the prompt
+            prompt = "\n".join(context) + "\n\n"
+            prompt += f"Intent: {intent}\n"
+            prompt += f"Caller said: \"{user_text}\"\n\n"
+            prompt += "Provide a helpful response (keep it under 100 words):"
+            
+            return prompt
     
     async def generate_llm_response(self, intent: str, user_text: str = "", 
                                   entities: dict = None, staff_available: bool = True, 
                                   previous_intent: str = None) -> Optional[str]:
-        """Generate response using LLM"""
+        """Generate response using LLM with intelligent caching"""
         if self.fallback_mode or not self.llm_manager:
             return None
+        
+        # Try to get cached response first
+        try:
+            from .response_cache import get_cached_response, cache_response
+            
+            cached_response = get_cached_response(
+                intent, user_text, entities or {}, staff_available, previous_intent
+            )
+            
+            if cached_response:
+                logger.info(f"Using cached response for intent '{intent}'")
+                return cached_response
+                
+        except ImportError:
+            logger.debug("Response caching not available")
         
         try:
             # Determine complexity
             complexity = self._determine_query_complexity(intent, user_text, entities or {})
             
-            # Create optimized prompt
+            # Create enhanced prompt
             prompt = self._create_llm_prompt(intent, user_text, entities or {}, 
                                            staff_available, previous_intent)
             
             # Generate response
+            start_time = time.time()
             response = await self.llm_manager.generate_response(
                 prompt, 
                 complexity=complexity
             )
+            response_time = time.time() - start_time
             
             if response and response.content:
+                response_content = response.content.strip()
+                
+                # Cache the response
+                try:
+                    cache_response(
+                        intent, user_text, entities or {}, staff_available, 
+                        response_content, response.provider, response_time, previous_intent
+                    )
+                except:
+                    pass  # Don't fail if caching fails
+                
                 logger.info(f"LLM response generated using {response.provider} ({response.response_time:.2f}s)")
-                return response.content.strip()
+                return response_content
             
         except Exception as e:
             logger.error(f"LLM response generation failed: {e}")
@@ -193,20 +238,16 @@ class LLMEnhancedReplyGenerator:
                                        previous_intent: str = None) -> str:
         """Generate enhanced response with LLM fallback to templates"""
         
-        # Try LLM first for complex queries
-        complex_intents = [
-            INTENT_GENERAL_INQUIRY, INTENT_PRODUCT_INQUIRY, INTENT_INFORMATION_REQUEST,
-            INTENT_TECHNICAL_SUPPORT, INTENT_COMPLAINT, INTENT_OTHER_REQUEST
-        ]
-        
-        if intent in complex_intents and user_text:
+        # Try LLM first for ALL intents to ensure consistent quality
+        # Only skip LLM for very simple cases without user text
+        if user_text or intent not in ["goodbye", "thank_you"]:
             llm_response = await self.generate_llm_response(
                 intent, user_text, entities, staff_available, previous_intent
             )
             if llm_response:
                 return llm_response
         
-        # Fallback to template-based response
+        # Fallback to template-based response only when LLM fails
         return await generate_template_response(
             intent, user_text, entities, staff_available, previous_intent
         )

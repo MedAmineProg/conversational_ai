@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Intent Classifier Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+        }
+        
+        .container {
+            background: #1e1e2e;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #2a2a3e;
+        }
+        
+        h1 {
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #b0b0c0;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+        
+        .test-section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border: 2px solid #3a3a4e;
+            border-radius: 10px;
+            background: #252538;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #ffffff;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #c0c0d0;
+        }
+        
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #4a4a5e;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            background: #2a2a3e;
+            color: #e0e0e0;
+        }
+        
+        input[type="text"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #323248;
+        }
+        
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background: #2a2a3e;
+            border-left: 5px solid #667eea;
+            border: 1px solid #3a3a4e;
+        }
+        
+        .result h3 {
+            margin-top: 0;
+            color: #ffffff;
+        }
+        
+        .confidence-bar {
+            width: 100%;
+            height: 20px;
+            background: #3a3a4e;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            transition: width 0.5s ease;
+        }
+        
+        .quick-tests {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .quick-test-btn {
+            padding: 15px;
+            text-align: left;
+            background: #2a2a3e;
+            border: 2px solid #4a4a5e;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #e0e0e0;
+        }
+        
+        .quick-test-btn:hover {
+            border-color: #667eea;
+            background: #323248;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+        
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .status.success {
+            background: #1e3a2e;
+            color: #4ade80;
+            border: 1px solid #22543d;
+        }
+        
+        .status.error {
+            background: #3a1e1e;
+            color: #f87171;
+            border: 1px solid #542222;
+        }
+        
+        .status.info {
+            background: #1e2a3a;
+            color: #60a5fa;
+            border: 1px solid #1e3a8a;
+        }
+        
+        .classifier-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-card {
+            background: #2a2a3e;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #4a4a5e;
+            text-align: center;
+        }
+        
+        .info-card h4 {
+            margin: 0 0 10px 0;
+            color: #ffffff;
+        }
+        
+        .info-card .value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 LLM Intent Classifier Test</h1>
+        <p class="subtitle">Test the new LLM-powered intent classification system</p>
+        
+        <!-- Classifier Status -->
+        <div class="test-section">
+            <div class="section-title">📊 Classifier Status</div>
+            <div id="classifierStatus" class="status info">Loading classifier information...</div>
+            <div class="classifier-info" id="classifierInfo"></div>
+            <button onclick="loadClassifierInfo()">🔄 Refresh Status</button>
+            <button onclick="clearCache()">🗑️ Clear Cache</button>
+        </div>
+        
+        <!-- Single Text Test -->
+        <div class="test-section">
+            <div class="section-title">🧪 Single Text Classification</div>
+            <div class="input-group">
+                <label for="testText">Enter text to classify:</label>
+                <textarea id="testText" placeholder="Type your message here...">Hello, I need to speak to an agent</textarea>
+            </div>
+            <div class="input-group">
+                <label for="previousIntent">Previous Intent (optional):</label>
+                <select id="previousIntent">
+                    <option value="">None</option>
+                    <option value="greeting">greeting</option>
+                    <option value="speak_to_agent">speak_to_agent</option>
+                    <option value="leave_message">leave_message</option>
+                    <option value="ask_hours">ask_hours</option>
+                    <option value="appointment">appointment</option>
+                    <option value="complaint">complaint</option>
+                </select>
+            </div>
+            <button onclick="classifyText()" id="classifyBtn">🔍 Classify Intent</button>
+            <div id="singleResult"></div>
+        </div>
+        
+        <!-- Quick Tests -->
+        <div class="test-section">
+            <div class="section-title">⚡ Quick Test Examples</div>
+            <p>Click any example below to test it instantly:</p>
+            <div class="quick-tests">
+                <div class="quick-test-btn" onclick="quickTest('Hello there, how are you?')">
+                    <strong>Greeting:</strong><br>"Hello there, how are you?"
+                </div>
+                <div class="quick-test-btn" onclick="quickTest('I want to speak to an agent')">
+                    <strong>Agent Request:</strong><br>"I want to speak to an agent"
+                </div>
+                <div class="quick-test-btn" onclick="quickTest('Can I leave a message for John?')">
+                    <strong>Message:</strong><br>"Can I leave a message for John?"
+                </div>
+                <div class="quick-test-btn" onclick="quickTest('What are your business hours?')">
+                    <strong>Hours Inquiry:</strong><br>"What are your business hours?"
+                </div>
+                <div class="quick-test-btn" onclick="quickTest('I have a complaint about my service')">
+                    <strong>Complaint:</strong><br>"I have a complaint about my service"
+                </div>
+                <div class="quick-test-btn" onclick="quickTest('I need to schedule an appointment')">
+                    <strong>Appointment:</strong><br>"I need to schedule an appointment"
+                </div>
+                <div class="quick-test-btn" onclick="quickTest('How much does this cost?')">
+                    <strong>Pricing:</strong><br>"How much does this cost?"
+                </div>
+                <div class="quick-test-btn" onclick="quickTest('Where are you located?')">
+                    <strong>Location:</strong><br>"Where are you located?"
+                </div>
+                <div class="quick-test-btn" onclick="quickTest('This is an emergency!')">
+                    <strong>Emergency:</strong><br>"This is an emergency!"
+                </div>
+                <div class="quick-test-btn" onclick="quickTest('Yes, that sounds good')">
+                    <strong>Confirmation:</strong><br>"Yes, that sounds good"
+                </div>
+                <div class="quick-test-btn" onclick="quickTest('No, I don\'t want that')">
+                    <strong>Denial:</strong><br>"No, I don't want that"
+                </div>
+                <div class="quick-test-btn" onclick="quickTest('Thank you for your help')">
+                    <strong>Thanks:</strong><br>"Thank you for your help"
+                </div>
+            </div>
+        </div>
+        
+        <!-- Classifier Management -->
+        <div class="test-section">
+            <div class="section-title">⚙️ Classifier Management</div>
+            <div class="input-group">
+                <label for="classifierType">Switch Classifier Type:</label>
+                <select id="classifierType">
+                    <option value="llm">LLM (Large Language Model)</option>
+                    <option value="enhanced">Enhanced (BART Transformer)</option>
+                    <option value="legacy">Legacy (Keyword-based)</option>
+                    <option value="hybrid">Hybrid (LLM + Enhanced)</option>
+                </select>
+            </div>
+            <button onclick="switchClassifier()">🔄 Switch Classifier</button>
+            <div id="switchResult"></div>
+        </div>
+    </div>
+    
+    <script>
+        let currentClassifierType = 'llm';
+        
+        // Load classifier information on page load
+        window.onload = function() {
+            loadClassifierInfo();
+        };
+        
+        async function loadClassifierInfo() {
+            try {
+                const response = await fetch('/classifier/info');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const info = data.classifier_info;
+                    currentClassifierType = info.type;
+                    
+                    document.getElementById('classifierStatus').innerHTML = 
+                        `<span class="status success">✅ Classifier Active: ${info.type.toUpperCase()}</span>`;
+                    
+                    let infoHtml = `
+                        <div class="info-card">
+                            <h4>Type</h4>
+                            <div class="value">${info.type}</div>
+                        </div>
+                        <div class="info-card">
+                            <h4>LLM Available</h4>
+                            <div class="value">${info.llm_available ? '✅' : '❌'}</div>
+                        </div>
+                        <div class="info-card">
+                            <h4>Enhanced Available</h4>
+                            <div class="value">${info.enhanced_available ? '✅' : '❌'}</div>
+                        </div>
+                    `;
+                    
+                    if (info.llm_cache_stats) {
+                        infoHtml += `
+                            <div class="info-card">
+                                <h4>Cache Entries</h4>
+                                <div class="value">${info.llm_cache_stats.total_entries}</div>
+                            </div>
+                        `;
+                    }
+                    
+                    document.getElementById('classifierInfo').innerHTML = infoHtml;
+                    document.getElementById('classifierType').value = info.type;
+                } else {
+                    throw new Error(data.detail || 'Failed to load classifier info');
+                }
+            } catch (error) {
+                document.getElementById('classifierStatus').innerHTML = 
+                    `<span class="status error">❌ Error: ${error.message}</span>`;
+            }
+        }
+        
+        async function classifyText() {
+            const text = document.getElementById('testText').value.trim();
+            const previousIntent = document.getElementById('previousIntent').value;
+            
+            if (!text) {
+                alert('Please enter some text to classify');
+                return;
+            }
+            
+            const btn = document.getElementById('classifyBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Classifying...';
+            
+            try {
+                const requestBody = { text: text };
+                
+                const response = await fetch('/nlu/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    displayResult(data, 'singleResult');
+                } else {
+                    throw new Error(data.detail || 'Classification failed');
+                }
+            } catch (error) {
+                document.getElementById('singleResult').innerHTML = 
+                    `<div class="result"><h3>❌ Error</h3><p>${error.message}</p></div>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '🔍 Classify Intent';
+            }
+        }
+        
+        async function quickTest(text) {
+            document.getElementById('testText').value = text;
+            await classifyText();
+        }
+        
+        function displayResult(data, containerId) {
+            const confidence = data.confidence || 0;
+            const confidencePercent = Math.round(confidence * 100);
+            
+            let entitiesHtml = '';
+            if (data.entities && Object.keys(data.entities).length > 0) {
+                entitiesHtml = `
+                    <p><strong>Entities:</strong></p>
+                    <ul>
+                        ${Object.entries(data.entities).map(([key, value]) => 
+                            `<li><strong>${key}:</strong> ${value}</li>`
+                        ).join('')}
+                    </ul>
+                `;
+            }
+            
+            const resultHtml = `
+                <div class="result">
+                    <h3>🎯 Classification Result</h3>
+                    <p><strong>Text:</strong> "${data.text}"</p>
+                    <p><strong>Intent:</strong> <span style="color: #667eea; font-weight: bold;">${data.intent}</span></p>
+                    <p><strong>Confidence:</strong> ${confidencePercent}%</p>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width: ${confidencePercent}%"></div>
+                    </div>
+                    ${entitiesHtml}
+                </div>
+            `;
+            
+            document.getElementById(containerId).innerHTML = resultHtml;
+        }
+        
+        async function switchClassifier() {
+            const newType = document.getElementById('classifierType').value;
+            
+            try {
+                const response = await fetch('/classifier/switch', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ type: newType })
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    document.getElementById('switchResult').innerHTML = 
+                        `<div class="result"><h3>✅ Success</h3><p>${data.message}</p></div>`;
+                    loadClassifierInfo(); // Refresh the status
+                } else {
+                    throw new Error(data.detail || 'Failed to switch classifier');
+                }
+            } catch (error) {
+                document.getElementById('switchResult').innerHTML = 
+                    `<div class="result"><h3>❌ Error</h3><p>${error.message}</p></div>`;
+            }
+        }
+        
+        async function clearCache() {
+            try {
+                const response = await fetch('/classifier/clear-cache', {
+                    method: 'POST'
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    alert('✅ Cache cleared successfully!');
+                    loadClassifierInfo(); // Refresh the status
+                } else {
+                    throw new Error(data.detail || 'Failed to clear cache');
+                }
+            } catch (error) {
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+    </script>
+</body>
+</html>

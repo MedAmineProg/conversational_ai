@@ -139,23 +139,37 @@ class GroqProvider(BaseProvider):
 class OpenRouterProvider(BaseProvider):
     """OpenRouter Provider - Access to 300+ models"""
     
-    def __init__(self, api_key: str = None):
+    def __init__(self, api_key: str = None, provider_config: dict = None):
+        # Load model from configuration if provided
+        model = "meta-llama/llama-3.1-8b-instruct:free"  # Default fallback
+        base_url = "https://openrouter.ai/api/v1"
+        
+        if provider_config:
+            model = provider_config.get('model', model)
+            base_url = provider_config.get('base_url', base_url)
+        
         config = ProviderConfig(
             name="openrouter",
             api_key=api_key,
-            base_url="https://openrouter.ai/api/v1",
+            base_url=base_url,
             models=[
+                model,  # Use configured model as primary
                 "meta-llama/llama-3.1-8b-instruct:free",
                 "meta-llama/llama-3.1-70b-instruct:free",
                 "google/gemma-2-9b-it:free",
-                "mistralai/mistral-7b-instruct:free"
+                "mistralai/mistral-7b-instruct:free",
+                "openrouter/horizon-beta"
             ],
             rate_limits={"requests_per_minute": 20, "requests_per_day": 50},
             cost_per_token={"input": 0.0, "output": 0.0}  # Free tier
         )
         super().__init__(config)
+        self.default_model = model  # Store configured model
     
-    async def generate(self, prompt: str, model: str = "meta-llama/llama-3.1-8b-instruct:free", **kwargs) -> LLMResponse:
+    async def generate(self, prompt: str, model: str = None, **kwargs) -> LLMResponse:
+        # Use configured model if no model specified
+        if model is None:
+            model = self.default_model
         if not self.check_rate_limit():
             raise Exception("Rate limit exceeded")
         
@@ -418,7 +432,12 @@ class CloudLLMManager:
                     provider = GroqProvider(api_key)
                     self.add_provider(provider)
                 elif provider_name == 'openrouter' and api_key:
-                    provider = OpenRouterProvider(api_key)
+                    # Pass the full provider config to OpenRouterProvider
+                    provider_dict = {
+                        'model': provider_config.model,
+                        'base_url': provider_config.base_url
+                    }
+                    provider = OpenRouterProvider(api_key, provider_dict)
                     self.add_provider(provider)
                 elif provider_name == 'google_ai' and api_key:
                     provider = GoogleAIProvider(api_key)

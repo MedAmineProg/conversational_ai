@@ -201,6 +201,9 @@
             </div>
             <button onclick="testTextConversation()">Send Message</button>
             <button onclick="clearConversation()">Clear History</button>
+            <div class="audio-controls">
+                <audio id="textResponseAudio" controls style="display: none;"></audio>
+            </div>
             <div id="textResult" class="result" style="display: none;"></div>
         </div>
 
@@ -287,11 +290,30 @@
                 // Add to conversation history
                 addToConversation(userText, replyData.reply_text, nluData);
                 
+                // Generate TTS for the response
+                const ttsResponse = await fetch('/tts/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: replyData.reply_text })
+                });
+                
+                let ttsStatus = '';
+                if (ttsResponse.ok) {
+                    const ttsData = await ttsResponse.json();
+                    const textResponseAudio = document.getElementById('textResponseAudio');
+                    textResponseAudio.src = `data:audio/wav;base64,${ttsData.audio}`;
+                    textResponseAudio.style.display = 'block';
+                    textResponseAudio.play();
+                    ttsStatus = ' 🔊 (Playing audio)';
+                } else {
+                    ttsStatus = ' ❌ (TTS failed)';
+                }
+                
                 // Show results
                 const resultText = `
                     <strong>Intent:</strong> ${nluData.intent} (${(nluData.confidence * 100).toFixed(1)}%)<br>
                     <strong>Entities:</strong> ${JSON.stringify(nluData.entities || {})}<br>
-                    <strong>Response:</strong> ${replyData.reply_text}
+                    <strong>Response:</strong> ${replyData.reply_text}${ttsStatus}
                 `;
                 
                 showResult(resultDiv, resultText, 'success');

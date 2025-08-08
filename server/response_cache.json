@@ -1,0 +1,104 @@
+{
+  "cache": {
+    "b17eadbbf7e73fb440c949c98df37509": {
+      "content": "Hello! Thank you for calling. I'm here to help - what can I do for you today? I'm all ears and ready to assist you with your inquiry.",
+      "intent": "greeting",
+      "provider": "groq",
+      "timestamp": 1754583286.6563582,
+      "hit_count": 1,
+      "response_time": 1.1204328536987305,
+      "context_hash": "bc14a11ed669a1ddb9a2edb11750fc66"
+    },
+    "4b396fa924daad9d09f7b61a4dfa59fd": {
+      "content": "I’m really sorry—you’ve been trying for hours, and that’s exhausting. Let’s fix this together.\n\nQuick steps:\n1) Confirm you’re using the correct email/username and check Caps Lock.\n2) Try “Forgot Password” and reset via the email link.\n3) Clear your browser cache or try an incognito window.\n4) If possible, try a different device or network.\n5) If you see an error code, please share it with me.\n\nIf you’d prefer, I can transfer you to a live agent right now to get this resolved. What do you want to try first, or should I connect you?",
+      "intent": "technical_support",
+      "provider": "openrouter",
+      "timestamp": 1754583289.6260314,
+      "hit_count": 1,
+      "response_time": 2.968637704849243,
+      "context_hash": "b91dd05238145df229a2871514779654"
+    },
+    "c149603f22f77f45f492a722bfc350ec": {
+      "content": "I’m truly sorry for the frustration and urgency here, and I take full responsibility for getting this resolved right now.\n\nLet’s fix this immediately:\n- First, can you confirm the account name/number and a brief summary of what went wrong?\n- I’ll review your case on the spot and correct any issues.\n- If you prefer, I can transfer you to a senior agent right now for priority handling.\n- I’ll set a concrete timeline and personally follow up by phone or email.\n\nWould you like me to transfer you to the senior agent now, or proceed with me?",
+      "intent": "complaint",
+      "provider": "openrouter",
+      "timestamp": 1754583292.3874965,
+      "hit_count": 1,
+      "response_time": 2.7604472637176514,
+      "context_hash": "89f6fb794db3916d6001b64474daf3f9"
+    },
+    "855cf6f1198ddf9f7a0334a2f09c0988": {
+      "content": "\"Hello, thanks for calling!  Next Tuesday at 2 PM works perfectly for your appointment.  To confirm,  I'll send a calendar invite shortly.  If that time doesn't work, please let me know and we can explore alternatives.  Is there anything else I can assist you with today?\"",
+      "intent": "appointment_booking",
+      "provider": "google",
+      "timestamp": 1754583293.8479896,
+      "hit_count": 1,
+      "response_time": 1.459465742111206,
+      "context_hash": "209a4e16db1667676d1bf3c4dfcfe47a"
+    },
+    "cab366144df7fa5363b7c427fb6f4db1": {
+      "content": "Hi there, thank you for reaching out to us today! I'm so sorry that no agents are available to speak with you right now. I'd be happy to help you with an alternative solution. Would you like me to schedule a callback with one of our agents? We can estimate a timeframe of 30 minutes to an hour, or I can take a detailed message and have an agent get back to you as soon as possible. Alternatively, I can also escalate your concern to our supervisor's attention. Which option sounds most convenient for you, [Customer Name]? I'm committed to helping you resolve your issue and will make sure to follow up with you soon. Is there anything else I can assist you with before I go?",
+      "intent": "agent_availability",
+      "provider": "groq",
+      "timestamp": 1754583295.0645838,
+      "hit_count": 1,
+      "response_time": 1.2155790328979492,
+      "context_hash": "4270be0d04bbfc18ec8f050b60f19229"
+    },
+    "d9736938a1ae13ffe9d7f5aa154e1e29": {
+      "content": "Thanks for reaching out! We offer:\n- Consulting: strategy, process improvement, and change management\n- Customer support solutions: call center setup, QA, and training\n- Technology services: CRM implementation, integrations, analytics dashboards\n- Managed services: overflow support and after-hours coverage\n\nBusiness hours: Mon–Fri, 8:00 AM–6:00 PM local time. After-hours support is available by arrangement.\n\nNext steps: Tell me your goals and timeline, or I can schedule a 15‑minute intro call. Would you like a proposal outline or a quick call to get started?",
+      "intent": "information_request",
+      "provider": "openrouter",
+      "timestamp": 1754583301.0030406,
+      "hit_count": 1,
+      "response_time": 5.937434434890747,
+      "context_hash": "18b77c7e529e4e30d07e55e9eb0da7b7"
+    },
+    "b6885198e967fb9917c50a2ff7749669": {
+      "content": "I understand this is an emergency, and I'm here to help immediately. Please stay on the line, and I'll connect you with someone who can assist you right away. Can you please hold for just a moment?",
+      "intent": "emergency",
+      "provider": "groq",
+      "timestamp": 1754583301.495072,
+      "hit_count": 1,
+      "response_time": 0.48995065689086914,
+      "context_hash": "6b30d5a001ec2941b92d9c4aacc4b746"
+    },
+    "5d0ee7b4d6f961444b8af7f187659395": {
+      "content": "Hi there, I'm happy to help! I noticed that you mentioned you're unsure about what you need help with. Could you please clarify what's on your mind? Are you experiencing an issue with an account, have a technical question, or perhaps need guidance on a specific process? I'm here to assist you and can connect you with the right specialist if needed. What's the main concern you're facing today, [Customer Name]?",
+      "intent": "unclear_request",
+      "provider": "groq",
+      "timestamp": 1754583302.0702927,
+      "hit_count": 1,
+      "response_time": 0.5742080211639404,
+      "context_hash": "d9cebf67066c3e54fa48d49bcdc27f5d"
+    },
+    "e405a63e3e6895cd116486136e479eb3": {
+      "content": "Hi [Customer Name], thanks for reaching out! Our business hours are Monday to Friday, from 9:00 AM to 5:00 PM EST. We're closed on weekends and major holidays. If you need assistance outside of these hours, please know that our team is available to help via email at [support email] or through our online chat service. We're happy to accommodate your needs and schedule a call or meeting at your convenience. How can I help you further today?",
+      "intent": "general_inquiry",
+      "provider": "groq",
+      "timestamp": 1754583302.845445,
+      "hit_count": 3,
+      "response_time": 0.7730987071990967,
+      "context_hash": "f795efaa564cae6e8455fa6719408b9c"
+    },
+    "00e929c05311690fa115796575576495": {
+      "content": "Here is a warm and welcoming greeting that meets the requirements:\n\n\"Hello! Thank you for calling. I'm excited to help you today - what's on your mind and how can I assist you?\"\n\nThis greeting is under 25 words, uses natural and conversational language, and shows enthusiasm while maintaining professionalism. It also includes a clear call to action, inviting the customer to share their concerns or needs.",
+      "intent": "greeting",
+      "provider": "groq",
+      "timestamp": 1754583303.5644016,
+      "hit_count": 1,
+      "response_time": 0.7146685123443604,
+      "context_hash": "bc14a11ed669a1ddb9a2edb11750fc66"
+    }
+  },
+  "stats": {
+    "hits": 2,
+    "misses": 10,
+    "saves": 10,
+    "evictions": 0
+  },
+  "metadata": {
+    "last_saved": 1754583303.5644016,
+    "cache_size": 10
+  }
+}
