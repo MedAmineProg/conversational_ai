@@ -178,7 +178,7 @@ class LLMEnhancedReplyGenerator:
     async def generate_llm_response(self, intent: str, user_text: str = "", 
                                   entities: dict = None, staff_available: bool = True, 
                                   previous_intent: str = None) -> Optional[str]:
-        """Generate response using LLM with intelligent caching"""
+        """Generate response using LLM with parallel processing and intelligent caching"""
         if self.fallback_mode or not self.llm_manager:
             return None
         
@@ -205,33 +205,96 @@ class LLMEnhancedReplyGenerator:
             prompt = self._create_llm_prompt(intent, user_text, entities or {}, 
                                            staff_available, previous_intent)
             
-            # Generate response
+            # Generate response using parallel processing
             start_time = time.time()
-            response = await self.llm_manager.generate_response(
-                prompt, 
-                complexity=complexity
+            response = await self._generate_parallel_llm_response(
+                prompt=prompt,
+                complexity=complexity,
+                intent=intent
             )
             response_time = time.time() - start_time
             
-            if response and response.content:
-                response_content = response.content.strip()
+            if response and response.strip():
+                response_content = response.strip()
                 
                 # Cache the response
                 try:
                     cache_response(
                         intent, user_text, entities or {}, staff_available, 
-                        response_content, response.provider, response_time, previous_intent
+                        response_content, "parallel", response_time, previous_intent
                     )
                 except:
                     pass  # Don't fail if caching fails
                 
-                logger.info(f"LLM response generated using {response.provider} ({response.response_time:.2f}s)")
+                logger.info(f"LLM response generated using parallel processing ({response_time:.2f}s)")
                 return response_content
             
         except Exception as e:
             logger.error(f"LLM response generation failed: {e}")
         
         return None
+    
+    async def _generate_parallel_llm_response(self, prompt: str, complexity: 'QueryComplexity', intent: str) -> Optional[str]:
+        """Generate response using multiple LLM providers in parallel for faster results"""
+        try:
+            # Create tasks for multiple providers
+            tasks = []
+            
+            # Primary task with main LLM manager
+            primary_task = asyncio.create_task(
+                self.llm_manager.generate_response(
+                    prompt, 
+                    complexity=complexity
+                )
+            )
+            tasks.append(("primary", primary_task))
+            
+            # Add backup tasks for faster providers (if available)
+            # This creates redundancy for better reliability and speed
+            if hasattr(self.llm_manager, 'get_fast_providers'):
+                fast_providers = self.llm_manager.get_fast_providers()
+                for provider_name in fast_providers[:2]:  # Limit to 2 additional providers
+                    backup_task = asyncio.create_task(
+                        self.llm_manager.generate_response_with_provider(
+                            prompt=prompt,
+                            provider=provider_name,
+                            complexity=complexity
+                        )
+                    )
+                    tasks.append((f"backup_{provider_name}", backup_task))
+            
+            # Wait for the first successful response
+            for completed_task in asyncio.as_completed([task for _, task in tasks], timeout=8.0):
+                try:
+                    response = await completed_task
+                    if response and (hasattr(response, 'content') and response.content.strip() or isinstance(response, str) and response.strip()):
+                        # Cancel remaining tasks to save resources
+                        for task_name, task in tasks:
+                            if not task.done():
+                                task.cancel()
+                        
+                        # Extract content based on response type
+                        if hasattr(response, 'content'):
+                            content = response.content.strip()
+                        else:
+                            content = response.strip()
+                        
+                        logger.debug(f"Got parallel LLM response for intent: {intent}")
+                        return content
+                except Exception as task_error:
+                    logger.debug(f"Parallel LLM task failed: {task_error}")
+                    continue
+            
+            # If no task succeeded, return None
+            logger.warning(f"All parallel LLM tasks failed for intent: {intent}")
+            return None
+            
+        except asyncio.TimeoutError:
+            logger.warning(f"Parallel LLM generation timed out for intent: {intent}")
+            return None
+        except Exception as e:
+            logger.error(f"Parallel LLM generation failed: {e}")
+            return None
     
     async def generate_enhanced_response(self, intent: str, user_text: str = "", 
                                        entities: dict = None, staff_available: bool = True, 

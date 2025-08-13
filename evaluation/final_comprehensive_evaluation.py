@@ -83,14 +83,14 @@ class FinalComprehensiveEvaluator:
             print(f"   ❌ Hybrid NLU failed: {e}")
         
         try:
-            models["LLM Simulated"] = LLMIntentClassifier()
-            print("   ✅ LLM Simulated loaded")
+            models["LLM Simulated"] = LLMIntentClassifier(rate_limit_delay=2.0)
+            print("   ✅ LLM Simulated loaded (with 2.0s rate limiting)")
         except Exception as e:
             print(f"   ❌ LLM Simulated failed: {e}")
         
         try:
-            models["Ensemble Classifier"] = EnsembleClassifier()
-            print("   ✅ Ensemble Classifier loaded")
+            models["Ensemble Classifier"] = EnsembleClassifier(llm_rate_limit_delay=2.0)
+            print("   ✅ Ensemble Classifier loaded (with 2.0s LLM rate limiting)")
         except Exception as e:
             print(f"   ❌ Ensemble Classifier failed: {e}")
         

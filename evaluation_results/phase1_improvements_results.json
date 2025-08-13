@@ -1,0 +1,525 @@
+{
+  "test_cases": 10,
+  "phase1_results": [
+    {
+      "intent": "appointment_booking",
+      "confidence": 0.805,
+      "method": "enhanced_multi_stage",
+      "details": "Stages: context_appointment_booking, similarity_emergency, entity_appointment_booking, similarity_greeting, pattern_appointment_booking, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, similarity_goodbye, pattern_greeting, similarity_transfer_request, similarity_agent_availability, similarity_information_request",
+      "scores": {
+        "greeting": 0.42000000000000004,
+        "appointment_booking": 0.685,
+        "agent_availability": 0.03,
+        "transfer_request": 0.11000000000000001,
+        "technical_support": 0.034999999999999996,
+        "emergency": 0.025,
+        "complaint": 0.04000000000000001,
+        "information_request": 0.005000000000000001,
+        "message_taking": 0.015000000000000003,
+        "goodbye": 0.020000000000000004
+      }
+    },
+    {
+      "intent": "agent_availability",
+      "confidence": 0.645,
+      "method": "enhanced_multi_stage",
+      "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, pattern_agent_availability, similarity_appointment_booking, similarity_goodbye, similarity_transfer_request, context_information_request, pattern_complaint, similarity_agent_availability, similarity_information_request, entity_agent_availability, pattern_message_taking",
+      "scores": {
+        "agent_availability": 0.495,
+        "message_taking": 0.14200000000000002,
+        "complaint": 0.47500000000000003,
+        "information_request": 0.11499999999999999,
+        "appointment_booking": 0.05,
+        "greeting": 0.015000000000000003,
+        "transfer_request": 0.11500000000000002,
+        "technical_support": 0.035,
+        "emergency": 0.020000000000000004,
+        "goodbye": 0.005000000000000001
+      }
+    },
+    {
+      "intent": "emergency",
+      "confidence": 0.8118055555555557,
+      "method": "enhanced_multi_stage",
+      "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, pattern_information_request, context_agent_availability, similarity_goodbye, entity_emergency, similarity_transfer_request, context_emergency, pattern_complaint, similarity_agent_availability, similarity_information_request, pattern_emergency, pattern_message_taking",
+      "scores": {
+        "message_taking": 0.14450000000000002,
+        "information_request": 0.1325,
+        "complaint": 0.4679166666666667,
+        "emergency": 0.6118055555555556,
+        "agent_availability": 0.07875,
+        "goodbye": 0.018750000000000003,
+        "appointment_booking": 0.054305555555555565,
+        "greeting": 0.0125,
+        "technical_support": 0.018750000000000003,
+        "transfer_request": 0.04861111111111111
+      }
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.57,
+      "method": "enhanced_multi_stage",
+      "details": "Stages: pattern_information_request, context_information_request",
+      "scores": {
+        "information_request": 0.49
+      }
+    },
+    {
+      "intent": "emergency",
+      "confidence": 0.8361111111111112,
+      "method": "enhanced_multi_stage",
+      "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, similarity_goodbye, context_agent_availability, pattern_technical_support, pattern_greeting, entity_emergency, similarity_transfer_request, context_emergency, similarity_agent_availability, pattern_emergency, similarity_information_request",
+      "scores": {
+        "greeting": 0.3450000000000001,
+        "technical_support": 0.20024999999999998,
+        "emergency": 0.6361111111111112,
+        "agent_availability": 0.07875,
+        "appointment_booking": 0.06611111111111112,
+        "transfer_request": 0.07847222222222222,
+        "complaint": 0.059305555555555556,
+        "goodbye": 0.025,
+        "information_request": 0.00625,
+        "message_taking": 0.0125
+      }
+    },
+    {
+      "intent": "message_taking",
+      "confidence": 0.52,
+      "method": "enhanced_multi_stage",
+      "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, similarity_goodbye, pattern_goodbye, similarity_transfer_request, similarity_agent_availability, similarity_information_request, pattern_message_taking",
+      "scores": {
+        "goodbye": 0.23,
+        "message_taking": 0.42000000000000004,
+        "appointment_booking": 0.034999999999999996,
+        "greeting": 0.015000000000000003,
+        "technical_support": 0.015000000000000003,
+        "transfer_request": 0.04,
+        "complaint": 0.025,
+        "emergency": 0.010000000000000002,
+        "agent_availability": 0.005000000000000001,
+        "information_request": 0.010000000000000002
+      }
+    },
+    {
+      "intent": "agent_availability",
+      "confidence": 0.6514484126984127,
+      "method": "enhanced_multi_stage",
+      "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, pattern_agent_availability, similarity_appointment_booking, pattern_technical_support, similarity_transfer_request, similarity_agent_availability, entity_agent_availability, similarity_information_request",
+      "scores": {
+        "agent_availability": 0.5014484126984127,
+        "technical_support": 0.4154761904761905,
+        "transfer_request": 0.13628968253968254,
+        "emergency": 0.005555555555555556,
+        "complaint": 0.015555555555555557,
+        "appointment_booking": 0.007142857142857143,
+        "information_request": 0.02666666666666667,
+        "greeting": 0.008333333333333333
+      }
+    },
+    {
+      "intent": "technical_support",
+      "confidence": 0.58875,
+      "method": "enhanced_multi_stage",
+      "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, pattern_agent_availability, similarity_goodbye, pattern_technical_support, similarity_transfer_request, similarity_agent_availability",
+      "scores": {
+        "agent_availability": 0.16850000000000004,
+        "technical_support": 0.46875,
+        "goodbye": 0.03125,
+        "appointment_booking": 0.04805555555555556,
+        "greeting": 0.018750000000000003,
+        "emergency": 0.035416666666666666,
+        "transfer_request": 0.07847222222222222,
+        "complaint": 0.028055555555555556,
+        "message_taking": 0.0125
+      }
+    },
+    {
+      "intent": "goodbye",
+      "confidence": 0.5467261904761905,
+      "method": "enhanced_multi_stage",
+      "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, similarity_goodbye, pattern_goodbye, pattern_technical_support, similarity_transfer_request, similarity_agent_availability, pattern_emergency, similarity_information_request",
+      "scores": {
+        "goodbye": 0.4467261904761905,
+        "technical_support": 0.17614285714285713,
+        "emergency": 0.3083333333333334,
+        "message_taking": 0.02291666666666667,
+        "appointment_booking": 0.02722222222222222,
+        "transfer_request": 0.02013888888888889,
+        "complaint": 0.016666666666666666,
+        "information_request": 0.016666666666666666,
+        "agent_availability": 0.022916666666666665,
+        "greeting": 0.008333333333333333
+      }
+    },
+    {
+      "intent": "appointment_booking",
+      "confidence": 0.6833333333333333,
+      "method": "enhanced_multi_stage",
+      "details": "Stages: similarity_emergency, entity_appointment_booking, similarity_greeting, pattern_appointment_booking, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, similarity_goodbye, similarity_transfer_request, similarity_agent_availability, similarity_information_request",
+      "scores": {
+        "appointment_booking": 0.5633333333333334,
+        "agent_availability": 0.038888888888888896,
+        "goodbye": 0.022222222222222223,
+        "greeting": 0.016666666666666666,
+        "transfer_request": 0.11111111111111112,
+        "technical_support": 0.016666666666666666,
+        "emergency": 0.016666666666666666,
+        "complaint": 0.0788888888888889,
+        "information_request": 0.005555555555555556,
+        "message_taking": 0.011111111111111112
+      }
+    }
+  ],
+  "ensemble_results": [
+    {
+      "intent": "appointment_booking",
+      "confidence": 0.32200000000000006,
+      "method": "phase1_ensemble",
+      "model_results": {
+        "phase1": {
+          "intent": "appointment_booking",
+          "confidence": 0.805,
+          "method": "enhanced_multi_stage",
+          "details": "Stages: context_appointment_booking, similarity_emergency, entity_appointment_booking, similarity_greeting, pattern_appointment_booking, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, similarity_goodbye, pattern_greeting, similarity_transfer_request, similarity_agent_availability, similarity_information_request",
+          "scores": {
+            "greeting": 0.42000000000000004,
+            "appointment_booking": 0.685,
+            "agent_availability": 0.03,
+            "transfer_request": 0.11000000000000001,
+            "technical_support": 0.034999999999999996,
+            "emergency": 0.025,
+            "complaint": 0.04000000000000001,
+            "information_request": 0.005000000000000001,
+            "message_taking": 0.015000000000000003,
+            "goodbye": 0.020000000000000004
+          }
+        },
+        "enhanced_nlu": {
+          "intent": "greeting",
+          "confidence": 0.8,
+          "method": "enhanced_nlu",
+          "entities": {
+            "date": "tomorrow",
+            "time": "morning"
+          }
+        }
+      },
+      "ensemble_scores": {
+        "appointment_booking": 0.32200000000000006,
+        "greeting": 0.27999999999999997
+      }
+    },
+    {
+      "intent": "speak_to_agent",
+      "confidence": 0.27999999999999997,
+      "method": "phase1_ensemble",
+      "model_results": {
+        "phase1": {
+          "intent": "agent_availability",
+          "confidence": 0.645,
+          "method": "enhanced_multi_stage",
+          "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, pattern_agent_availability, similarity_appointment_booking, similarity_goodbye, similarity_transfer_request, context_information_request, pattern_complaint, similarity_agent_availability, similarity_information_request, entity_agent_availability, pattern_message_taking",
+          "scores": {
+            "agent_availability": 0.495,
+            "message_taking": 0.14200000000000002,
+            "complaint": 0.47500000000000003,
+            "information_request": 0.11499999999999999,
+            "appointment_booking": 0.05,
+            "greeting": 0.015000000000000003,
+            "transfer_request": 0.11500000000000002,
+            "technical_support": 0.035,
+            "emergency": 0.020000000000000004,
+            "goodbye": 0.005000000000000001
+          }
+        },
+        "enhanced_nlu": {
+          "intent": "speak_to_agent",
+          "confidence": 0.8,
+          "method": "enhanced_nlu",
+          "entities": {}
+        }
+      },
+      "ensemble_scores": {
+        "agent_availability": 0.258,
+        "speak_to_agent": 0.27999999999999997
+      }
+    },
+    {
+      "intent": "emergency",
+      "confidence": 0.3247222222222223,
+      "method": "phase1_ensemble",
+      "model_results": {
+        "phase1": {
+          "intent": "emergency",
+          "confidence": 0.8118055555555557,
+          "method": "enhanced_multi_stage",
+          "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, pattern_information_request, context_agent_availability, similarity_goodbye, entity_emergency, similarity_transfer_request, context_emergency, pattern_complaint, similarity_agent_availability, similarity_information_request, pattern_emergency, pattern_message_taking",
+          "scores": {
+            "message_taking": 0.14450000000000002,
+            "information_request": 0.1325,
+            "complaint": 0.4679166666666667,
+            "emergency": 0.6118055555555556,
+            "agent_availability": 0.07875,
+            "goodbye": 0.018750000000000003,
+            "appointment_booking": 0.054305555555555565,
+            "greeting": 0.0125,
+            "technical_support": 0.018750000000000003,
+            "transfer_request": 0.04861111111111111
+          }
+        },
+        "enhanced_nlu": {
+          "intent": "complaint",
+          "confidence": 0.8,
+          "method": "enhanced_nlu",
+          "entities": {}
+        }
+      },
+      "ensemble_scores": {
+        "emergency": 0.3247222222222223,
+        "complaint": 0.27999999999999997
+      }
+    },
+    {
+      "intent": "ask_hours",
+      "confidence": 0.27999999999999997,
+      "method": "phase1_ensemble",
+      "model_results": {
+        "phase1": {
+          "intent": "information_request",
+          "confidence": 0.57,
+          "method": "enhanced_multi_stage",
+          "details": "Stages: pattern_information_request, context_information_request",
+          "scores": {
+            "information_request": 0.49
+          }
+        },
+        "enhanced_nlu": {
+          "intent": "ask_hours",
+          "confidence": 0.8,
+          "method": "enhanced_nlu",
+          "entities": {}
+        }
+      },
+      "ensemble_scores": {
+        "information_request": 0.22799999999999998,
+        "ask_hours": 0.27999999999999997
+      }
+    },
+    {
+      "intent": "emergency",
+      "confidence": 0.33444444444444454,
+      "method": "phase1_ensemble",
+      "model_results": {
+        "phase1": {
+          "intent": "emergency",
+          "confidence": 0.8361111111111112,
+          "method": "enhanced_multi_stage",
+          "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, similarity_goodbye, context_agent_availability, pattern_technical_support, pattern_greeting, entity_emergency, similarity_transfer_request, context_emergency, similarity_agent_availability, pattern_emergency, similarity_information_request",
+          "scores": {
+            "greeting": 0.3450000000000001,
+            "technical_support": 0.20024999999999998,
+            "emergency": 0.6361111111111112,
+            "agent_availability": 0.07875,
+            "appointment_booking": 0.06611111111111112,
+            "transfer_request": 0.07847222222222222,
+            "complaint": 0.059305555555555556,
+            "goodbye": 0.025,
+            "information_request": 0.00625,
+            "message_taking": 0.0125
+          }
+        },
+        "enhanced_nlu": {
+          "intent": "greeting",
+          "confidence": 0.8,
+          "method": "enhanced_nlu",
+          "entities": {}
+        }
+      },
+      "ensemble_scores": {
+        "emergency": 0.33444444444444454,
+        "greeting": 0.27999999999999997
+      }
+    },
+    {
+      "intent": "leave_message",
+      "confidence": 0.27999999999999997,
+      "method": "phase1_ensemble",
+      "model_results": {
+        "phase1": {
+          "intent": "message_taking",
+          "confidence": 0.52,
+          "method": "enhanced_multi_stage",
+          "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, similarity_goodbye, pattern_goodbye, similarity_transfer_request, similarity_agent_availability, similarity_information_request, pattern_message_taking",
+          "scores": {
+            "goodbye": 0.23,
+            "message_taking": 0.42000000000000004,
+            "appointment_booking": 0.034999999999999996,
+            "greeting": 0.015000000000000003,
+            "technical_support": 0.015000000000000003,
+            "transfer_request": 0.04,
+            "complaint": 0.025,
+            "emergency": 0.010000000000000002,
+            "agent_availability": 0.005000000000000001,
+            "information_request": 0.010000000000000002
+          }
+        },
+        "enhanced_nlu": {
+          "intent": "leave_message",
+          "confidence": 0.8,
+          "method": "enhanced_nlu",
+          "entities": {}
+        }
+      },
+      "ensemble_scores": {
+        "message_taking": 0.20800000000000002,
+        "leave_message": 0.27999999999999997
+      }
+    },
+    {
+      "intent": "agent_availability",
+      "confidence": 0.2605793650793651,
+      "method": "phase1_ensemble",
+      "model_results": {
+        "phase1": {
+          "intent": "agent_availability",
+          "confidence": 0.6514484126984127,
+          "method": "enhanced_multi_stage",
+          "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, pattern_agent_availability, similarity_appointment_booking, pattern_technical_support, similarity_transfer_request, similarity_agent_availability, entity_agent_availability, similarity_information_request",
+          "scores": {
+            "agent_availability": 0.5014484126984127,
+            "technical_support": 0.4154761904761905,
+            "transfer_request": 0.13628968253968254,
+            "emergency": 0.005555555555555556,
+            "complaint": 0.015555555555555557,
+            "appointment_booking": 0.007142857142857143,
+            "information_request": 0.02666666666666667,
+            "greeting": 0.008333333333333333
+          }
+        },
+        "enhanced_nlu": {
+          "intent": "other_request",
+          "confidence": 0.3,
+          "method": "enhanced_nlu",
+          "entities": {}
+        }
+      },
+      "ensemble_scores": {
+        "agent_availability": 0.2605793650793651,
+        "other_request": 0.105
+      }
+    },
+    {
+      "intent": "technical_support",
+      "confidence": 0.23550000000000001,
+      "method": "phase1_ensemble",
+      "model_results": {
+        "phase1": {
+          "intent": "technical_support",
+          "confidence": 0.58875,
+          "method": "enhanced_multi_stage",
+          "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, pattern_agent_availability, similarity_goodbye, pattern_technical_support, similarity_transfer_request, similarity_agent_availability",
+          "scores": {
+            "agent_availability": 0.16850000000000004,
+            "technical_support": 0.46875,
+            "goodbye": 0.03125,
+            "appointment_booking": 0.04805555555555556,
+            "greeting": 0.018750000000000003,
+            "emergency": 0.035416666666666666,
+            "transfer_request": 0.07847222222222222,
+            "complaint": 0.028055555555555556,
+            "message_taking": 0.0125
+          }
+        },
+        "enhanced_nlu": {
+          "intent": "other_request",
+          "confidence": 0.3,
+          "method": "enhanced_nlu",
+          "entities": {}
+        }
+      },
+      "ensemble_scores": {
+        "technical_support": 0.23550000000000001,
+        "other_request": 0.105
+      }
+    },
+    {
+      "intent": "goodbye",
+      "confidence": 0.7486904761904762,
+      "method": "phase1_ensemble",
+      "model_results": {
+        "phase1": {
+          "intent": "goodbye",
+          "confidence": 0.5467261904761905,
+          "method": "enhanced_multi_stage",
+          "details": "Stages: similarity_emergency, similarity_greeting, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, similarity_goodbye, pattern_goodbye, pattern_technical_support, similarity_transfer_request, similarity_agent_availability, pattern_emergency, similarity_information_request",
+          "scores": {
+            "goodbye": 0.4467261904761905,
+            "technical_support": 0.17614285714285713,
+            "emergency": 0.3083333333333334,
+            "message_taking": 0.02291666666666667,
+            "appointment_booking": 0.02722222222222222,
+            "transfer_request": 0.02013888888888889,
+            "complaint": 0.016666666666666666,
+            "information_request": 0.016666666666666666,
+            "agent_availability": 0.022916666666666665,
+            "greeting": 0.008333333333333333
+          }
+        },
+        "enhanced_nlu": {
+          "intent": "goodbye",
+          "confidence": 0.8,
+          "method": "enhanced_nlu",
+          "entities": {}
+        }
+      },
+      "ensemble_scores": {
+        "goodbye": 0.7486904761904762
+      }
+    },
+    {
+      "intent": "appointment",
+      "confidence": 0.27999999999999997,
+      "method": "phase1_ensemble",
+      "model_results": {
+        "phase1": {
+          "intent": "appointment_booking",
+          "confidence": 0.6833333333333333,
+          "method": "enhanced_multi_stage",
+          "details": "Stages: similarity_emergency, entity_appointment_booking, similarity_greeting, pattern_appointment_booking, similarity_complaint, similarity_technical_support, similarity_message_taking, similarity_appointment_booking, similarity_goodbye, similarity_transfer_request, similarity_agent_availability, similarity_information_request",
+          "scores": {
+            "appointment_booking": 0.5633333333333334,
+            "agent_availability": 0.038888888888888896,
+            "goodbye": 0.022222222222222223,
+            "greeting": 0.016666666666666666,
+            "transfer_request": 0.11111111111111112,
+            "technical_support": 0.016666666666666666,
+            "emergency": 0.016666666666666666,
+            "complaint": 0.0788888888888889,
+            "information_request": 0.005555555555555556,
+            "message_taking": 0.011111111111111112
+          }
+        },
+        "enhanced_nlu": {
+          "intent": "appointment",
+          "confidence": 0.8,
+          "method": "enhanced_nlu",
+          "entities": {
+            "date": "next week"
+          }
+        }
+      },
+      "ensemble_scores": {
+        "appointment_booking": 0.2733333333333334,
+        "appointment": 0.27999999999999997
+      }
+    }
+  ],
+  "improvements": [
+    "Enhanced pattern matching with context awareness",
+    "Multi-stage classification pipeline",
+    "Domain-specific training data integration",
+    "Intelligent ensemble weighting",
+    "Average Phase1 confidence: 66.6%",
+    "Average Ensemble confidence: 33.5%"
+  ]
+}

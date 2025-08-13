@@ -1,5 +1,5 @@
 {
-  "provider": "elevenlabs",
+  "provider": "pyttsx3",
   "azure_key": null,
   "azure_region": "eastus",
   "azure_voice": "en-US-AriaNeural",

@@ -10,8 +10,8 @@ import asyncio
 import functools # Add this import
 import librosa # For audio resampling
 
-# Load the Whisper model - upgraded to medium for better accuracy
-MODEL_SIZE = "medium"  # Better accuracy than small, still reasonable speed on GPU
+# Load the Whisper model - optimized for speed
+MODEL_SIZE = "small"  # Faster processing with good accuracy for most use cases
 model = None
 
 # Audio parameters expected by Whisper (typically)

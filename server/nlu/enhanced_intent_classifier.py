@@ -46,10 +46,11 @@ class ModelCache:
                 self._intent_classifier = pipeline(
                     "text-classification",
                     model="facebook/bart-large-mnli",
-                    return_all_scores=True,
-                    device=device  # Use GPU if available
+                    top_k=None,  # Updated from deprecated return_all_scores=True
+                    device=device,  # Use GPU if available
+                    batch_size=16 if device == 0 else 1  # Optimize batch size for GPU
                 )
-                logger.info(f"BART model loaded and cached successfully on {device_name}")
+                logger.info(f"BART model loaded and cached successfully on {device_name} with batch processing")
             except Exception as e:
                 logger.warning(f"Could not load BART model: {e}")
                 self._intent_classifier = None
@@ -221,7 +222,7 @@ class EnhancedIntentClassifier:
     
     @lru_cache(maxsize=128)
     def _classify_with_transformer(self, text: str) -> Tuple[str, float]:
-        """Use transformer model for intent classification"""
+        """Use transformer model for intent classification with optimized batch processing"""
         if not self.intent_classifier:
             return None, 0.0
         
@@ -229,9 +230,14 @@ class EnhancedIntentClassifier:
             # Create hypothesis for each intent
             hypotheses = [f"This message is about {intent.replace('_', ' ')}" for intent in ALL_INTENTS]
             
+            # Batch process all hypotheses at once for GPU efficiency
+            input_pairs = [f"{text} {hypothesis}" for hypothesis in hypotheses]
+            
+            # Process all inputs in a single batch to maximize GPU efficiency
+            batch_results = self.intent_classifier(input_pairs)
+            
             results = []
-            for hypothesis in hypotheses:
-                result = self.intent_classifier(f"{text} {hypothesis}")
+            for result in batch_results:
                 # Get the entailment score - handle both old and new API formats
                 if isinstance(result, list) and len(result) > 0:
                     if isinstance(result[0], dict):

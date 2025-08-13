@@ -422,7 +422,26 @@ class CloudLLMManager:
         """Load providers from LLM configuration file"""
         try:
             from .llm_config import LLMConfig
-            config = LLMConfig()
+            import os
+            
+            # Try to find the config file in the correct location
+            config_path = None
+            possible_paths = [
+                'llm_config.json',
+                'server/llm_config.json',
+                os.path.join(os.path.dirname(__file__), '..', 'llm_config.json')
+            ]
+            
+            for path in possible_paths:
+                if os.path.exists(path):
+                    config_path = path
+                    break
+            
+            if config_path:
+                config = LLMConfig(config_path)
+            else:
+                config = LLMConfig()  # Fallback to default
+                
             enabled_providers = config.get_enabled_providers()
             
             for provider_name, provider_config in enabled_providers.items():

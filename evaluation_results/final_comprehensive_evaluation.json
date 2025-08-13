@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "evaluation_date": "2025-08-05T14:47:12.900901",
+    "evaluation_date": "2025-08-11T14:21:09.713987",
     "total_models": 5,
     "intents_evaluated": [
       "greeting",
@@ -57,12 +57,12 @@
         "technical_support": 0
       },
       "avg_confidence": 0.8000000000000003,
-      "predictions_per_second": 1.6400508194894008,
+      "predictions_per_second": 5.13889825310349,
       "memory_usage_mb": 50.0,
       "error_rate": 0.8466666666666667,
       "total_predictions": 150,
       "correct_predictions": 23,
-      "processing_time": 91.4605804999992
+      "processing_time": 29.189135999999962
     },
     "Improved Rule-Based": {
       "accuracy": 0.7533333333333333,
@@ -104,12 +104,12 @@
         "technical_support": 1.0
       },
       "avg_confidence": 0.9230394519363333,
-      "predictions_per_second": 29643.097115432676,
+      "predictions_per_second": 32571.875272937777,
       "memory_usage_mb": 50.0,
       "error_rate": 0.24666666666666667,
       "total_predictions": 150,
       "correct_predictions": 113,
-      "processing_time": 0.005060199999206816
+      "processing_time": 0.004605199999787146
     },
     "Hybrid NLU": {
       "accuracy": 0.7533333333333333,
@@ -151,12 +151,12 @@
         "technical_support": 1.0
       },
       "avg_confidence": 0.9243625246577595,
-      "predictions_per_second": 10.65503595144141,
+      "predictions_per_second": 31.627312520566633,
       "memory_usage_mb": 50.0,
       "error_rate": 0.24666666666666667,
       "total_predictions": 150,
       "correct_predictions": 113,
-      "processing_time": 14.077850199999375
+      "processing_time": 4.742736199999854
     },
     "LLM Simulated": {
       "accuracy": 0.7533333333333333,
@@ -198,12 +198,12 @@
         "technical_support": 1.0
       },
       "avg_confidence": 0.9275891656271193,
-      "predictions_per_second": 27588.743793539237,
+      "predictions_per_second": 30504.545175893814,
       "memory_usage_mb": 50.0,
       "error_rate": 0.24666666666666667,
       "total_predictions": 150,
       "correct_predictions": 113,
-      "processing_time": 0.005436999999801628
+      "processing_time": 0.004917300000215619
     },
     "Ensemble Classifier": {
       "accuracy": 0.7666666666666667,
@@ -245,12 +245,12 @@
         "technical_support": 1.0
       },
       "avg_confidence": 0.9376300060373902,
-      "predictions_per_second": 10.58100227034558,
+      "predictions_per_second": 31.694736581876032,
       "memory_usage_mb": 50.0,
       "error_rate": 0.23333333333333334,
       "total_predictions": 150,
       "correct_predictions": 115,
-      "processing_time": 14.176350799998545
+      "processing_time": 4.732646999999815
     }
   }
 }

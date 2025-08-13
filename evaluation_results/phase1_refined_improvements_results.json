@@ -1,0 +1,920 @@
+{
+  "test_cases": 10,
+  "refined_results": [
+    {
+      "intent": "technical_support",
+      "confidence": 0.17,
+      "method": "phase1_refined",
+      "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+      "raw_scores": {
+        "information_request": 0.135,
+        "other_request": 0.105,
+        "technical_support": 0.17
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "information_request",
+          "confidence": 0.3,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.3
+          },
+          "reasoning": "Matched patterns for information_request with score 0.30"
+        },
+        "enhanced_nlu": {
+          "intent": "other_request",
+          "confidence": 0.3,
+          "entities": {}
+        },
+        "domain_enhanced": {
+          "intent": "technical_support",
+          "confidence": 0.85,
+          "domain_type": "card_issues",
+          "pattern_matches": 2
+        }
+      }
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.29900000000000004,
+      "method": "phase1_refined",
+      "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+      "raw_scores": {
+        "information_request": 0.29900000000000004,
+        "other_request": 0.105
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "information_request",
+          "confidence": 0.3,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.3
+          },
+          "reasoning": "Matched patterns for information_request with score 0.30"
+        },
+        "enhanced_nlu": {
+          "intent": "other_request",
+          "confidence": 0.3,
+          "entities": {}
+        },
+        "domain_enhanced": {
+          "intent": "information_request",
+          "confidence": 0.82,
+          "domain_type": "account_balance",
+          "pattern_matches": 2
+        }
+      }
+    },
+    {
+      "intent": "transfer_request",
+      "confidence": 0.4165714285714286,
+      "method": "phase1_refined",
+      "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+      "raw_scores": {
+        "transfer_request": 0.4165714285714286,
+        "other_request": 0.105,
+        "information_request": 0.164
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "transfer_request",
+          "confidence": 0.9257142857142857,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.8,
+            "transfer_request": 2.7
+          },
+          "reasoning": "Matched patterns for transfer_request with score 2.70"
+        },
+        "enhanced_nlu": {
+          "intent": "other_request",
+          "confidence": 0.3,
+          "entities": {}
+        },
+        "domain_enhanced": {
+          "intent": "information_request",
+          "confidence": 0.82,
+          "domain_type": "account_balance",
+          "pattern_matches": 2
+        }
+      }
+    },
+    {
+      "intent": "greeting",
+      "confidence": 0.73,
+      "method": "phase1_refined",
+      "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+      "raw_scores": {
+        "greeting": 0.73,
+        "information_request": 0.164
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "greeting",
+          "confidence": 1.0,
+          "entities": [],
+          "all_scores": {
+            "greeting": 0.5
+          },
+          "reasoning": "Matched patterns for greeting with score 0.50"
+        },
+        "enhanced_nlu": {
+          "intent": "greeting",
+          "confidence": 0.8,
+          "entities": {}
+        },
+        "domain_enhanced": {
+          "intent": "information_request",
+          "confidence": 0.82,
+          "domain_type": "account_balance",
+          "pattern_matches": 1
+        }
+      }
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.5875,
+      "method": "phase1_refined",
+      "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+      "raw_scores": {
+        "information_request": 0.5875,
+        "location": 0.27999999999999997
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "information_request",
+          "confidence": 0.95,
+          "entities": [],
+          "all_scores": {
+            "information_request": 2.9000000000000004
+          },
+          "reasoning": "Matched patterns for information_request with score 2.90"
+        },
+        "enhanced_nlu": {
+          "intent": "location",
+          "confidence": 0.8,
+          "entities": {}
+        },
+        "domain_enhanced": {
+          "intent": "information_request",
+          "confidence": 0.7999999999999999,
+          "domain_type": "branch_location",
+          "pattern_matches": 2
+        }
+      }
+    },
+    {
+      "intent": "agent_availability",
+      "confidence": 0.45,
+      "method": "phase1_refined",
+      "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+      "raw_scores": {
+        "agent_availability": 0.45,
+        "speak_to_agent": 0.27999999999999997,
+        "information_request": 0.168
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "agent_availability",
+          "confidence": 1.0,
+          "entities": [],
+          "all_scores": {
+            "agent_availability": 0.5
+          },
+          "reasoning": "Matched patterns for agent_availability with score 0.50"
+        },
+        "enhanced_nlu": {
+          "intent": "speak_to_agent",
+          "confidence": 0.8,
+          "entities": {}
+        },
+        "domain_enhanced": {
+          "intent": "information_request",
+          "confidence": 0.84,
+          "domain_type": "loan_inquiry",
+          "pattern_matches": 1
+        }
+      }
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.135,
+      "method": "phase1_refined",
+      "details": "Methods: rule_based, enhanced_nlu",
+      "raw_scores": {
+        "information_request": 0.135,
+        "other_request": 0.105
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "information_request",
+          "confidence": 0.3,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.3
+          },
+          "reasoning": "Matched patterns for information_request with score 0.30"
+        },
+        "enhanced_nlu": {
+          "intent": "other_request",
+          "confidence": 0.3,
+          "entities": {}
+        }
+      }
+    },
+    {
+      "intent": "agent_availability",
+      "confidence": 0.4275,
+      "method": "phase1_refined",
+      "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+      "raw_scores": {
+        "agent_availability": 0.4275,
+        "speak_to_agent": 0.27999999999999997,
+        "information_request": 0.168
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "agent_availability",
+          "confidence": 0.95,
+          "entities": [],
+          "all_scores": {
+            "agent_availability": 4.1
+          },
+          "reasoning": "Matched patterns for agent_availability with score 4.10"
+        },
+        "enhanced_nlu": {
+          "intent": "speak_to_agent",
+          "confidence": 0.8,
+          "entities": {}
+        },
+        "domain_enhanced": {
+          "intent": "information_request",
+          "confidence": 0.84,
+          "domain_type": "loan_inquiry",
+          "pattern_matches": 1
+        }
+      }
+    },
+    {
+      "intent": "technical_support",
+      "confidence": 0.2605263157894737,
+      "method": "phase1_refined",
+      "details": "Methods: rule_based, enhanced_nlu",
+      "raw_scores": {
+        "technical_support": 0.2605263157894737,
+        "other_request": 0.105
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "technical_support",
+          "confidence": 0.5789473684210527,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.8,
+            "technical_support": 1.1
+          },
+          "reasoning": "Matched patterns for technical_support with score 1.10"
+        },
+        "enhanced_nlu": {
+          "intent": "other_request",
+          "confidence": 0.3,
+          "entities": {}
+        }
+      }
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.45,
+      "method": "phase1_refined",
+      "details": "Methods: rule_based, enhanced_nlu",
+      "raw_scores": {
+        "information_request": 0.45,
+        "pricing": 0.27999999999999997
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "information_request",
+          "confidence": 1.0,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.8
+          },
+          "reasoning": "Matched patterns for information_request with score 0.80"
+        },
+        "enhanced_nlu": {
+          "intent": "pricing",
+          "confidence": 0.8,
+          "entities": {}
+        }
+      }
+    }
+  ],
+  "ensemble_results": [
+    {
+      "intent": "information_request",
+      "confidence": 0.18,
+      "method": "phase1_optimized_ensemble",
+      "ensemble_scores": {
+        "information_request": 0.18,
+        "technical_support": 0.068
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "information_request",
+          "confidence": 0.3,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.3
+          },
+          "reasoning": "Matched patterns for information_request with score 0.30"
+        },
+        "refined": {
+          "intent": "technical_support",
+          "confidence": 0.17,
+          "method": "phase1_refined",
+          "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+          "raw_scores": {
+            "information_request": 0.135,
+            "other_request": 0.105,
+            "technical_support": 0.17
+          },
+          "base_predictions": {
+            "rule_based": {
+              "intent": "information_request",
+              "confidence": 0.3,
+              "entities": [],
+              "all_scores": {
+                "information_request": 0.3
+              },
+              "reasoning": "Matched patterns for information_request with score 0.30"
+            },
+            "enhanced_nlu": {
+              "intent": "other_request",
+              "confidence": 0.3,
+              "entities": {}
+            },
+            "domain_enhanced": {
+              "intent": "technical_support",
+              "confidence": 0.85,
+              "domain_type": "card_issues",
+              "pattern_matches": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.4496,
+      "method": "phase1_optimized_ensemble",
+      "ensemble_scores": {
+        "information_request": 0.4496
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "information_request",
+          "confidence": 0.3,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.3
+          },
+          "reasoning": "Matched patterns for information_request with score 0.30"
+        },
+        "refined": {
+          "intent": "information_request",
+          "confidence": 0.29900000000000004,
+          "method": "phase1_refined",
+          "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+          "raw_scores": {
+            "information_request": 0.29900000000000004,
+            "other_request": 0.105
+          },
+          "base_predictions": {
+            "rule_based": {
+              "intent": "information_request",
+              "confidence": 0.3,
+              "entities": [],
+              "all_scores": {
+                "information_request": 0.3
+              },
+              "reasoning": "Matched patterns for information_request with score 0.30"
+            },
+            "enhanced_nlu": {
+              "intent": "other_request",
+              "confidence": 0.3,
+              "entities": {}
+            },
+            "domain_enhanced": {
+              "intent": "information_request",
+              "confidence": 0.82,
+              "domain_type": "account_balance",
+              "pattern_matches": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "intent": "transfer_request",
+      "confidence": 0.8720571428571429,
+      "method": "phase1_optimized_ensemble",
+      "ensemble_scores": {
+        "transfer_request": 0.8720571428571429
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "transfer_request",
+          "confidence": 0.9257142857142857,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.8,
+            "transfer_request": 2.7
+          },
+          "reasoning": "Matched patterns for transfer_request with score 2.70"
+        },
+        "refined": {
+          "intent": "transfer_request",
+          "confidence": 0.4165714285714286,
+          "method": "phase1_refined",
+          "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+          "raw_scores": {
+            "transfer_request": 0.4165714285714286,
+            "other_request": 0.105,
+            "information_request": 0.164
+          },
+          "base_predictions": {
+            "rule_based": {
+              "intent": "transfer_request",
+              "confidence": 0.9257142857142857,
+              "entities": [],
+              "all_scores": {
+                "information_request": 0.8,
+                "transfer_request": 2.7
+              },
+              "reasoning": "Matched patterns for transfer_request with score 2.70"
+            },
+            "enhanced_nlu": {
+              "intent": "other_request",
+              "confidence": 0.3,
+              "entities": {}
+            },
+            "domain_enhanced": {
+              "intent": "information_request",
+              "confidence": 0.82,
+              "domain_type": "account_balance",
+              "pattern_matches": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "intent": "greeting",
+      "confidence": 1.0,
+      "method": "phase1_optimized_ensemble",
+      "ensemble_scores": {
+        "greeting": 1.0419999999999998
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "greeting",
+          "confidence": 1.0,
+          "entities": [],
+          "all_scores": {
+            "greeting": 0.5
+          },
+          "reasoning": "Matched patterns for greeting with score 0.50"
+        },
+        "refined": {
+          "intent": "greeting",
+          "confidence": 0.73,
+          "method": "phase1_refined",
+          "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+          "raw_scores": {
+            "greeting": 0.73,
+            "information_request": 0.164
+          },
+          "base_predictions": {
+            "rule_based": {
+              "intent": "greeting",
+              "confidence": 1.0,
+              "entities": [],
+              "all_scores": {
+                "greeting": 0.5
+              },
+              "reasoning": "Matched patterns for greeting with score 0.50"
+            },
+            "enhanced_nlu": {
+              "intent": "greeting",
+              "confidence": 0.8,
+              "entities": {}
+            },
+            "domain_enhanced": {
+              "intent": "information_request",
+              "confidence": 0.82,
+              "domain_type": "account_balance",
+              "pattern_matches": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.955,
+      "method": "phase1_optimized_ensemble",
+      "ensemble_scores": {
+        "information_request": 0.955
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "information_request",
+          "confidence": 0.95,
+          "entities": [],
+          "all_scores": {
+            "information_request": 2.9000000000000004
+          },
+          "reasoning": "Matched patterns for information_request with score 2.90"
+        },
+        "refined": {
+          "intent": "information_request",
+          "confidence": 0.5875,
+          "method": "phase1_refined",
+          "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+          "raw_scores": {
+            "information_request": 0.5875,
+            "location": 0.27999999999999997
+          },
+          "base_predictions": {
+            "rule_based": {
+              "intent": "information_request",
+              "confidence": 0.95,
+              "entities": [],
+              "all_scores": {
+                "information_request": 2.9000000000000004
+              },
+              "reasoning": "Matched patterns for information_request with score 2.90"
+            },
+            "enhanced_nlu": {
+              "intent": "location",
+              "confidence": 0.8,
+              "entities": {}
+            },
+            "domain_enhanced": {
+              "intent": "information_request",
+              "confidence": 0.7999999999999999,
+              "domain_type": "branch_location",
+              "pattern_matches": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "intent": "agent_availability",
+      "confidence": 0.93,
+      "method": "phase1_optimized_ensemble",
+      "ensemble_scores": {
+        "agent_availability": 0.93
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "agent_availability",
+          "confidence": 1.0,
+          "entities": [],
+          "all_scores": {
+            "agent_availability": 0.5
+          },
+          "reasoning": "Matched patterns for agent_availability with score 0.50"
+        },
+        "refined": {
+          "intent": "agent_availability",
+          "confidence": 0.45,
+          "method": "phase1_refined",
+          "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+          "raw_scores": {
+            "agent_availability": 0.45,
+            "speak_to_agent": 0.27999999999999997,
+            "information_request": 0.168
+          },
+          "base_predictions": {
+            "rule_based": {
+              "intent": "agent_availability",
+              "confidence": 1.0,
+              "entities": [],
+              "all_scores": {
+                "agent_availability": 0.5
+              },
+              "reasoning": "Matched patterns for agent_availability with score 0.50"
+            },
+            "enhanced_nlu": {
+              "intent": "speak_to_agent",
+              "confidence": 0.8,
+              "entities": {}
+            },
+            "domain_enhanced": {
+              "intent": "information_request",
+              "confidence": 0.84,
+              "domain_type": "loan_inquiry",
+              "pattern_matches": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.384,
+      "method": "phase1_optimized_ensemble",
+      "ensemble_scores": {
+        "information_request": 0.384
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "information_request",
+          "confidence": 0.3,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.3
+          },
+          "reasoning": "Matched patterns for information_request with score 0.30"
+        },
+        "refined": {
+          "intent": "information_request",
+          "confidence": 0.135,
+          "method": "phase1_refined",
+          "details": "Methods: rule_based, enhanced_nlu",
+          "raw_scores": {
+            "information_request": 0.135,
+            "other_request": 0.105
+          },
+          "base_predictions": {
+            "rule_based": {
+              "intent": "information_request",
+              "confidence": 0.3,
+              "entities": [],
+              "all_scores": {
+                "information_request": 0.3
+              },
+              "reasoning": "Matched patterns for information_request with score 0.30"
+            },
+            "enhanced_nlu": {
+              "intent": "other_request",
+              "confidence": 0.3,
+              "entities": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "intent": "agent_availability",
+      "confidence": 0.891,
+      "method": "phase1_optimized_ensemble",
+      "ensemble_scores": {
+        "agent_availability": 0.891
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "agent_availability",
+          "confidence": 0.95,
+          "entities": [],
+          "all_scores": {
+            "agent_availability": 4.1
+          },
+          "reasoning": "Matched patterns for agent_availability with score 4.10"
+        },
+        "refined": {
+          "intent": "agent_availability",
+          "confidence": 0.4275,
+          "method": "phase1_refined",
+          "details": "Methods: rule_based, enhanced_nlu, domain_enhanced",
+          "raw_scores": {
+            "agent_availability": 0.4275,
+            "speak_to_agent": 0.27999999999999997,
+            "information_request": 0.168
+          },
+          "base_predictions": {
+            "rule_based": {
+              "intent": "agent_availability",
+              "confidence": 0.95,
+              "entities": [],
+              "all_scores": {
+                "agent_availability": 4.1
+              },
+              "reasoning": "Matched patterns for agent_availability with score 4.10"
+            },
+            "enhanced_nlu": {
+              "intent": "speak_to_agent",
+              "confidence": 0.8,
+              "entities": {}
+            },
+            "domain_enhanced": {
+              "intent": "information_request",
+              "confidence": 0.84,
+              "domain_type": "loan_inquiry",
+              "pattern_matches": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "intent": "technical_support",
+      "confidence": 0.6015789473684211,
+      "method": "phase1_optimized_ensemble",
+      "ensemble_scores": {
+        "technical_support": 0.6015789473684211
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "technical_support",
+          "confidence": 0.5789473684210527,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.8,
+            "technical_support": 1.1
+          },
+          "reasoning": "Matched patterns for technical_support with score 1.10"
+        },
+        "refined": {
+          "intent": "technical_support",
+          "confidence": 0.2605263157894737,
+          "method": "phase1_refined",
+          "details": "Methods: rule_based, enhanced_nlu",
+          "raw_scores": {
+            "technical_support": 0.2605263157894737,
+            "other_request": 0.105
+          },
+          "base_predictions": {
+            "rule_based": {
+              "intent": "technical_support",
+              "confidence": 0.5789473684210527,
+              "entities": [],
+              "all_scores": {
+                "information_request": 0.8,
+                "technical_support": 1.1
+              },
+              "reasoning": "Matched patterns for technical_support with score 1.10"
+            },
+            "enhanced_nlu": {
+              "intent": "other_request",
+              "confidence": 0.3,
+              "entities": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.93,
+      "method": "phase1_optimized_ensemble",
+      "ensemble_scores": {
+        "information_request": 0.93
+      },
+      "base_predictions": {
+        "rule_based": {
+          "intent": "information_request",
+          "confidence": 1.0,
+          "entities": [],
+          "all_scores": {
+            "information_request": 0.8
+          },
+          "reasoning": "Matched patterns for information_request with score 0.80"
+        },
+        "refined": {
+          "intent": "information_request",
+          "confidence": 0.45,
+          "method": "phase1_refined",
+          "details": "Methods: rule_based, enhanced_nlu",
+          "raw_scores": {
+            "information_request": 0.45,
+            "pricing": 0.27999999999999997
+          },
+          "base_predictions": {
+            "rule_based": {
+              "intent": "information_request",
+              "confidence": 1.0,
+              "entities": [],
+              "all_scores": {
+                "information_request": 0.8
+              },
+              "reasoning": "Matched patterns for information_request with score 0.80"
+            },
+            "enhanced_nlu": {
+              "intent": "pricing",
+              "confidence": 0.8,
+              "entities": {}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "original_results": [
+    {
+      "intent": "information_request",
+      "confidence": 0.3,
+      "entities": [],
+      "all_scores": {
+        "information_request": 0.3
+      },
+      "reasoning": "Matched patterns for information_request with score 0.30"
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.3,
+      "entities": [],
+      "all_scores": {
+        "information_request": 0.3
+      },
+      "reasoning": "Matched patterns for information_request with score 0.30"
+    },
+    {
+      "intent": "transfer_request",
+      "confidence": 0.9257142857142857,
+      "entities": [],
+      "all_scores": {
+        "information_request": 0.8,
+        "transfer_request": 2.7
+      },
+      "reasoning": "Matched patterns for transfer_request with score 2.70"
+    },
+    {
+      "intent": "greeting",
+      "confidence": 1.0,
+      "entities": [],
+      "all_scores": {
+        "greeting": 0.5
+      },
+      "reasoning": "Matched patterns for greeting with score 0.50"
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.95,
+      "entities": [],
+      "all_scores": {
+        "information_request": 2.9000000000000004
+      },
+      "reasoning": "Matched patterns for information_request with score 2.90"
+    },
+    {
+      "intent": "agent_availability",
+      "confidence": 1.0,
+      "entities": [],
+      "all_scores": {
+        "agent_availability": 0.5
+      },
+      "reasoning": "Matched patterns for agent_availability with score 0.50"
+    },
+    {
+      "intent": "information_request",
+      "confidence": 0.3,
+      "entities": [],
+      "all_scores": {
+        "information_request": 0.3
+      },
+      "reasoning": "Matched patterns for information_request with score 0.30"
+    },
+    {
+      "intent": "agent_availability",
+      "confidence": 0.95,
+      "entities": [],
+      "all_scores": {
+        "agent_availability": 4.1
+      },
+      "reasoning": "Matched patterns for agent_availability with score 4.10"
+    },
+    {
+      "intent": "technical_support",
+      "confidence": 0.5789473684210527,
+      "entities": [],
+      "all_scores": {
+        "information_request": 0.8,
+        "technical_support": 1.1
+      },
+      "reasoning": "Matched patterns for technical_support with score 1.10"
+    },
+    {
+      "intent": "information_request",
+      "confidence": 1.0,
+      "entities": [],
+      "all_scores": {
+        "information_request": 0.8
+      },
+      "reasoning": "Matched patterns for information_request with score 0.80"
+    }
+  ],
+  "improvements": [
+    "Banking domain-specific pattern matching",
+    "Improved confidence calibration",
+    "Optimized ensemble weighting (based on evaluation)",
+    "Enhanced intent mapping for banking terms",
+    "Original average confidence: 73.0%",
+    "Refined average confidence: 39.3%",
+    "Ensemble average confidence: 71.9%",
+    "Confidence improvement: -33.8%"
+  ]
+}

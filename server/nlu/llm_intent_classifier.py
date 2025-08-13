@@ -80,11 +80,13 @@ class LLMIntentClassifier:
     for more accurate and context-aware intent classification.
     """
     
-    def __init__(self):
+    def __init__(self, rate_limit_delay: float = 1.0):
         self.confidence_threshold = 0.7
         self.cache_ttl = 300  # 5 minutes cache
         self._cache = {}
-        logger.info("LLM Intent Classifier initialized")
+        self.rate_limit_delay = rate_limit_delay
+        self.last_request_time = 0
+        logger.info(f"LLM Intent Classifier initialized with {rate_limit_delay}s rate limit")
     
     def _get_cache_key(self, text: str, previous_intent: Optional[str] = None) -> str:
         """Generate cache key for the request"""
@@ -138,6 +140,16 @@ Response:"""
         Use LLM to classify the intent.
         """
         try:
+            # Rate limiting: wait if needed
+            current_time = time.time()
+            time_since_last = current_time - self.last_request_time
+            if time_since_last < self.rate_limit_delay:
+                wait_time = self.rate_limit_delay - time_since_last
+                logger.info(f"⏱️  Rate limiting: Waiting {wait_time:.1f}s before next LLM call")
+                await asyncio.sleep(wait_time)
+            
+            self.last_request_time = time.time()
+            
             prompt = self._create_classification_prompt(text, previous_intent)
             
             # Use LLM manager for classification

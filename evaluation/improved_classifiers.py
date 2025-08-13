@@ -223,52 +223,166 @@ class HybridNLUClassifier:
 
 class LLMIntentClassifier:
     """
-    LLM-based intent classifier using OpenAI GPT for high-accuracy classification.
-    This is a placeholder implementation - would need actual OpenAI API integration.
+    LLM-based intent classifier using the real LLM infrastructure.
+    Integrates with the CloudLLMManager for actual LLM API calls.
     """
     
-    def __init__(self, api_key: Optional[str] = None):
-        self.api_key = api_key or os.getenv('OPENAI_API_KEY')
+    def __init__(self, api_key: Optional[str] = None, rate_limit_delay: float = 2.0):
         self.intent_mapper = IntentMapper()
-        self.available = False
-        
-        # For now, simulate LLM responses with enhanced rule-based logic
-        print("⚠️  LLM Classifier: Using simulated responses (OpenAI API not configured)")
         self.fallback_classifier = ImprovedRuleBasedClassifier()
+        self.rate_limit_delay = rate_limit_delay  # Delay between API calls in seconds
+        self.last_api_call_time = 0
+        
+        # Try to import and initialize the real LLM manager
+        try:
+            import sys
+            import os
+            # Add server path to import the LLM manager
+            server_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'server')
+            if server_path not in sys.path:
+                sys.path.append(server_path)
+            
+            from core.llm_manager import llm_manager, QueryComplexity
+            self.llm_manager = llm_manager
+            self.QueryComplexity = QueryComplexity
+            
+            # Check if LLM manager has providers
+            if len(self.llm_manager.providers) > 0:
+                self.available = True
+                print(f"✅ LLM Classifier: Connected to {len(self.llm_manager.providers)} LLM providers (rate limit: {rate_limit_delay}s)")
+            else:
+                self.available = False
+                print("⚠️  LLM Classifier: No LLM providers available, using simulated responses")
+                
+        except Exception as e:
+            self.available = False
+            print(f"⚠️  LLM Classifier: Could not connect to LLM manager ({e}), using simulated responses")
     
     def classify_intent(self, text: str) -> Dict[str, Any]:
-        """Classify intent using LLM (simulated for now)."""
-        if not self.available:
-            # Use enhanced rule-based logic as LLM simulation
-            result = self.fallback_classifier.classify_intent(text)
+        """Classify intent using real LLM or fallback to simulation."""
+        if self.available:
+            try:
+                # Use real LLM for classification
+                return self._classify_with_real_llm(text)
+            except Exception as e:
+                print(f"⚠️  LLM classification failed: {e}, falling back to simulation")
+                # Fall through to simulation
+        
+        # Use enhanced rule-based logic as LLM simulation
+        result = self.fallback_classifier.classify_intent(text)
+        
+        # Simulate LLM-like confidence adjustment
+        confidence = result['confidence']
+        
+        # LLM would be better at understanding context and nuance
+        if len(text.split()) > 5:  # Longer texts get confidence boost
+            confidence = min(confidence * 1.3, 0.95)
+        
+        # Simulate better handling of ambiguous cases
+        if 'help' in text.lower() and 'appointment' in text.lower():
+            result['intent'] = 'appointment_booking'
+            confidence = 0.85
+        elif 'hello' in text.lower() and ('help' in text.lower() or 'need' in text.lower()):
+            result['intent'] = 'agent_availability'
+            confidence = 0.80
+        
+        return {
+             'intent': result['intent'],
+             'confidence': confidence,
+             'entities': result['entities'],
+             'method': 'llm_simulated',
+             'reasoning': f"Simulated LLM analysis: {result.get('reasoning', '')}"
+         }
+    
+    def _classify_with_real_llm(self, text: str) -> Dict[str, Any]:
+        """Use real LLM to classify intent."""
+        import asyncio
+        import json
+        import time
+        
+        # Implement rate limiting
+        current_time = time.time()
+        time_since_last_call = current_time - self.last_api_call_time
+        if time_since_last_call < self.rate_limit_delay:
+            sleep_time = self.rate_limit_delay - time_since_last_call
+            print(f"⏱️  Rate limiting: Waiting {sleep_time:.1f}s before next LLM call")
+            time.sleep(sleep_time)
+        
+        self.last_api_call_time = time.time()
+        
+        # Define available intents for classification
+        available_intents = [
+            'greeting', 'goodbye', 'thank_you', 'leave_message', 'ask_hours',
+            'speak_to_agent', 'confirm', 'deny', 'general_inquiry', 'product_inquiry',
+            'complaint', 'appointment', 'pricing', 'location', 'emergency',
+            'technical_support', 'agent_availability', 'appointment_booking',
+            'message_taking', 'information_request', 'transfer_request', 'unclear_request'
+        ]
+        
+        # Create classification prompt
+        prompt = f"""You are an expert intent classifier for a call assistant system. Classify the following user message into one of the predefined intents.
+
+User Message: "{text}"
+
+Available Intents:
+{', '.join(available_intents)}
+
+Instructions:
+1. Analyze the user's message carefully
+2. Choose the most appropriate intent from the list above
+3. Provide a confidence score between 0.0 and 1.0
+4. If unclear, use 'unclear_request'
+
+Respond in this exact JSON format:
+{{
+    "intent": "selected_intent",
+    "confidence": 0.95,
+    "reasoning": "Brief explanation"
+}}
+
+Response:"""
+        
+        try:
+            # Run async LLM call in sync context
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            response = loop.run_until_complete(
+                self.llm_manager.generate_response(
+                    prompt=prompt,
+                    complexity=self.QueryComplexity.SIMPLE
+                )
+            )
+            loop.close()
             
-            # Simulate LLM-like confidence adjustment
-            confidence = result['confidence']
+            # Parse response
+            response_text = response.content.strip()
             
-            # LLM would be better at understanding context and nuance
-            if len(text.split()) > 5:  # Longer texts get confidence boost
-                confidence = min(confidence * 1.3, 0.95)
+            # Extract JSON from response
+            if '```json' in response_text:
+                response_text = response_text.split('```json')[1].split('```')[0].strip()
+            elif '```' in response_text:
+                response_text = response_text.split('```')[1].split('```')[0].strip()
             
-            # Simulate better handling of ambiguous cases
-            if 'help' in text.lower() and 'appointment' in text.lower():
-                result['intent'] = 'appointment_booking'
-                confidence = 0.85
-            elif 'hello' in text.lower() and ('help' in text.lower() or 'need' in text.lower()):
-                result['intent'] = 'agent_availability'
-                confidence = 0.80
+            result = json.loads(response_text)
+            intent = result.get('intent', 'unclear_request')
+            confidence = float(result.get('confidence', 0.5))
+            reasoning = result.get('reasoning', 'LLM classification')
+            
+            # Validate intent
+            if intent not in available_intents:
+                intent = 'unclear_request'
+                confidence = 0.3
             
             return {
-                'intent': result['intent'],
+                'intent': intent,
                 'confidence': confidence,
-                'entities': result['entities'],
-                'method': 'llm_simulated',
-                'reasoning': f"Simulated LLM analysis: {result.get('reasoning', '')}"
+                'entities': {},  # LLM doesn't extract entities in this implementation
+                'method': 'llm_real',
+                'reasoning': reasoning
             }
-        
-        # TODO: Implement actual OpenAI API call
-        # This would send the text to GPT with a prompt like:
-        # "Classify this customer service text into one of these intents: ..."
-        pass
+            
+        except Exception as e:
+            raise Exception(f"LLM classification error: {e}")
     
     def classify_intent_and_extract_entities(self, text: str) -> tuple:
         """Compatibility method."""
@@ -280,11 +394,11 @@ class EnsembleClassifier:
     Ensemble classifier that combines multiple approaches for maximum accuracy.
     """
     
-    def __init__(self):
+    def __init__(self, llm_rate_limit_delay: float = 2.0):
         self.classifiers = {
             'rule': ImprovedRuleBasedClassifier(),
             'hybrid': HybridNLUClassifier(),
-            'llm': LLMIntentClassifier()
+            'llm': LLMIntentClassifier(rate_limit_delay=llm_rate_limit_delay)
         }
         self.intent_mapper = IntentMapper()
         

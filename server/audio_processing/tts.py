@@ -10,6 +10,9 @@ from typing import Optional, Dict, Any
 from enum import Enum
 from dataclasses import dataclass
 
+# Import audio cache
+from core.audio_cache import get_cached_audio, cache_audio
+
 # Advanced TTS providers
 try:
     import azure.cognitiveservices.speech as speechsdk
@@ -195,8 +198,8 @@ class PyTTSX3Engine(BaseTTSEngine):
             self.engine.setProperty('voice', selected_voice.id)
             logger.info(f"Selected voice: {selected_voice.name}")
         
-        # Set slower speech rate for more natural delivery
-        self.engine.setProperty('rate', 120)
+        # Set faster speech rate for quicker responses
+        self.engine.setProperty('rate', 180)
         self.engine.setProperty('volume', 0.85)
     
     def text_to_speech_bytes(self, text: str) -> bytes:
@@ -354,16 +357,32 @@ async def text_to_speech_bytes_async(text: str) -> bytes:
     """
     Converts text to speech and returns the audio data as bytes.
     Uses the configured TTS engine to convert text to speech.
+    Includes audio caching for improved performance.
     """
+    # Get current TTS provider for cache key
+    config = load_tts_config()
+    provider = config.provider.value
+    
+    # Check cache first
+    cached_audio = get_cached_audio(text, provider)
+    if cached_audio:
+        logger.info(f"Audio cache hit for text: '{text[:50]}...' (provider: {provider})")
+        return cached_audio
+    
+    # Cache miss - generate audio
     tts_engine = initialize_tts_engine()
     if not tts_engine:
         raise Exception("TTS engine could not be initialized.")
 
     try:
-        logger.info(f"Synthesizing speech for text: '{text}'")
+        logger.info(f"Synthesizing speech for text: '{text}' (provider: {provider})")
         # Use the engine's text_to_speech_bytes method
         audio_bytes = await run_in_threadpool(tts_engine.text_to_speech_bytes, text)
         logger.info(f"Speech synthesized, returning {len(audio_bytes)} bytes.")
+        
+        # Cache the generated audio
+        cache_audio(text, provider, audio_bytes, "wav")
+        
         return audio_bytes
     except Exception as e:
         logger.error(f"Error during text-to-speech conversion to bytes: {e}")

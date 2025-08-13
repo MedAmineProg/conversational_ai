@@ -33,6 +33,7 @@ from nlu.classifier_config import classifier_manager
 # Use the new byte-streaming functions
 from audio_processing.tts import text_to_speech_bytes, text_to_speech_file, text_to_speech_bytes_async, initialize_tts_engine
 from core import reply_generator
+from core.response_preloader import preload_common_responses, get_preload_stats
 from database import operations as db_ops
 
 from pydantic import BaseModel
@@ -243,6 +244,14 @@ async def startup_event():
     except Exception as e:
         logger.warning(f"⚠️ LLM integration failed to initialize: {e}")
         logger.info("📝 System will use template-based responses as fallback")
+    
+    # Preload common responses for faster delivery
+    try:
+        logger.info("🚀 Starting response preloading...")
+        preload_stats = await preload_common_responses("pyttsx3")
+        logger.info(f"✅ Response preloading complete: {preload_stats['successfully_preloaded']}/{preload_stats['total_responses']} responses cached")
+    except Exception as e:
+        logger.warning(f"Response preloading failed: {e}")
     
     logger.info("Startup complete.")
 
@@ -704,53 +713,101 @@ async def handle_voice_recording(request: Request):
 async def websocket_audio_endpoint(websocket: WebSocket):
     await websocket.accept()
     logger.info("WebSocket connection established for audio streaming.")
-    # Buffer to accumulate audio chunks if needed, especially for STT
-    # audio_buffer = bytearray()
+    
+    # Optimized audio buffer for better real-time processing
+    audio_buffer = bytearray()
+    buffer_threshold = 32000  # Process when buffer reaches ~2 seconds of audio (16kHz)
+    silence_counter = 0
+    max_silence_chunks = 5  # Process buffer after 5 silent chunks
+    
     try:
         while True:
             audio_chunk_bytes = await websocket.receive_bytes()
             if not audio_chunk_bytes:
                 continue
             
-            logger.info(f"Received audio chunk of {len(audio_chunk_bytes)} bytes via WebSocket.")
+            logger.debug(f"Received audio chunk of {len(audio_chunk_bytes)} bytes via WebSocket.")
             
-            # 1. Process with STT (using the new byte-based function)
-            #    Consider if you need to accumulate more data before transcribing for better accuracy.
-            #    For now, we process each chunk as it arrives.
-            transcribed_text = await transcribe_audio_bytes(audio_chunk_bytes)
+            # Add to buffer for better STT accuracy
+            audio_buffer.extend(audio_chunk_bytes)
             
-            if transcribed_text and transcribed_text.strip():
-                logger.info(f"STT (WebSocket): Transcribed text: '{transcribed_text}'")
+            # Check if we should process the buffer
+            should_process = (
+                len(audio_buffer) >= buffer_threshold or  # Buffer is large enough
+                silence_counter >= max_silence_chunks     # Enough silence detected
+            )
+            
+            if should_process and len(audio_buffer) > 8000:  # Minimum audio size
+                logger.info(f"Processing audio buffer of {len(audio_buffer)} bytes")
                 
-                # 2. Generate Reply (using your existing core logic)
-                #    This might involve NLU first if your reply_generator expects intent/entities
-                #    For simplicity, let's assume generate_reply can take raw text for now.
-                #    You might need to adapt this part based on your reply_generator's needs.
-                
-                # Optional: NLU step if needed by reply_generator
-                # intent, entities, confidence = intent_classifier.classify_intent_and_extract_entities(transcribed_text)
-                # logger.info(f"NLU (WebSocket) - Intent: {intent}, Entities: {entities}")
-                # assistant_reply_text = await reply_generator.generate_reply(intent=intent, user_text=transcribed_text, entities=entities)
-                
-                # Simpler: direct text to reply generator (adapt as needed)
-                assistant_reply_text = await reply_generator.generate_reply(user_text=transcribed_text) 
-                logger.info(f"Reply Generator (WebSocket): Assistant reply: '{assistant_reply_text}'")
-                
-                # 3. Convert reply to Speech (TTS - using new byte-based function)
-                if assistant_reply_text:
-                    tts_audio_bytes = await text_to_speech_bytes_async(assistant_reply_text)
+                # Process buffered audio with STT
+                try:
+                    transcribed_text = await transcribe_audio_bytes(bytes(audio_buffer))
                     
-                    if tts_audio_bytes:
-                        # 4. Send TTS audio back to client
-                        await websocket.send_bytes(tts_audio_bytes)
-                        logger.info(f"Sent {len(tts_audio_bytes)} bytes of TTS audio back via WebSocket.")
+                    if transcribed_text and transcribed_text.strip():
+                        logger.info(f"STT (WebSocket): Transcribed text: '{transcribed_text}'")
+                        
+                        # Process with NLU and generate reply in parallel
+                        import asyncio
+                        
+                        # Create tasks for parallel processing
+                        nlu_task = asyncio.create_task(
+                            classifier_manager.classify_intent_and_extract_entities(transcribed_text)
+                        )
+                        
+                        # Wait for NLU result
+                        intent, entities, confidence = await nlu_task
+                        logger.info(f"NLU (WebSocket) - Intent: {intent}, Confidence: {confidence:.3f}")
+                        
+                        # Generate reply
+                        staff_available = db_ops.get_staff_availability()
+                        assistant_reply_text = await reply_generator.generate_response_text(
+                            intent=intent,
+                            user_text=transcribed_text,
+                            entities=entities,
+                            staff_available=staff_available
+                        )
+                        logger.info(f"Reply Generator (WebSocket): Assistant reply: '{assistant_reply_text}'")
+                        
+                        # Convert reply to speech (TTS with caching)
+                        if assistant_reply_text:
+                            tts_audio_bytes = await text_to_speech_bytes_async(assistant_reply_text)
+                            
+                            if tts_audio_bytes:
+                                # Compress audio for faster transmission
+                                try:
+                                    import gzip
+                                    compressed_audio = gzip.compress(tts_audio_bytes)
+                                    compression_ratio = len(compressed_audio) / len(tts_audio_bytes)
+                                    
+                                    # Send compressed audio with header indicating compression
+                                    header = b'GZIP' + len(compressed_audio).to_bytes(4, 'big')
+                                    await websocket.send_bytes(header + compressed_audio)
+                                    logger.info(f"Sent {len(compressed_audio)} bytes (compressed from {len(tts_audio_bytes)}, ratio: {compression_ratio:.2f}) of TTS audio back via WebSocket.")
+                                except Exception as compress_error:
+                                    logger.warning(f"Audio compression failed, sending uncompressed: {compress_error}")
+                                    await websocket.send_bytes(tts_audio_bytes)
+                                    logger.info(f"Sent {len(tts_audio_bytes)} bytes of TTS audio back via WebSocket.")
+                            else:
+                                logger.warning("TTS (WebSocket): Generated empty audio bytes.")
+                        else:
+                            logger.info("Reply Generator (WebSocket): Generated empty reply, nothing to TTS.")
                     else:
-                        logger.warning("TTS (WebSocket): Generated empty audio bytes.")
-                else:
-                    logger.info("Reply Generator (WebSocket): Generated empty reply, nothing to TTS.")
-            else:
-                # logger.info("STT (WebSocket): No text transcribed from audio chunk (silence or noise).")
-                pass # No transcription, so no reply needed for this chunk
+                        silence_counter += 1
+                        logger.debug(f"STT (WebSocket): No text transcribed, silence counter: {silence_counter}")
+                        
+                except Exception as stt_error:
+                    logger.error(f"STT processing error: {stt_error}")
+                
+                # Clear buffer after processing
+                audio_buffer.clear()
+                silence_counter = 0
+            
+            # Prevent buffer from growing too large
+            if len(audio_buffer) > buffer_threshold * 3:  # 6 seconds max
+                logger.warning("Audio buffer too large, clearing oldest data")
+                audio_buffer = audio_buffer[buffer_threshold:]
+                silence_counter = 0
 
     except WebSocketDisconnect:
         logger.info("Client disconnected from WebSocket.")
