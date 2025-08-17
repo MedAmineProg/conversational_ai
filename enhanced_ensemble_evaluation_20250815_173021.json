@@ -1,0 +1,2167 @@
+{
+  "evaluation_timestamp": "2025-08-15T17:29:47.251360",
+  "total_test_cases": 16,
+  "strategies_evaluated": 6,
+  "strategy_results": {
+    "static": {
+      "strategy": "static",
+      "test_results": [
+        {
+          "test_id": 1,
+          "text": "I want to make a phone call to John",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 901.36,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Clear intent with specific action"
+        },
+        {
+          "test_id": 2,
+          "text": "Please send a text message to Sarah saying I'll be late",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "Sarah"
+          },
+          "processing_time_ms": 201.23,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Explicit messaging request"
+        },
+        {
+          "test_id": 3,
+          "text": "What's the weather like today?",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "date": "today"
+          },
+          "processing_time_ms": 160.73,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Direct weather inquiry"
+        },
+        {
+          "test_id": 4,
+          "text": "Can you help me with something?",
+          "expected_intent": "general_help",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 161.89,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Vague help request"
+        },
+        {
+          "test_id": 5,
+          "text": "I need to contact someone",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 150.23,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Ambiguous contact request"
+        },
+        {
+          "test_id": 6,
+          "text": "Tell me about the forecast",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 148.27,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Indirect weather request"
+        },
+        {
+          "test_id": 7,
+          "text": "Um, I think maybe...",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 161.91,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Incomplete/unclear input"
+        },
+        {
+          "test_id": 8,
+          "text": "The thing with the stuff",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 150.69,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Vague reference"
+        },
+        {
+          "test_id": 9,
+          "text": "asdfghjkl",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "asdfghjkl"
+          },
+          "processing_time_ms": 150.17,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Random characters"
+        },
+        {
+          "test_id": 10,
+          "text": "Call back",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 134.47,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Requires context understanding"
+        },
+        {
+          "test_id": 11,
+          "text": "Yes, send it",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 148.06,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Confirmation requiring context"
+        },
+        {
+          "test_id": 12,
+          "text": "",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Empty input"
+        },
+        {
+          "test_id": 13,
+          "text": "   ",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Whitespace only"
+        },
+        {
+          "test_id": 14,
+          "text": "Call message weather help unclear other request",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 165.45,
+          "is_correct": false,
+          "scenario": "edge_case",
+          "description": "Multiple conflicting keywords"
+        },
+        {
+          "test_id": 15,
+          "text": "I want to call John but first check if it's going to rain and maybe send him a message instead",
+          "expected_intent": "make_call",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 246.86,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Multiple intents in one request"
+        },
+        {
+          "test_id": 16,
+          "text": "Can you please help me make a phone call to my doctor about the weather forecast for my outdoor appointment?",
+          "expected_intent": "make_call",
+          "predicted_intent": "appointment",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 247.07,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Nested intents with context"
+        }
+      ],
+      "performance_summary": {
+        "overall_accuracy": 0.125,
+        "correct_predictions": 2,
+        "total_tests": 16,
+        "avg_confidence": 0.431,
+        "avg_uncertainty": 0.0,
+        "avg_processing_time_ms": 195.52
+      },
+      "accuracy_by_scenario": {
+        "high_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "medium_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "low_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "context_dependent": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        },
+        "edge_case": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "total": 3
+        },
+        "complex": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        }
+      },
+      "timing_metrics": {
+        "total_processing_time_ms": 3128.38,
+        "avg_processing_time_ms": 195.52,
+        "min_processing_time_ms": 0.0,
+        "max_processing_time_ms": 901.36
+      },
+      "uncertainty_analysis": {
+        "avg_uncertainty": 0.0,
+        "uncertainty_range": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "high_uncertainty_count": 0,
+        "low_uncertainty_count": 16
+      },
+      "classifier_performance": {
+        "ensemble_metrics": {
+          "strategy": "static",
+          "models": {
+            "enhanced": {
+              "accuracy": 0.0,
+              "avg_confidence": 0.463,
+              "response_time_ms": 360.21,
+              "success_rate": 1.0,
+              "prediction_count": 14,
+              "last_updated": "2025-08-15T17:29:58.011827"
+            }
+          },
+          "total_predictions": 14
+        },
+        "hybrid_classifier_metrics": {
+          "total_predictions": 14,
+          "avg_processing_time_ms": 223.39,
+          "error_rate": 0.0,
+          "weighting_strategy": "static",
+          "available_models": [
+            "optimized",
+            "enhanced",
+            "legacy"
+          ]
+        }
+      }
+    },
+    "dynamic": {
+      "strategy": "dynamic",
+      "test_results": [
+        {
+          "test_id": 1,
+          "text": "I want to make a phone call to John",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 276.32,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Clear intent with specific action"
+        },
+        {
+          "test_id": 2,
+          "text": "Please send a text message to Sarah saying I'll be late",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "Sarah"
+          },
+          "processing_time_ms": 292.19,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Explicit messaging request"
+        },
+        {
+          "test_id": 3,
+          "text": "What's the weather like today?",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "date": "today"
+          },
+          "processing_time_ms": 237.63,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Direct weather inquiry"
+        },
+        {
+          "test_id": 4,
+          "text": "Can you help me with something?",
+          "expected_intent": "general_help",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 233.21,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Vague help request"
+        },
+        {
+          "test_id": 5,
+          "text": "I need to contact someone",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 216.63,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Ambiguous contact request"
+        },
+        {
+          "test_id": 6,
+          "text": "Tell me about the forecast",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 214.94,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Indirect weather request"
+        },
+        {
+          "test_id": 7,
+          "text": "Um, I think maybe...",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 231.03,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Incomplete/unclear input"
+        },
+        {
+          "test_id": 8,
+          "text": "The thing with the stuff",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 217.55,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Vague reference"
+        },
+        {
+          "test_id": 9,
+          "text": "asdfghjkl",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "asdfghjkl"
+          },
+          "processing_time_ms": 217.29,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Random characters"
+        },
+        {
+          "test_id": 10,
+          "text": "Call back",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 187.27,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Requires context understanding"
+        },
+        {
+          "test_id": 11,
+          "text": "Yes, send it",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 209.22,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Confirmation requiring context"
+        },
+        {
+          "test_id": 12,
+          "text": "",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Empty input"
+        },
+        {
+          "test_id": 13,
+          "text": "   ",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Whitespace only"
+        },
+        {
+          "test_id": 14,
+          "text": "Call message weather help unclear other request",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 232.16,
+          "is_correct": false,
+          "scenario": "edge_case",
+          "description": "Multiple conflicting keywords"
+        },
+        {
+          "test_id": 15,
+          "text": "I want to call John but first check if it's going to rain and maybe send him a message instead",
+          "expected_intent": "make_call",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 364.87,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Multiple intents in one request"
+        },
+        {
+          "test_id": 16,
+          "text": "Can you please help me make a phone call to my doctor about the weather forecast for my outdoor appointment?",
+          "expected_intent": "make_call",
+          "predicted_intent": "appointment",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 366.8,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Nested intents with context"
+        }
+      ],
+      "performance_summary": {
+        "overall_accuracy": 0.125,
+        "correct_predictions": 2,
+        "total_tests": 16,
+        "avg_confidence": 0.431,
+        "avg_uncertainty": 0.0,
+        "avg_processing_time_ms": 218.57
+      },
+      "accuracy_by_scenario": {
+        "high_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "medium_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "low_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "context_dependent": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        },
+        "edge_case": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "total": 3
+        },
+        "complex": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        }
+      },
+      "timing_metrics": {
+        "total_processing_time_ms": 3497.12,
+        "avg_processing_time_ms": 218.57,
+        "min_processing_time_ms": 0.0,
+        "max_processing_time_ms": 366.8
+      },
+      "uncertainty_analysis": {
+        "avg_uncertainty": 0.0,
+        "uncertainty_range": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "high_uncertainty_count": 0,
+        "low_uncertainty_count": 16
+      },
+      "classifier_performance": {
+        "ensemble_metrics": {
+          "strategy": "static",
+          "models": {
+            "enhanced": {
+              "accuracy": 0.0,
+              "avg_confidence": 0.5,
+              "response_time_ms": 281.67,
+              "success_rate": 1.0,
+              "prediction_count": 28,
+              "last_updated": "2025-08-15T17:30:02.568237"
+            }
+          },
+          "total_predictions": 28
+        },
+        "hybrid_classifier_metrics": {
+          "total_predictions": 14,
+          "avg_processing_time_ms": 249.79,
+          "error_rate": 0.0,
+          "weighting_strategy": "dynamic",
+          "available_models": [
+            "optimized",
+            "enhanced",
+            "legacy"
+          ]
+        }
+      }
+    },
+    "performance_based": {
+      "strategy": "performance_based",
+      "test_results": [
+        {
+          "test_id": 1,
+          "text": "I want to make a phone call to John",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 278.47,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Clear intent with specific action"
+        },
+        {
+          "test_id": 2,
+          "text": "Please send a text message to Sarah saying I'll be late",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "Sarah"
+          },
+          "processing_time_ms": 287.52,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Explicit messaging request"
+        },
+        {
+          "test_id": 3,
+          "text": "What's the weather like today?",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "date": "today"
+          },
+          "processing_time_ms": 236.49,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Direct weather inquiry"
+        },
+        {
+          "test_id": 4,
+          "text": "Can you help me with something?",
+          "expected_intent": "general_help",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 234.28,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Vague help request"
+        },
+        {
+          "test_id": 5,
+          "text": "I need to contact someone",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 216.77,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Ambiguous contact request"
+        },
+        {
+          "test_id": 6,
+          "text": "Tell me about the forecast",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 217.66,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Indirect weather request"
+        },
+        {
+          "test_id": 7,
+          "text": "Um, I think maybe...",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 233.26,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Incomplete/unclear input"
+        },
+        {
+          "test_id": 8,
+          "text": "The thing with the stuff",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 216.47,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Vague reference"
+        },
+        {
+          "test_id": 9,
+          "text": "asdfghjkl",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "asdfghjkl"
+          },
+          "processing_time_ms": 226.55,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Random characters"
+        },
+        {
+          "test_id": 10,
+          "text": "Call back",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 184.9,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Requires context understanding"
+        },
+        {
+          "test_id": 11,
+          "text": "Yes, send it",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 209.47,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Confirmation requiring context"
+        },
+        {
+          "test_id": 12,
+          "text": "",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Empty input"
+        },
+        {
+          "test_id": 13,
+          "text": "   ",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Whitespace only"
+        },
+        {
+          "test_id": 14,
+          "text": "Call message weather help unclear other request",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 239.54,
+          "is_correct": false,
+          "scenario": "edge_case",
+          "description": "Multiple conflicting keywords"
+        },
+        {
+          "test_id": 15,
+          "text": "I want to call John but first check if it's going to rain and maybe send him a message instead",
+          "expected_intent": "make_call",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 379.64,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Multiple intents in one request"
+        },
+        {
+          "test_id": 16,
+          "text": "Can you please help me make a phone call to my doctor about the weather forecast for my outdoor appointment?",
+          "expected_intent": "make_call",
+          "predicted_intent": "appointment",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 366.25,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Nested intents with context"
+        }
+      ],
+      "performance_summary": {
+        "overall_accuracy": 0.125,
+        "correct_predictions": 2,
+        "total_tests": 16,
+        "avg_confidence": 0.431,
+        "avg_uncertainty": 0.0,
+        "avg_processing_time_ms": 220.45
+      },
+      "accuracy_by_scenario": {
+        "high_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "medium_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "low_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "context_dependent": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        },
+        "edge_case": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "total": 3
+        },
+        "complex": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        }
+      },
+      "timing_metrics": {
+        "total_processing_time_ms": 3527.27,
+        "avg_processing_time_ms": 220.45,
+        "min_processing_time_ms": 0.0,
+        "max_processing_time_ms": 379.64
+      },
+      "uncertainty_analysis": {
+        "avg_uncertainty": 0.0,
+        "uncertainty_range": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "high_uncertainty_count": 0,
+        "low_uncertainty_count": 16
+      },
+      "classifier_performance": {
+        "ensemble_metrics": {
+          "strategy": "static",
+          "models": {
+            "enhanced": {
+              "accuracy": 0.0,
+              "avg_confidence": 0.509,
+              "response_time_ms": 265.86,
+              "success_rate": 1.0,
+              "prediction_count": 42,
+              "last_updated": "2025-08-15T17:30:07.132188"
+            }
+          },
+          "total_predictions": 42
+        },
+        "hybrid_classifier_metrics": {
+          "total_predictions": 14,
+          "avg_processing_time_ms": 251.88,
+          "error_rate": 0.0,
+          "weighting_strategy": "performance_based",
+          "available_models": [
+            "optimized",
+            "enhanced",
+            "legacy"
+          ]
+        }
+      }
+    },
+    "uncertainty_aware": {
+      "strategy": "uncertainty_aware",
+      "test_results": [
+        {
+          "test_id": 1,
+          "text": "I want to make a phone call to John",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 295.44,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Clear intent with specific action"
+        },
+        {
+          "test_id": 2,
+          "text": "Please send a text message to Sarah saying I'll be late",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "Sarah"
+          },
+          "processing_time_ms": 290.5,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Explicit messaging request"
+        },
+        {
+          "test_id": 3,
+          "text": "What's the weather like today?",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "date": "today"
+          },
+          "processing_time_ms": 233.11,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Direct weather inquiry"
+        },
+        {
+          "test_id": 4,
+          "text": "Can you help me with something?",
+          "expected_intent": "general_help",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 234.46,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Vague help request"
+        },
+        {
+          "test_id": 5,
+          "text": "I need to contact someone",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 216.17,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Ambiguous contact request"
+        },
+        {
+          "test_id": 6,
+          "text": "Tell me about the forecast",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 217.19,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Indirect weather request"
+        },
+        {
+          "test_id": 7,
+          "text": "Um, I think maybe...",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 230.86,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Incomplete/unclear input"
+        },
+        {
+          "test_id": 8,
+          "text": "The thing with the stuff",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 219.79,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Vague reference"
+        },
+        {
+          "test_id": 9,
+          "text": "asdfghjkl",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "asdfghjkl"
+          },
+          "processing_time_ms": 215.26,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Random characters"
+        },
+        {
+          "test_id": 10,
+          "text": "Call back",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 188.26,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Requires context understanding"
+        },
+        {
+          "test_id": 11,
+          "text": "Yes, send it",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 210.27,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Confirmation requiring context"
+        },
+        {
+          "test_id": 12,
+          "text": "",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Empty input"
+        },
+        {
+          "test_id": 13,
+          "text": "   ",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Whitespace only"
+        },
+        {
+          "test_id": 14,
+          "text": "Call message weather help unclear other request",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 233.47,
+          "is_correct": false,
+          "scenario": "edge_case",
+          "description": "Multiple conflicting keywords"
+        },
+        {
+          "test_id": 15,
+          "text": "I want to call John but first check if it's going to rain and maybe send him a message instead",
+          "expected_intent": "make_call",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 365.94,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Multiple intents in one request"
+        },
+        {
+          "test_id": 16,
+          "text": "Can you please help me make a phone call to my doctor about the weather forecast for my outdoor appointment?",
+          "expected_intent": "make_call",
+          "predicted_intent": "appointment",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 365.88,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Nested intents with context"
+        }
+      ],
+      "performance_summary": {
+        "overall_accuracy": 0.125,
+        "correct_predictions": 2,
+        "total_tests": 16,
+        "avg_confidence": 0.431,
+        "avg_uncertainty": 0.0,
+        "avg_processing_time_ms": 219.79
+      },
+      "accuracy_by_scenario": {
+        "high_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "medium_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "low_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "context_dependent": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        },
+        "edge_case": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "total": 3
+        },
+        "complex": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        }
+      },
+      "timing_metrics": {
+        "total_processing_time_ms": 3516.6,
+        "avg_processing_time_ms": 219.79,
+        "min_processing_time_ms": 0.0,
+        "max_processing_time_ms": 365.94
+      },
+      "uncertainty_analysis": {
+        "avg_uncertainty": 0.0,
+        "uncertainty_range": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "high_uncertainty_count": 0,
+        "low_uncertainty_count": 16
+      },
+      "classifier_performance": {
+        "ensemble_metrics": {
+          "strategy": "static",
+          "models": {
+            "enhanced": {
+              "accuracy": 0.0,
+              "avg_confidence": 0.511,
+              "response_time_ms": 260.65,
+              "success_rate": 1.0,
+              "prediction_count": 56,
+              "last_updated": "2025-08-15T17:30:11.691757"
+            }
+          },
+          "total_predictions": 56
+        },
+        "hybrid_classifier_metrics": {
+          "total_predictions": 14,
+          "avg_processing_time_ms": 251.19,
+          "error_rate": 0.0,
+          "weighting_strategy": "uncertainty_aware",
+          "available_models": [
+            "optimized",
+            "enhanced",
+            "legacy"
+          ]
+        }
+      }
+    },
+    "context_aware": {
+      "strategy": "context_aware",
+      "test_results": [
+        {
+          "test_id": 1,
+          "text": "I want to make a phone call to John",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 274.5,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Clear intent with specific action"
+        },
+        {
+          "test_id": 2,
+          "text": "Please send a text message to Sarah saying I'll be late",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "Sarah"
+          },
+          "processing_time_ms": 289.33,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Explicit messaging request"
+        },
+        {
+          "test_id": 3,
+          "text": "What's the weather like today?",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "date": "today"
+          },
+          "processing_time_ms": 243.27,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Direct weather inquiry"
+        },
+        {
+          "test_id": 4,
+          "text": "Can you help me with something?",
+          "expected_intent": "general_help",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 234.06,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Vague help request"
+        },
+        {
+          "test_id": 5,
+          "text": "I need to contact someone",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 217.32,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Ambiguous contact request"
+        },
+        {
+          "test_id": 6,
+          "text": "Tell me about the forecast",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 216.04,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Indirect weather request"
+        },
+        {
+          "test_id": 7,
+          "text": "Um, I think maybe...",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 235.33,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Incomplete/unclear input"
+        },
+        {
+          "test_id": 8,
+          "text": "The thing with the stuff",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 215.72,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Vague reference"
+        },
+        {
+          "test_id": 9,
+          "text": "asdfghjkl",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "asdfghjkl"
+          },
+          "processing_time_ms": 214.35,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Random characters"
+        },
+        {
+          "test_id": 10,
+          "text": "Call back",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 189.42,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Requires context understanding"
+        },
+        {
+          "test_id": 11,
+          "text": "Yes, send it",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 209.69,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Confirmation requiring context"
+        },
+        {
+          "test_id": 12,
+          "text": "",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Empty input"
+        },
+        {
+          "test_id": 13,
+          "text": "   ",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Whitespace only"
+        },
+        {
+          "test_id": 14,
+          "text": "Call message weather help unclear other request",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 241.24,
+          "is_correct": false,
+          "scenario": "edge_case",
+          "description": "Multiple conflicting keywords"
+        },
+        {
+          "test_id": 15,
+          "text": "I want to call John but first check if it's going to rain and maybe send him a message instead",
+          "expected_intent": "make_call",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 369.59,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Multiple intents in one request"
+        },
+        {
+          "test_id": 16,
+          "text": "Can you please help me make a phone call to my doctor about the weather forecast for my outdoor appointment?",
+          "expected_intent": "make_call",
+          "predicted_intent": "appointment",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 367.94,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Nested intents with context"
+        }
+      ],
+      "performance_summary": {
+        "overall_accuracy": 0.125,
+        "correct_predictions": 2,
+        "total_tests": 16,
+        "avg_confidence": 0.431,
+        "avg_uncertainty": 0.0,
+        "avg_processing_time_ms": 219.86
+      },
+      "accuracy_by_scenario": {
+        "high_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "medium_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "low_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "context_dependent": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        },
+        "edge_case": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "total": 3
+        },
+        "complex": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        }
+      },
+      "timing_metrics": {
+        "total_processing_time_ms": 3517.79,
+        "avg_processing_time_ms": 219.86,
+        "min_processing_time_ms": 0.0,
+        "max_processing_time_ms": 369.59
+      },
+      "uncertainty_analysis": {
+        "avg_uncertainty": 0.0,
+        "uncertainty_range": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "high_uncertainty_count": 0,
+        "low_uncertainty_count": 16
+      },
+      "classifier_performance": {
+        "ensemble_metrics": {
+          "strategy": "static",
+          "models": {
+            "enhanced": {
+              "accuracy": 0.0,
+              "avg_confidence": 0.511,
+              "response_time_ms": 260.39,
+              "success_rate": 1.0,
+              "prediction_count": 70,
+              "last_updated": "2025-08-15T17:30:16.254016"
+            }
+          },
+          "total_predictions": 70
+        },
+        "hybrid_classifier_metrics": {
+          "total_predictions": 14,
+          "avg_processing_time_ms": 251.2,
+          "error_rate": 0.0,
+          "weighting_strategy": "context_aware",
+          "available_models": [
+            "optimized",
+            "enhanced",
+            "legacy"
+          ]
+        }
+      }
+    },
+    "adaptive": {
+      "strategy": "adaptive",
+      "test_results": [
+        {
+          "test_id": 1,
+          "text": "I want to make a phone call to John",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 294.19,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Clear intent with specific action"
+        },
+        {
+          "test_id": 2,
+          "text": "Please send a text message to Sarah saying I'll be late",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "Sarah"
+          },
+          "processing_time_ms": 298.19,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Explicit messaging request"
+        },
+        {
+          "test_id": 3,
+          "text": "What's the weather like today?",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "date": "today"
+          },
+          "processing_time_ms": 233.95,
+          "is_correct": false,
+          "scenario": "high_confidence",
+          "description": "Direct weather inquiry"
+        },
+        {
+          "test_id": 4,
+          "text": "Can you help me with something?",
+          "expected_intent": "general_help",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 236.2,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Vague help request"
+        },
+        {
+          "test_id": 5,
+          "text": "I need to contact someone",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 221.96,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Ambiguous contact request"
+        },
+        {
+          "test_id": 6,
+          "text": "Tell me about the forecast",
+          "expected_intent": "weather_query",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 233.08,
+          "is_correct": false,
+          "scenario": "medium_confidence",
+          "description": "Indirect weather request"
+        },
+        {
+          "test_id": 7,
+          "text": "Um, I think maybe...",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 239.74,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Incomplete/unclear input"
+        },
+        {
+          "test_id": 8,
+          "text": "The thing with the stuff",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 219.69,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Vague reference"
+        },
+        {
+          "test_id": 9,
+          "text": "asdfghjkl",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "asdfghjkl"
+          },
+          "processing_time_ms": 223.3,
+          "is_correct": false,
+          "scenario": "low_confidence",
+          "description": "Random characters"
+        },
+        {
+          "test_id": 10,
+          "text": "Call back",
+          "expected_intent": "make_call",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 211.4,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Requires context understanding"
+        },
+        {
+          "test_id": 11,
+          "text": "Yes, send it",
+          "expected_intent": "send_message",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 228.69,
+          "is_correct": false,
+          "scenario": "context_dependent",
+          "description": "Confirmation requiring context"
+        },
+        {
+          "test_id": 12,
+          "text": "",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Empty input"
+        },
+        {
+          "test_id": 13,
+          "text": "   ",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "unclear_request",
+          "confidence": 0.1,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 0.0,
+          "is_correct": true,
+          "scenario": "edge_case",
+          "description": "Whitespace only"
+        },
+        {
+          "test_id": 14,
+          "text": "Call message weather help unclear other request",
+          "expected_intent": "unclear_request",
+          "predicted_intent": "other_request",
+          "confidence": 0.3,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 237.93,
+          "is_correct": false,
+          "scenario": "edge_case",
+          "description": "Multiple conflicting keywords"
+        },
+        {
+          "test_id": 15,
+          "text": "I want to call John but first check if it's going to rain and maybe send him a message instead",
+          "expected_intent": "make_call",
+          "predicted_intent": "greeting",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {
+            "person": "John"
+          },
+          "processing_time_ms": 371.68,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Multiple intents in one request"
+        },
+        {
+          "test_id": 16,
+          "text": "Can you please help me make a phone call to my doctor about the weather forecast for my outdoor appointment?",
+          "expected_intent": "make_call",
+          "predicted_intent": "appointment",
+          "confidence": 0.8,
+          "uncertainty": 0.0,
+          "entities": {},
+          "processing_time_ms": 378.16,
+          "is_correct": false,
+          "scenario": "complex",
+          "description": "Nested intents with context"
+        }
+      ],
+      "performance_summary": {
+        "overall_accuracy": 0.125,
+        "correct_predictions": 2,
+        "total_tests": 16,
+        "avg_confidence": 0.431,
+        "avg_uncertainty": 0.0,
+        "avg_processing_time_ms": 226.76
+      },
+      "accuracy_by_scenario": {
+        "high_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "medium_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "low_confidence": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 3
+        },
+        "context_dependent": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        },
+        "edge_case": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "total": 3
+        },
+        "complex": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 2
+        }
+      },
+      "timing_metrics": {
+        "total_processing_time_ms": 3628.15,
+        "avg_processing_time_ms": 226.76,
+        "min_processing_time_ms": 0.0,
+        "max_processing_time_ms": 378.16
+      },
+      "uncertainty_analysis": {
+        "avg_uncertainty": 0.0,
+        "uncertainty_range": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "high_uncertainty_count": 0,
+        "low_uncertainty_count": 16
+      },
+      "classifier_performance": {
+        "ensemble_metrics": {
+          "strategy": "static",
+          "models": {
+            "enhanced": {
+              "accuracy": 0.0,
+              "avg_confidence": 0.511,
+              "response_time_ms": 266.29,
+              "success_rate": 1.0,
+              "prediction_count": 84,
+              "last_updated": "2025-08-15T17:30:20.935550"
+            }
+          },
+          "total_predictions": 84
+        },
+        "hybrid_classifier_metrics": {
+          "total_predictions": 14,
+          "avg_processing_time_ms": 259.05,
+          "error_rate": 0.0,
+          "weighting_strategy": "adaptive",
+          "available_models": [
+            "optimized",
+            "enhanced",
+            "legacy"
+          ]
+        }
+      }
+    }
+  },
+  "comparative_analysis": {
+    "accuracy_ranking": [
+      [
+        "static",
+        0.125
+      ],
+      [
+        "dynamic",
+        0.125
+      ],
+      [
+        "performance_based",
+        0.125
+      ],
+      [
+        "uncertainty_aware",
+        0.125
+      ],
+      [
+        "context_aware",
+        0.125
+      ],
+      [
+        "adaptive",
+        0.125
+      ]
+    ],
+    "speed_ranking": [
+      [
+        "static",
+        195.52
+      ],
+      [
+        "dynamic",
+        218.57
+      ],
+      [
+        "uncertainty_aware",
+        219.79
+      ],
+      [
+        "context_aware",
+        219.86
+      ],
+      [
+        "performance_based",
+        220.45
+      ],
+      [
+        "adaptive",
+        226.76
+      ]
+    ],
+    "confidence_ranking": [
+      [
+        "static",
+        0.431
+      ],
+      [
+        "dynamic",
+        0.431
+      ],
+      [
+        "performance_based",
+        0.431
+      ],
+      [
+        "uncertainty_aware",
+        0.431
+      ],
+      [
+        "context_aware",
+        0.431
+      ],
+      [
+        "adaptive",
+        0.431
+      ]
+    ],
+    "uncertainty_ranking": [
+      [
+        "static",
+        0.0
+      ],
+      [
+        "dynamic",
+        0.0
+      ],
+      [
+        "performance_based",
+        0.0
+      ],
+      [
+        "uncertainty_aware",
+        0.0
+      ],
+      [
+        "context_aware",
+        0.0
+      ],
+      [
+        "adaptive",
+        0.0
+      ]
+    ],
+    "best_by_scenario": {
+      "medium_confidence": [
+        [
+          "static",
+          0.0
+        ],
+        [
+          "dynamic",
+          0.0
+        ],
+        [
+          "performance_based",
+          0.0
+        ],
+        [
+          "uncertainty_aware",
+          0.0
+        ],
+        [
+          "context_aware",
+          0.0
+        ],
+        [
+          "adaptive",
+          0.0
+        ]
+      ],
+      "high_confidence": [
+        [
+          "static",
+          0.0
+        ],
+        [
+          "dynamic",
+          0.0
+        ],
+        [
+          "performance_based",
+          0.0
+        ],
+        [
+          "uncertainty_aware",
+          0.0
+        ],
+        [
+          "context_aware",
+          0.0
+        ],
+        [
+          "adaptive",
+          0.0
+        ]
+      ],
+      "edge_case": [
+        [
+          "static",
+          0.6666666666666666
+        ],
+        [
+          "dynamic",
+          0.6666666666666666
+        ],
+        [
+          "performance_based",
+          0.6666666666666666
+        ],
+        [
+          "uncertainty_aware",
+          0.6666666666666666
+        ],
+        [
+          "context_aware",
+          0.6666666666666666
+        ],
+        [
+          "adaptive",
+          0.6666666666666666
+        ]
+      ],
+      "complex": [
+        [
+          "static",
+          0.0
+        ],
+        [
+          "dynamic",
+          0.0
+        ],
+        [
+          "performance_based",
+          0.0
+        ],
+        [
+          "uncertainty_aware",
+          0.0
+        ],
+        [
+          "context_aware",
+          0.0
+        ],
+        [
+          "adaptive",
+          0.0
+        ]
+      ],
+      "low_confidence": [
+        [
+          "static",
+          0.0
+        ],
+        [
+          "dynamic",
+          0.0
+        ],
+        [
+          "performance_based",
+          0.0
+        ],
+        [
+          "uncertainty_aware",
+          0.0
+        ],
+        [
+          "context_aware",
+          0.0
+        ],
+        [
+          "adaptive",
+          0.0
+        ]
+      ],
+      "context_dependent": [
+        [
+          "static",
+          0.0
+        ],
+        [
+          "dynamic",
+          0.0
+        ],
+        [
+          "performance_based",
+          0.0
+        ],
+        [
+          "uncertainty_aware",
+          0.0
+        ],
+        [
+          "context_aware",
+          0.0
+        ],
+        [
+          "adaptive",
+          0.0
+        ]
+      ]
+    },
+    "trade_offs": {}
+  },
+  "recommendations": {
+    "best_overall": {
+      "strategy": "static",
+      "weighted_score": 0.25,
+      "components": {
+        "accuracy": 0.125,
+        "speed_score": 0.3383865728207905,
+        "confidence": 0.431
+      },
+      "reason": "Best balance of accuracy, speed, and confidence for production use"
+    },
+    "best_for_accuracy": {
+      "strategy": "static",
+      "accuracy": 0.125,
+      "reason": "Highest overall accuracy across test cases"
+    },
+    "best_for_speed": {
+      "strategy": "static",
+      "avg_time_ms": 195.52,
+      "reason": "Fastest average processing time"
+    },
+    "best_for_production": {
+      "strategy": "static",
+      "weighted_score": 0.25,
+      "components": {
+        "accuracy": 0.125,
+        "speed_score": 0.3383865728207905,
+        "confidence": 0.431
+      },
+      "reason": "Best balance of accuracy, speed, and confidence for production use"
+    },
+    "scenario_specific": {
+      "medium_confidence": {
+        "best_strategy": "static",
+        "accuracy": 0.0,
+        "reason": "Highest accuracy for medium_confidence scenarios"
+      },
+      "high_confidence": {
+        "best_strategy": "static",
+        "accuracy": 0.0,
+        "reason": "Highest accuracy for high_confidence scenarios"
+      },
+      "edge_case": {
+        "best_strategy": "static",
+        "accuracy": 0.6666666666666666,
+        "reason": "Highest accuracy for edge_case scenarios"
+      },
+      "complex": {
+        "best_strategy": "static",
+        "accuracy": 0.0,
+        "reason": "Highest accuracy for complex scenarios"
+      },
+      "low_confidence": {
+        "best_strategy": "static",
+        "accuracy": 0.0,
+        "reason": "Highest accuracy for low_confidence scenarios"
+      },
+      "context_dependent": {
+        "best_strategy": "static",
+        "accuracy": 0.0,
+        "reason": "Highest accuracy for context_dependent scenarios"
+      }
+    },
+    "trade_off_analysis": {}
+  }
+}

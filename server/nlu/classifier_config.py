@@ -7,6 +7,7 @@ from enum import Enum
 from .intent_classifier import classify_intent_and_extract_entities as legacy_classify
 from .enhanced_intent_classifier import EnhancedIntentClassifier
 from .llm_intent_classifier import llm_intent_classifier
+from .optimized_intent_classifier import OptimizedIntentClassifier
 
 logger = logging.getLogger(__name__)
 
@@ -16,6 +17,7 @@ class ClassifierType(Enum):
     ENHANCED = "enhanced"  # BART-based transformer classifier
     LLM = "llm"  # LLM-powered classifier
     HYBRID = "hybrid"  # Combination of multiple classifiers
+    OPTIMIZED = "optimized"  # 83.8% accuracy optimized Random Forest classifier
 
 class IntentClassifierManager:
     """
@@ -37,6 +39,7 @@ class IntentClassifierManager:
         
         # Initialize classifiers
         self.enhanced_classifier = None
+        self.optimized_classifier = None
         self._initialize_classifiers()
         
         logger.info(f"Intent Classifier Manager initialized with type: {self.classifier_type.value}")
@@ -50,6 +53,16 @@ class IntentClassifierManager:
         except Exception as e:
             logger.error(f"Failed to initialize enhanced classifier: {e}")
             if self.classifier_type == ClassifierType.ENHANCED:
+                logger.warning("Falling back to LLM classifier")
+                self.classifier_type = ClassifierType.LLM
+        
+        try:
+            if self.classifier_type in [ClassifierType.OPTIMIZED, ClassifierType.HYBRID]:
+                self.optimized_classifier = OptimizedIntentClassifier()
+                logger.info("Optimized classifier initialized")
+        except Exception as e:
+            logger.error(f"Failed to initialize optimized classifier: {e}")
+            if self.classifier_type == ClassifierType.OPTIMIZED:
                 logger.warning("Falling back to LLM classifier")
                 self.classifier_type = ClassifierType.LLM
     
@@ -78,6 +91,8 @@ class IntentClassifierManager:
                 return await self._classify_enhanced(text, previous_intent)
             elif self.classifier_type == ClassifierType.LLM:
                 return await self._classify_llm(text, previous_intent)
+            elif self.classifier_type == ClassifierType.OPTIMIZED:
+                return await self._classify_optimized(text, previous_intent)
             elif self.classifier_type == ClassifierType.HYBRID:
                 return await self._classify_hybrid(text, previous_intent)
             else:
@@ -122,6 +137,19 @@ class IntentClassifierManager:
             logger.error(f"LLM classifier error: {e}")
             return "other_request", {}, 0.2
     
+    async def _classify_optimized(self, text: str, previous_intent: Optional[str] = None) -> Tuple[str, Dict[str, Any], float]:
+        """Use the optimized 83.8% accuracy classifier"""
+        try:
+            if self.optimized_classifier is None:
+                logger.warning("Optimized classifier not available, falling back to LLM")
+                return await self._classify_llm(text, previous_intent)
+            
+            # Optimized classifier returns (intent, entities, confidence)
+            return self.optimized_classifier.classify_intent_and_extract_entities(text, previous_intent)
+        except Exception as e:
+            logger.error(f"Optimized classifier error: {e}")
+            return await self._classify_llm(text, previous_intent)
+    
     async def _classify_hybrid(self, text: str, previous_intent: Optional[str] = None) -> Tuple[str, Dict[str, Any], float]:
         """
         Use a hybrid approach combining multiple classifiers.
@@ -156,8 +184,13 @@ class IntentClassifierManager:
         info = {
             "type": self.classifier_type.value,
             "enhanced_available": self.enhanced_classifier is not None,
+            "optimized_available": self.optimized_classifier is not None,
             "llm_available": True,  # LLM is always available through the manager
         }
+        
+        # Add optimized model info if available
+        if self.optimized_classifier is not None:
+            info["optimized_model_info"] = self.optimized_classifier.get_model_info()
         
         # Add cache stats if using LLM
         if self.classifier_type in [ClassifierType.LLM, ClassifierType.HYBRID]:

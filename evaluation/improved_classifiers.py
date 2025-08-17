@@ -148,6 +148,11 @@ class ImprovedRuleBasedClassifier:
         """Compatibility method for enhanced classifier interface."""
         result = self.classify_intent(text)
         return result['intent'], result['entities'], result['confidence']
+    
+    def classify_intent_simple(self, text: str) -> tuple:
+        """Simple classification method that returns (intent, confidence) tuple."""
+        result = self.classify_intent(text)
+        return result['intent'], result['confidence']
 
 class HybridNLUClassifier:
     """

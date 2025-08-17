@@ -1,1 +1,67 @@
+# Virtual environments
 venv/
+env/
+.venv/
+
+# Model files and checkpoints
+fine_tuned_*/
+bitext_enhanced_distilbert/
+fine_tuned_albert_call_assistant/
+production_model/
+production_models/
+
+# Large datasets
+amazon-massive-dataset-1.0.tar.gz
+1.0/
+domain_datasets_cache/
+evaluation/domain_datasets_cache/
+
+# Cache and temporary files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Database files
+*.db
+*.sqlite3
+
+# Audio cache and response cache
+audio_cache.json
+response_cache.json
+
+# Evaluation results
+evaluation_results/
+deployment_reports/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

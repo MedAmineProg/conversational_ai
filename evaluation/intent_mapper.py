@@ -35,6 +35,69 @@ BENCHMARK_TO_MODEL_MAPPING = {
     "emergency": "speak_to_agent"  # Emergency should route to agent
 }
 
+# MASSIVE to Call Assistant Intent Mapping
+MASSIVE_INTENT_MAPPING = {
+    # Greeting and social
+    'general_greet': 'greeting',
+    'general_quirky': 'greeting',
+    'general_joke': 'greeting',
+    
+    # Agent/Support requests
+    'qa_factoid': 'speak_to_agent',
+    'qa_definition': 'speak_to_agent', 
+    'qa_maths': 'speak_to_agent',
+    'qa_currency': 'speak_to_agent',
+    'qa_stock': 'speak_to_agent',
+    
+    # Information requests
+    'weather_query': 'general_inquiry',
+    'news_query': 'general_inquiry',
+    'transport_query': 'general_inquiry',
+    'transport_traffic': 'general_inquiry',
+    'datetime_query': 'general_inquiry',
+    'datetime_convert': 'general_inquiry',
+    
+    # Appointments and calendar
+    'calendar_query': 'appointment',
+    'calendar_set': 'appointment',
+    'calendar_remove': 'appointment',
+    
+    # Email and communication
+    'email_query': 'leave_message',
+    'email_sendemail': 'leave_message',
+    'email_querycontact': 'leave_message',
+    'email_addcontact': 'leave_message',
+    
+    # Lists and tasks
+    'lists_query': 'general_inquiry',
+    'lists_createoradd': 'general_inquiry',
+    'lists_remove': 'general_inquiry',
+    
+    # Recommendations
+    'recommendation_events': 'general_inquiry',
+    'recommendation_movies': 'general_inquiry',
+    'recommendation_locations': 'general_inquiry',
+    
+    # Transport and travel
+    'transport_taxi': 'general_inquiry',
+    'transport_ticket': 'general_inquiry',
+    
+    # Food and ordering
+    'takeaway_query': 'general_inquiry',
+    'takeaway_order': 'general_inquiry',
+    'cooking_query': 'general_inquiry',
+    'cooking_recipe': 'general_inquiry',
+    
+    # Social media
+    'social_query': 'general_inquiry',
+    'social_post': 'general_inquiry',
+    
+    # Alarms and reminders
+    'alarm_query': 'general_inquiry',
+    'alarm_set': 'general_inquiry',
+    'alarm_remove': 'general_inquiry'
+}
+
 class IntentMapper:
     """
     Maps between different intent naming conventions and provides
@@ -44,6 +107,7 @@ class IntentMapper:
     def __init__(self):
         self.intent_mapping = INTENT_MAPPING
         self.benchmark_mapping = BENCHMARK_TO_MODEL_MAPPING
+        self.massive_mapping = MASSIVE_INTENT_MAPPING
         
     def map_to_benchmark(self, model_intent: str) -> str:
         """
@@ -68,6 +132,18 @@ class IntentMapper:
             Corresponding model intent
         """
         return self.benchmark_mapping.get(benchmark_intent, "general_inquiry")
+    
+    def map_massive_intent(self, massive_intent: str) -> Optional[str]:
+        """
+        Map a MASSIVE intent to call assistant intent.
+        
+        Args:
+            massive_intent: Intent from MASSIVE dataset
+            
+        Returns:
+            Corresponding call assistant intent or None if not relevant
+        """
+        return self.massive_mapping.get(massive_intent)
     
     def fuzzy_match_intent(self, predicted_intent: str, expected_intent: str, threshold: float = 0.7) -> bool:
         """

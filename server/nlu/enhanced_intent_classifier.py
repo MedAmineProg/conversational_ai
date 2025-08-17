@@ -3,9 +3,11 @@ import spacy
 import numpy as np
 from typing import Tuple, Dict, Any, Optional, List
 from transformers import pipeline, AutoTokenizer, AutoModelForSequenceClassification
+from datasets import Dataset
 import logging
 from functools import lru_cache
 import threading
+import torch
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -36,8 +38,6 @@ class ModelCache:
         """Get cached BART intent classifier, load if not cached"""
         if self._intent_classifier is None:
             try:
-                import torch
-                
                 # Determine device (GPU if available, otherwise CPU)
                 device = 0 if torch.cuda.is_available() else -1
                 device_name = "GPU (CUDA)" if device == 0 else "CPU"
@@ -48,9 +48,10 @@ class ModelCache:
                     model="facebook/bart-large-mnli",
                     top_k=None,  # Updated from deprecated return_all_scores=True
                     device=device,  # Use GPU if available
-                    batch_size=16 if device == 0 else 1  # Optimize batch size for GPU
+                    batch_size=32 if device == 0 else 8,  # Larger batch size for better GPU utilization
+                    framework="pt"  # Explicitly use PyTorch
                 )
-                logger.info(f"BART model loaded and cached successfully on {device_name} with batch processing")
+                logger.info(f"BART model loaded and cached successfully on {device_name} with optimized batch processing")
             except Exception as e:
                 logger.warning(f"Could not load BART model: {e}")
                 self._intent_classifier = None
@@ -71,137 +72,117 @@ class ModelCache:
 # Global cache instance
 model_cache = ModelCache()
 
-# --- Intent Definitions ---
-INTENT_LEAVE_MESSAGE = "leave_message"
-INTENT_ASK_HOURS = "ask_hours"
-INTENT_SPEAK_TO_AGENT = "speak_to_agent"
-INTENT_GREETING = "greeting"
-INTENT_GOODBYE = "goodbye"
-INTENT_THANK_YOU = "thank_you"
-INTENT_CONFIRM = "confirm"
-INTENT_DENY = "deny"
-INTENT_OTHER_REQUEST = "other_request"
+# --- Intent Definitions (Updated for MASSIVE Dataset) ---
+# Primary MASSIVE dataset intents
+INTENT_APPOINTMENT_BOOKING = "appointment_booking"
+INTENT_TECHNICAL_SUPPORT = "technical_support"
+INTENT_INFORMATION_REQUEST = "information_request"
 INTENT_GENERAL_INQUIRY = "general_inquiry"
-INTENT_PRODUCT_INQUIRY = "product_inquiry"
-INTENT_COMPLAINT = "complaint"
-INTENT_APPOINTMENT = "appointment"
-INTENT_PRICING = "pricing"
-INTENT_LOCATION = "location"
+INTENT_GREETING = "greeting"
+INTENT_MESSAGE_TAKING = "message_taking"
 
-# All available intents
+# Legacy intents mapped to MASSIVE equivalents
+INTENT_LEAVE_MESSAGE = "message_taking"  # Maps to message_taking
+INTENT_ASK_HOURS = "information_request"  # Maps to information_request
+INTENT_SPEAK_TO_AGENT = "general_inquiry"  # Maps to general_inquiry
+INTENT_GOODBYE = "greeting"  # Maps to greeting (conversational)
+INTENT_THANK_YOU = "general_inquiry"  # Maps to general_inquiry
+INTENT_CONFIRM = "general_inquiry"  # Maps to general_inquiry
+INTENT_DENY = "general_inquiry"  # Maps to general_inquiry
+INTENT_OTHER_REQUEST = "general_inquiry"  # Maps to general_inquiry
+INTENT_PRODUCT_INQUIRY = "technical_support"  # Maps to technical_support
+INTENT_COMPLAINT = "technical_support"  # Maps to technical_support
+INTENT_APPOINTMENT = "appointment_booking"  # Maps to appointment_booking
+INTENT_PRICING = "information_request"  # Maps to information_request
+INTENT_LOCATION = "information_request"  # Maps to information_request
+
+# All available intents (MASSIVE dataset primary intents)
 ALL_INTENTS = [
-    INTENT_LEAVE_MESSAGE, INTENT_ASK_HOURS, INTENT_SPEAK_TO_AGENT,
-    INTENT_GREETING, INTENT_GOODBYE, INTENT_THANK_YOU, INTENT_CONFIRM,
-    INTENT_DENY, INTENT_OTHER_REQUEST, INTENT_GENERAL_INQUIRY,
-    INTENT_PRODUCT_INQUIRY, INTENT_COMPLAINT, INTENT_APPOINTMENT,
-    INTENT_PRICING, INTENT_LOCATION
+    INTENT_APPOINTMENT_BOOKING, INTENT_TECHNICAL_SUPPORT, INTENT_INFORMATION_REQUEST,
+    INTENT_GENERAL_INQUIRY, INTENT_GREETING, INTENT_MESSAGE_TAKING
 ]
 
-# Enhanced training data for intent classification
+# Enhanced training data for intent classification (Updated for MASSIVE Dataset)
 TRAINING_DATA = {
     INTENT_GREETING: [
         "hello", "hi there", "good morning", "good afternoon", "hey",
-        "howdy", "greetings", "what's up", "hi how are you"
-    ],
-    INTENT_GOODBYE: [
+        "howdy", "greetings", "what's up", "hi how are you",
         "goodbye", "bye", "see you later", "farewell", "talk to you later",
         "have a good day", "take care", "catch you later"
     ],
-    INTENT_THANK_YOU: [
-        "thank you", "thanks", "much appreciated", "thanks a lot",
-        "i appreciate it", "grateful", "cheers"
-    ],
-    INTENT_LEAVE_MESSAGE: [
+    INTENT_MESSAGE_TAKING: [
         "can i leave a message", "take a message please", "tell them i called",
         "let them know", "record a message", "message for john",
-        "can you give them a message"
+        "can you give them a message", "please tell them", "leave word"
     ],
-    INTENT_ASK_HOURS: [
+    INTENT_INFORMATION_REQUEST: [
         "what are your hours", "when are you open", "business hours",
         "are you open now", "what time do you close", "opening times",
-        "when do you open", "hours of operation"
-    ],
-    INTENT_SPEAK_TO_AGENT: [
-        "speak to someone", "talk to an agent", "human please",
-        "customer service", "representative", "connect me to someone",
-        "operator", "speak to a person", "get me a human"
-    ],
-    INTENT_CONFIRM: [
-        "yes", "yeah", "sure", "ok", "alright", "affirmative",
-        "that's right", "correct", "please do", "go ahead"
-    ],
-    INTENT_DENY: [
-        "no", "nope", "nah", "negative", "don't", "not really",
-        "i don't think so", "that's not right"
+        "when do you open", "hours of operation", "how much does it cost",
+        "what's the price", "pricing information", "cost of", "how expensive",
+        "rates", "fees", "where are you located", "your address", "directions",
+        "how to get there", "location", "where can i find you"
     ],
     INTENT_GENERAL_INQUIRY: [
         "tell me about your services", "what do you offer", "information please",
         "i have a question", "curious about", "can you help me",
-        "what can you tell me"
+        "what can you tell me", "speak to someone", "talk to an agent",
+        "human please", "customer service", "representative",
+        "connect me to someone", "operator", "speak to a person",
+        "get me a human", "yes", "yeah", "sure", "ok", "alright",
+        "affirmative", "that's right", "correct", "please do", "go ahead",
+        "no", "nope", "nah", "negative", "don't", "not really",
+        "i don't think so", "that's not right", "thank you", "thanks",
+        "much appreciated", "thanks a lot", "i appreciate it", "grateful", "cheers"
     ],
-    INTENT_PRODUCT_INQUIRY: [
+    INTENT_TECHNICAL_SUPPORT: [
         "product information", "do you have this product", "product details",
-        "tell me about your products", "product support", "item details"
-    ],
-    INTENT_COMPLAINT: [
+        "tell me about your products", "product support", "item details",
         "i have a complaint", "not satisfied", "problem with", "issue with",
-        "disappointed", "unhappy with", "terrible service"
+        "disappointed", "unhappy with", "terrible service", "technical issue",
+        "not working", "broken", "malfunction", "error", "bug", "support needed"
     ],
-    INTENT_APPOINTMENT: [
+    INTENT_APPOINTMENT_BOOKING: [
         "schedule appointment", "book a meeting", "set up appointment",
-        "when can i come in", "available times", "make appointment"
-    ],
-    INTENT_PRICING: [
-        "how much does it cost", "what's the price", "pricing information",
-        "cost of", "how expensive", "rates", "fees"
-    ],
-    INTENT_LOCATION: [
-        "where are you located", "your address", "directions",
-        "how to get there", "location", "where can i find you"
+        "when can i come in", "available times", "make appointment",
+        "book a slot", "reserve time", "schedule meeting", "appointment available",
+        "can i book", "schedule consultation", "arrange meeting"
     ]
 }
 
-# Fallback keyword patterns (for robustness)
+# Fallback keyword patterns (for robustness) - Updated for MASSIVE Dataset
 INTENT_KEYWORDS = {
-    INTENT_LEAVE_MESSAGE: [
+    INTENT_MESSAGE_TAKING: [
         r"leave.*message", r"take.*message", r"record.*message", r"tell them",
-        r"let.*know", r"message for", r"give.*message"
+        r"let.*know", r"message for", r"give.*message", r"leave word"
     ],
-    INTENT_ASK_HOURS: [
+    INTENT_INFORMATION_REQUEST: [
         r"what time.*open", r"when.*open", r"hours.*operation", r"business hours",
-        r"opening times", r"are you open", r"what.*hours", r"when.*close"
+        r"opening times", r"are you open", r"what.*hours", r"when.*close",
+        r"cost", r"price", r"pricing", r"expensive", r"rates", r"fees", r"how much",
+        r"where.*located", r"address", r"directions", r"location", r"find you"
     ],
-    INTENT_SPEAK_TO_AGENT: [
+    INTENT_GENERAL_INQUIRY: [
         r"speak to.*", r"talk to.*agent", r"human", r"representative",
         r"customer service", r"connect me", r"operator", r"person",
-        r"don't.*have.*agent", r"need.*agent", r"want.*agent", r"get.*agent"
+        r"don't.*have.*agent", r"need.*agent", r"want.*agent", r"get.*agent",
+        r"thank", r"thanks", r"appreciate", r"grateful",
+        r"^yes$", r"^yeah$", r"^sure$", r"^ok$", r"^alright$", r"correct",
+        r"^no$", r"^nope$", r"^nah$", r"negative", r"don't",
+        r"help", r"question", r"inquiry", r"information"
     ],
     INTENT_GREETING: [
-        r"hello", r"hi", r"hey", r"good morning", r"good afternoon", r"howdy"
-    ],
-    INTENT_GOODBYE: [
+        r"hello", r"hi", r"hey", r"good morning", r"good afternoon", r"howdy",
         r"bye", r"goodbye", r"see you", r"farewell", r"talk.*later", r"good day"
     ],
-    INTENT_THANK_YOU: [
-        r"thank", r"thanks", r"appreciate", r"grateful"
+    INTENT_TECHNICAL_SUPPORT: [
+        r"complaint", r"problem", r"issue", r"disappointed", r"unhappy", r"terrible",
+        r"product", r"support", r"technical", r"not working", r"broken",
+        r"malfunction", r"error", r"bug", r"fix", r"repair"
     ],
-    INTENT_CONFIRM: [
-        r"^yes$", r"^yeah$", r"^sure$", r"^ok$", r"^alright$", r"correct"
-    ],
-    INTENT_DENY: [
-        r"^no$", r"^nope$", r"^nah$", r"negative", r"don't"
-    ],
-    INTENT_COMPLAINT: [
-        r"complaint", r"problem", r"issue", r"disappointed", r"unhappy", r"terrible"
-    ],
-    INTENT_APPOINTMENT: [
-        r"appointment", r"schedule", r"book", r"meeting", r"available times"
-    ],
-    INTENT_PRICING: [
-        r"cost", r"price", r"pricing", r"expensive", r"rates", r"fees", r"how much"
-    ],
-    INTENT_LOCATION: [
-        r"where.*located", r"address", r"directions", r"location", r"find you"
+    INTENT_APPOINTMENT_BOOKING: [
+        r"appointment", r"schedule", r"book", r"meeting", r"available times",
+        r"reserve", r"consultation", r"arrange", r"slot"
     ]
 }
 
@@ -230,12 +211,20 @@ class EnhancedIntentClassifier:
             # Create hypothesis for each intent
             hypotheses = [f"This message is about {intent.replace('_', ' ')}" for intent in ALL_INTENTS]
             
-            # Batch process all hypotheses at once for GPU efficiency
+            # Create input pairs for MNLI format
             input_pairs = [f"{text} {hypothesis}" for hypothesis in hypotheses]
             
-            # Process all inputs in a single batch to maximize GPU efficiency
-            batch_results = self.intent_classifier(input_pairs)
+            # Use direct batch processing with optimized settings
+            # This avoids the overhead of dataset creation while still using batch processing
+            batch_results = self.intent_classifier(
+                input_pairs,
+                batch_size=len(input_pairs),  # Process all at once for maximum efficiency
+                truncation=True,
+                padding=True,
+                max_length=512
+            )
             
+            # Extract entailment scores
             results = []
             for result in batch_results:
                 # Get the entailment score - handle both old and new API formats
@@ -365,6 +354,113 @@ class EnhancedIntentClassifier:
         entities = self.extract_entities(text)
         
         return final_intent, entities, final_confidence
+    
+    def classify_batch(self, texts: List[str]) -> List[Tuple[str, Dict[str, Any], float]]:
+        """Batch classification method to avoid GPU sequential processing warnings"""
+        if not texts:
+            return []
+        
+        results = []
+        
+        # Process all texts with transformer in one batch to avoid sequential warnings
+        if self.intent_classifier:
+            try:
+                # Create all hypothesis pairs at once
+                all_input_pairs = []
+                text_indices = []
+                
+                for i, text in enumerate(texts):
+                    if text and text.strip():
+                        hypotheses = [f"This message is about {intent.replace('_', ' ')}" for intent in ALL_INTENTS]
+                        input_pairs = [f"{text.strip()} {hypothesis}" for hypothesis in hypotheses]
+                        all_input_pairs.extend(input_pairs)
+                        text_indices.extend([i] * len(ALL_INTENTS))
+                
+                # Process all pairs in one batch
+                if all_input_pairs:
+                    batch_results = self.intent_classifier(
+                        all_input_pairs,
+                        batch_size=min(len(all_input_pairs), 64),  # Limit batch size for memory
+                        truncation=True,
+                        padding=True,
+                        max_length=512
+                    )
+                    
+                    # Group results by text
+                    text_results = {}
+                    for idx, result in enumerate(batch_results):
+                        text_idx = text_indices[idx]
+                        if text_idx not in text_results:
+                            text_results[text_idx] = []
+                        
+                        # Extract entailment score
+                        if isinstance(result, list) and len(result) > 0:
+                            if isinstance(result[0], dict):
+                                entailment_score = next((r['score'] for r in result if r['label'] == 'ENTAILMENT'), 0.0)
+                            else:
+                                entailment_score = 0.0
+                        else:
+                            entailment_score = 0.0
+                        text_results[text_idx].append(entailment_score)
+                    
+                    # Process each text's results
+                    for i, text in enumerate(texts):
+                        if not text or not text.strip():
+                            results.append((INTENT_OTHER_REQUEST, {}, 0.1))
+                            continue
+                        
+                        text = text.strip()
+                        
+                        # Get transformer results
+                        if i in text_results and len(text_results[i]) == len(ALL_INTENTS):
+                            scores = text_results[i]
+                            max_idx = np.argmax(scores)
+                            max_score = scores[max_idx]
+                            
+                            if max_score > self.confidence_threshold:
+                                transformer_intent = ALL_INTENTS[max_idx]
+                                transformer_confidence = max_score
+                            else:
+                                transformer_intent = None
+                                transformer_confidence = 0.0
+                        else:
+                            transformer_intent = None
+                            transformer_confidence = 0.0
+                        
+                        # Get keyword results
+                        keyword_intent, keyword_confidence = self._classify_with_keywords(text)
+                        
+                        # Choose the best classification
+                        if transformer_confidence > keyword_confidence and transformer_confidence > 0.6:
+                            final_intent = transformer_intent
+                            final_confidence = transformer_confidence
+                        elif keyword_confidence > 0.5:
+                            final_intent = keyword_intent
+                            final_confidence = keyword_confidence
+                        else:
+                            final_intent = transformer_intent if transformer_intent else keyword_intent
+                            final_confidence = max(transformer_confidence, keyword_confidence)
+                        
+                        # Extract entities
+                        entities = self.extract_entities(text)
+                        
+                        results.append((final_intent, entities, final_confidence))
+                else:
+                    # No valid texts to process
+                    for text in texts:
+                        results.append((INTENT_OTHER_REQUEST, {}, 0.1))
+                        
+            except Exception as e:
+                logger.error(f"Error in batch classification: {e}")
+                # Fallback to individual processing
+                for text in texts:
+                    results.append(self.classify_intent_and_extract_entities(text))
+        else:
+            # No transformer available, use keyword classification
+            for text in texts:
+                results.append(self.classify_intent_and_extract_entities(text))
+        
+        return results
     
     def _handle_contextual_response(self, text: str, previous_intent: str) -> Tuple[Optional[str], float]:
         """Handle contextual responses like yes/no based on previous intent"""

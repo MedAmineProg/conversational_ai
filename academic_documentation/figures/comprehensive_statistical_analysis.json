@@ -1,0 +1,125 @@
+{
+  "timestamp": "2025-08-15 14:13:23",
+  "industry_analysis": {
+    "accuracy_analysis": {
+      "our_mean": 0.743,
+      "industry_mean": 0.808,
+      "difference": -0.06500000000000006,
+      "percentage_difference": -8.044554455445551,
+      "t_statistic": -14.765365394927372,
+      "p_value": 7.597770740489667e-32,
+      "cohens_d": -2.088137999490066,
+      "effect_size_interpretation": "Large",
+      "confidence_interval_95": [
+        0.7409224813934618,
+        0.7497463770534833
+      ],
+      "statistical_significance": "p < 0.001"
+    },
+    "latency_analysis": {
+      "our_mean": 0.34,
+      "industry_mean": 135.0,
+      "improvement_factor": 397.0588235294117,
+      "percentage_improvement": 99.74814814814815,
+      "t_statistic": -94.6969300231292,
+      "p_value": 6.220099547548851e-99,
+      "cohens_d": -13.392168275380527,
+      "effect_size_interpretation": "Large",
+      "confidence_interval_95": [
+        0.33049557144006086,
+        0.35200964495921455
+      ],
+      "statistical_significance": "p < 0.001"
+    },
+    "confidence_analysis": {
+      "our_mean": 0.789,
+      "industry_mean": 0.782,
+      "difference": 0.007000000000000006,
+      "percentage_difference": 0.8951406649616377,
+      "t_statistic": 1.548683573467877,
+      "p_value": 0.12320225218781554,
+      "cohens_d": 0.21901693134227013,
+      "effect_size_interpretation": "Small",
+      "confidence_interval_95": [
+        0.7850021596814559,
+        0.7925269983767124
+      ],
+      "statistical_significance": "p = 0.123"
+    }
+  },
+  "dataset_analysis": {
+    "overall_statistics": {
+      "mean_accuracy": 0.7033333333333335,
+      "std_accuracy": 0.047258156262526066,
+      "coefficient_of_variation": 0.06719169136852046,
+      "consistency_score": 0.9328083086314796,
+      "n_datasets": 3
+    },
+    "anova_test": {
+      "f_statistic": 367.3237604977161,
+      "p_value": 4.953690778439235e-81,
+      "significant_differences": "True",
+      "interpretation": "Significant differences between datasets"
+    },
+    "pairwise_comparisons": [
+      {
+        "dataset_1": "HWU64_Synthetic",
+        "dataset_2": "CLINC150_Synthetic",
+        "mean_diff": 0.06999999999999995,
+        "cohens_d": 3.0050666425758745,
+        "effect_size": "Large",
+        "t_statistic": 21.24903000882892,
+        "p_value": 6.766090348804049e-53,
+        "significant": "True"
+      },
+      {
+        "dataset_1": "HWU64_Synthetic",
+        "dataset_2": "Banking77",
+        "mean_diff": -0.020000000000000018,
+        "cohens_d": -0.4873227192487376,
+        "effect_size": "Small",
+        "t_statistic": -3.4458919940705046,
+        "p_value": 0.00069497570168136,
+        "significant": "True"
+      },
+      {
+        "dataset_1": "CLINC150_Synthetic",
+        "dataset_2": "Banking77",
+        "mean_diff": -0.08999999999999997,
+        "cohens_d": -3.5076487583683384,
+        "effect_size": "Large",
+        "t_statistic": -24.80282223062826,
+        "p_value": 1.8250264340342914e-62,
+        "significant": "True"
+      }
+    ],
+    "dataset_rankings": {
+      "by_accuracy": [
+        [
+          "Banking77",
+          0.74
+        ],
+        [
+          "HWU64_Synthetic",
+          0.72
+        ],
+        [
+          "CLINC150_Synthetic",
+          0.65
+        ]
+      ],
+      "most_challenging": "CLINC150_Synthetic",
+      "easiest": "Banking77"
+    }
+  },
+  "methodology": {
+    "statistical_tests": [
+      "Welch's t-test",
+      "ANOVA",
+      "Cohen's d"
+    ],
+    "significance_level": 0.05,
+    "confidence_level": 0.95,
+    "synthetic_data_samples": 100
+  }
+}
