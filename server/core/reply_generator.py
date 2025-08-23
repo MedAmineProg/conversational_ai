@@ -39,12 +39,12 @@ project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
-from database.db_setup import get_session, KnowledgeBase # Assuming db_setup.py is in a 'database' directory at project root
+from server.database.db_setup import get_session, KnowledgeBase # Assuming db_setup.py is in a 'database' directory at project root
 from sqlalchemy import or_
 
 # LLM Integration imports
 try:
-    from .llm_manager import CloudLLMManager, QueryComplexity
+    from .llm_manager import CloudLLMManager, QueryComplexity, llm_manager
     from .llm_config import LLMConfig
     LLM_AVAILABLE = True
 except ImportError as e:
@@ -72,23 +72,17 @@ class LLMEnhancedReplyGenerator:
             return
         
         try:
-            config = LLMConfig()
-            enabled_providers = config.get_enabled_providers()
+            # Use the global llm_manager instance
+            self.llm_manager = llm_manager
             
-            if not enabled_providers:
+            # Check if any providers are available
+            if not self.llm_manager.providers:
                 logger.warning("No LLM providers enabled - using template-based responses")
                 self.fallback_mode = True
                 return
             
-            self.llm_manager = CloudLLMManager()
-            # Initialize providers based on config
-            for provider_name, provider_config in enabled_providers.items():
-                # Add providers to the manager based on configuration
-                # This will be handled by the CloudLLMManager's internal logic
-                pass
             self.fallback_mode = False
-            
-            logger.info(f"LLM integration initialized with {len(enabled_providers)} provider(s)")
+            logger.info(f"LLM integration initialized with {len(self.llm_manager.providers)} provider(s)")
             
         except Exception as e:
             logger.error(f"Failed to initialize LLM manager: {e}")

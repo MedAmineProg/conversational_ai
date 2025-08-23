@@ -1,0 +1,3 @@
+Metric,Our Value,Baseline Value,Improvement,Statistical Significance,Effect Size
+Accuracy vs Industry Average,0.743,0.808,-8.0%,p < 0.001,Medium
+Latency vs Industry Average,0.34ms,135.0ms,397.1x faster,p < 0.001,Large

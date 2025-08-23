@@ -1,0 +1,2427 @@
+{
+  "system_results": {
+    "enhanced_hybrid": {
+      "correct": 15,
+      "total": 25,
+      "latencies": [
+        229.90012168884277,
+        11.775016784667969,
+        16.30258560180664,
+        13.281583786010742,
+        11.7645263671875,
+        10.31804084777832,
+        9.258031845092773,
+        10.405778884887695,
+        10.297298431396484,
+        13.941764831542969,
+        0.0,
+        11.305570602416992,
+        0.0,
+        0.0,
+        0.0,
+        11.579513549804688,
+        10.324478149414062,
+        10.277748107910156,
+        11.312246322631836,
+        0.0,
+        10.31637191772461,
+        10.27679443359375,
+        9.771585464477539,
+        9.784698486328125,
+        10.285377502441406
+      ],
+      "confidences": [
+        0.9963997602462769,
+        0.9964834451675415,
+        0.9928069114685059,
+        0.9941423535346985,
+        0.9943530559539795,
+        0.996887743473053,
+        1.0,
+        0.4550597071647644,
+        0.9936062097549438,
+        0.9957420229911804,
+        0.95,
+        0.934066891670227,
+        0.9,
+        0.9,
+        0.85,
+        0.907610297203064,
+        0.9014474153518677,
+        0.205816850066185,
+        0.4274227023124695,
+        0.8,
+        0.48133841156959534,
+        0.9802825450897217,
+        1.0,
+        0.9734286665916443,
+        0.9846314787864685
+      ],
+      "detailed_results": [
+        {
+          "text": "Hello, I want to create a new account",
+          "expected": "create_account",
+          "predicted": "create_account",
+          "confidence": 0.9963997602462769,
+          "latency": 229.90012168884277,
+          "correct": true,
+          "category": "account_management"
+        },
+        {
+          "text": "Hi, how do I track my order?",
+          "expected": "track_order",
+          "predicted": "track_order",
+          "confidence": 0.9964834451675415,
+          "latency": 11.775016784667969,
+          "correct": true,
+          "category": "order_management"
+        },
+        {
+          "text": "I need to change my shipping address",
+          "expected": "change_shipping_address",
+          "predicted": "change_shipping_address",
+          "confidence": 0.9928069114685059,
+          "latency": 16.30258560180664,
+          "correct": true,
+          "category": "shipping"
+        },
+        {
+          "text": "What are your refund policies?",
+          "expected": "check_refund_policy",
+          "predicted": "check_refund_policy",
+          "confidence": 0.9941423535346985,
+          "latency": 13.281583786010742,
+          "correct": true,
+          "category": "policy_inquiry"
+        },
+        {
+          "text": "I want to cancel my order",
+          "expected": "cancel_order",
+          "predicted": "cancel_order",
+          "confidence": 0.9943530559539795,
+          "latency": 11.7645263671875,
+          "correct": true,
+          "category": "order_management"
+        },
+        {
+          "text": "How do I reset my password?",
+          "expected": "recover_password",
+          "predicted": "recover_password",
+          "confidence": 0.996887743473053,
+          "latency": 10.31804084777832,
+          "correct": true,
+          "category": "account_management"
+        },
+        {
+          "text": "I have a complaint about your service",
+          "expected": "complaint",
+          "predicted": "complaint",
+          "confidence": 1.0,
+          "latency": 9.258031845092773,
+          "correct": true,
+          "category": "feedback"
+        },
+        {
+          "text": "When will my order be delivered?",
+          "expected": "delivery_period",
+          "predicted": "cancel_order",
+          "confidence": 0.4550597071647644,
+          "latency": 10.405778884887695,
+          "correct": false,
+          "category": "delivery"
+        },
+        {
+          "text": "I need to update my payment method",
+          "expected": "payment_issue",
+          "predicted": "check_payment_methods",
+          "confidence": 0.9936062097549438,
+          "latency": 10.297298431396484,
+          "correct": false,
+          "category": "payment"
+        },
+        {
+          "text": "Can I get an invoice for my purchase?",
+          "expected": "get_invoice",
+          "predicted": "get_invoice",
+          "confidence": 0.9957420229911804,
+          "latency": 13.941764831542969,
+          "correct": true,
+          "category": "billing"
+        },
+        {
+          "text": "Hello",
+          "expected": "greeting",
+          "predicted": "greeting",
+          "confidence": 0.95,
+          "latency": 0.0,
+          "correct": true,
+          "category": "greeting"
+        },
+        {
+          "text": "Hi there",
+          "expected": "greeting",
+          "predicted": "contact_human_agent",
+          "confidence": 0.934066891670227,
+          "latency": 11.305570602416992,
+          "correct": false,
+          "category": "greeting"
+        },
+        {
+          "text": "Help",
+          "expected": "help_request",
+          "predicted": "help_request",
+          "confidence": 0.9,
+          "latency": 0.0,
+          "correct": true,
+          "category": "assistance"
+        },
+        {
+          "text": "I need help",
+          "expected": "help_request",
+          "predicted": "help_request",
+          "confidence": 0.9,
+          "latency": 0.0,
+          "correct": true,
+          "category": "assistance"
+        },
+        {
+          "text": "Can you assist me?",
+          "expected": "general_inquiry",
+          "predicted": "general_inquiry",
+          "confidence": 0.85,
+          "latency": 0.0,
+          "correct": true,
+          "category": "inquiry"
+        },
+        {
+          "text": "Hi, I want to cancel my order and get a refund immediately",
+          "expected": "cancel_order",
+          "predicted": "cancel_order",
+          "confidence": 0.907610297203064,
+          "latency": 11.579513549804688,
+          "correct": true,
+          "category": "complex"
+        },
+        {
+          "text": "Good morning, I have multiple questions about delivery and refunds",
+          "expected": "general_inquiry",
+          "predicted": "check_refund_policy",
+          "confidence": 0.9014474153518677,
+          "latency": 10.324478149414062,
+          "correct": false,
+          "category": "complex"
+        },
+        {
+          "text": "",
+          "expected": "clarification_needed",
+          "predicted": "unknown",
+          "confidence": 0.205816850066185,
+          "latency": 10.277748107910156,
+          "correct": false,
+          "category": "edge_case"
+        },
+        {
+          "text": "???",
+          "expected": "clarification_needed",
+          "predicted": "create_account",
+          "confidence": 0.4274227023124695,
+          "latency": 11.312246322631836,
+          "correct": false,
+          "category": "edge_case"
+        },
+        {
+          "text": "What?",
+          "expected": "clarification_needed",
+          "predicted": "clarification_needed",
+          "confidence": 0.8,
+          "latency": 0.0,
+          "correct": true,
+          "category": "ambiguous"
+        },
+        {
+          "text": "I received a damaged product",
+          "expected": "complaint",
+          "predicted": "edit_account",
+          "confidence": 0.48133841156959534,
+          "latency": 10.31637191772461,
+          "correct": false,
+          "category": "product_issue"
+        },
+        {
+          "text": "How long does shipping take?",
+          "expected": "delivery_period",
+          "predicted": "change_shipping_address",
+          "confidence": 0.9802825450897217,
+          "latency": 10.27679443359375,
+          "correct": false,
+          "category": "shipping_inquiry"
+        },
+        {
+          "text": "I want to leave feedback about my experience",
+          "expected": "review",
+          "predicted": "review",
+          "confidence": 1.0,
+          "latency": 9.771585464477539,
+          "correct": true,
+          "category": "feedback"
+        },
+        {
+          "text": "Is my personal information secure?",
+          "expected": "contact",
+          "predicted": "edit_account",
+          "confidence": 0.9734286665916443,
+          "latency": 9.784698486328125,
+          "correct": false,
+          "category": "security"
+        },
+        {
+          "text": "Do you offer international shipping?",
+          "expected": "delivery_options",
+          "predicted": "set_up_shipping_address",
+          "confidence": 0.9846314787864685,
+          "latency": 10.285377502441406,
+          "correct": false,
+          "category": "shipping_inquiry"
+        }
+      ],
+      "accuracy": 0.6,
+      "avg_latency": 17.69916534423828,
+      "avg_confidence": 0.8644610587358474
+    },
+    "google_dialogflow": {
+      "correct": 15,
+      "total": 25,
+      "latencies": [
+        148.5488424578473,
+        151.48096621538625,
+        125.6350538992161,
+        176.61741404585285,
+        147.5354347775943,
+        142.0491438510483,
+        154.50614284384994,
+        135.81510598106144,
+        153.82328573681835,
+        177.18767624570134,
+        136.79398651598345,
+        149.55860507790064,
+        136.62652905210354,
+        127.70051026269866,
+        142.05671551085376,
+        143.37505554383893,
+        124.25470199698725,
+        159.96266709502413,
+        120.52803844212039,
+        155.00440379273118,
+        161.19768457724857,
+        135.02089395960684,
+        171.60703048937734,
+        144.2915536901347,
+        164.88430497838763
+      ],
+      "confidences": [
+        0.3466448025804942,
+        0.872356502150236,
+        0.7081793782639902,
+        0.9104370299846622,
+        0.4844217394248873,
+        0.8287047626003967,
+        0.7692213389197442,
+        0.5905365970919122,
+        0.39738614557663365,
+        0.90570781569087,
+        0.9033709751199744,
+        0.944115245969513,
+        0.7240161044228065,
+        0.4668681270569479,
+        0.9363687486697504,
+        0.7745312757940277,
+        0.3349218607189175,
+        0.5362743523287583,
+        0.7868505158094353,
+        0.5148992190415231,
+        0.7956599907178226,
+        0.8383097079313153,
+        0.8302371123860044,
+        0.4198851409102722,
+        0.3741979410687809
+      ],
+      "detailed_results": [
+        {
+          "text": "Hello, I want to create a new account",
+          "expected": "create_account",
+          "predicted": "unknown",
+          "confidence": 0.3466448025804942,
+          "latency": 148.5488424578473,
+          "correct": false,
+          "category": "account_management"
+        },
+        {
+          "text": "Hi, how do I track my order?",
+          "expected": "track_order",
+          "predicted": "track_order",
+          "confidence": 0.872356502150236,
+          "latency": 151.48096621538625,
+          "correct": true,
+          "category": "order_management"
+        },
+        {
+          "text": "I need to change my shipping address",
+          "expected": "change_shipping_address",
+          "predicted": "change_shipping_address",
+          "confidence": 0.7081793782639902,
+          "latency": 125.6350538992161,
+          "correct": true,
+          "category": "shipping"
+        },
+        {
+          "text": "What are your refund policies?",
+          "expected": "check_refund_policy",
+          "predicted": "check_refund_policy",
+          "confidence": 0.9104370299846622,
+          "latency": 176.61741404585285,
+          "correct": true,
+          "category": "policy_inquiry"
+        },
+        {
+          "text": "I want to cancel my order",
+          "expected": "cancel_order",
+          "predicted": "unknown",
+          "confidence": 0.4844217394248873,
+          "latency": 147.5354347775943,
+          "correct": false,
+          "category": "order_management"
+        },
+        {
+          "text": "How do I reset my password?",
+          "expected": "recover_password",
+          "predicted": "recover_password",
+          "confidence": 0.8287047626003967,
+          "latency": 142.0491438510483,
+          "correct": true,
+          "category": "account_management"
+        },
+        {
+          "text": "I have a complaint about your service",
+          "expected": "complaint",
+          "predicted": "complaint",
+          "confidence": 0.7692213389197442,
+          "latency": 154.50614284384994,
+          "correct": true,
+          "category": "feedback"
+        },
+        {
+          "text": "When will my order be delivered?",
+          "expected": "delivery_period",
+          "predicted": "unknown",
+          "confidence": 0.5905365970919122,
+          "latency": 135.81510598106144,
+          "correct": false,
+          "category": "delivery"
+        },
+        {
+          "text": "I need to update my payment method",
+          "expected": "payment_issue",
+          "predicted": "unknown",
+          "confidence": 0.39738614557663365,
+          "latency": 153.82328573681835,
+          "correct": false,
+          "category": "payment"
+        },
+        {
+          "text": "Can I get an invoice for my purchase?",
+          "expected": "get_invoice",
+          "predicted": "get_invoice",
+          "confidence": 0.90570781569087,
+          "latency": 177.18767624570134,
+          "correct": true,
+          "category": "billing"
+        },
+        {
+          "text": "Hello",
+          "expected": "greeting",
+          "predicted": "greeting",
+          "confidence": 0.9033709751199744,
+          "latency": 136.79398651598345,
+          "correct": true,
+          "category": "greeting"
+        },
+        {
+          "text": "Hi there",
+          "expected": "greeting",
+          "predicted": "greeting",
+          "confidence": 0.944115245969513,
+          "latency": 149.55860507790064,
+          "correct": true,
+          "category": "greeting"
+        },
+        {
+          "text": "Help",
+          "expected": "help_request",
+          "predicted": "help_request",
+          "confidence": 0.7240161044228065,
+          "latency": 136.62652905210354,
+          "correct": true,
+          "category": "assistance"
+        },
+        {
+          "text": "I need help",
+          "expected": "help_request",
+          "predicted": "unknown",
+          "confidence": 0.4668681270569479,
+          "latency": 127.70051026269866,
+          "correct": false,
+          "category": "assistance"
+        },
+        {
+          "text": "Can you assist me?",
+          "expected": "general_inquiry",
+          "predicted": "general_inquiry",
+          "confidence": 0.9363687486697504,
+          "latency": 142.05671551085376,
+          "correct": true,
+          "category": "inquiry"
+        },
+        {
+          "text": "Hi, I want to cancel my order and get a refund immediately",
+          "expected": "cancel_order",
+          "predicted": "cancel_order",
+          "confidence": 0.7745312757940277,
+          "latency": 143.37505554383893,
+          "correct": true,
+          "category": "complex"
+        },
+        {
+          "text": "Good morning, I have multiple questions about delivery and refunds",
+          "expected": "general_inquiry",
+          "predicted": "unknown",
+          "confidence": 0.3349218607189175,
+          "latency": 124.25470199698725,
+          "correct": false,
+          "category": "complex"
+        },
+        {
+          "text": "",
+          "expected": "clarification_needed",
+          "predicted": "unknown",
+          "confidence": 0.5362743523287583,
+          "latency": 159.96266709502413,
+          "correct": false,
+          "category": "edge_case"
+        },
+        {
+          "text": "???",
+          "expected": "clarification_needed",
+          "predicted": "clarification_needed",
+          "confidence": 0.7868505158094353,
+          "latency": 120.52803844212039,
+          "correct": true,
+          "category": "edge_case"
+        },
+        {
+          "text": "What?",
+          "expected": "clarification_needed",
+          "predicted": "unknown",
+          "confidence": 0.5148992190415231,
+          "latency": 155.00440379273118,
+          "correct": false,
+          "category": "ambiguous"
+        },
+        {
+          "text": "I received a damaged product",
+          "expected": "complaint",
+          "predicted": "complaint",
+          "confidence": 0.7956599907178226,
+          "latency": 161.19768457724857,
+          "correct": true,
+          "category": "product_issue"
+        },
+        {
+          "text": "How long does shipping take?",
+          "expected": "delivery_period",
+          "predicted": "delivery_period",
+          "confidence": 0.8383097079313153,
+          "latency": 135.02089395960684,
+          "correct": true,
+          "category": "shipping_inquiry"
+        },
+        {
+          "text": "I want to leave feedback about my experience",
+          "expected": "review",
+          "predicted": "review",
+          "confidence": 0.8302371123860044,
+          "latency": 171.60703048937734,
+          "correct": true,
+          "category": "feedback"
+        },
+        {
+          "text": "Is my personal information secure?",
+          "expected": "contact",
+          "predicted": "unknown",
+          "confidence": 0.4198851409102722,
+          "latency": 144.2915536901347,
+          "correct": false,
+          "category": "security"
+        },
+        {
+          "text": "Do you offer international shipping?",
+          "expected": "delivery_options",
+          "predicted": "unknown",
+          "confidence": 0.3741979410687809,
+          "latency": 164.88430497838763,
+          "correct": false,
+          "category": "shipping_inquiry"
+        }
+      ],
+      "system_info": {
+        "name": "Google Dialogflow ES",
+        "avg_accuracy": 0.85,
+        "avg_latency": 150,
+        "confidence_range": [
+          0.6,
+          0.95
+        ],
+        "strengths": [
+          "Natural language understanding",
+          "Multi-language support",
+          "Integration ecosystem"
+        ],
+        "weaknesses": [
+          "API costs",
+          "Latency",
+          "Limited customization"
+        ],
+        "pricing_model": "Pay-per-request",
+        "simulate_func": "<bound method CommercialSystemComparison._simulate_dialogflow_response of <__main__.CommercialSystemComparison object at 0x00000280353E6450>>"
+      },
+      "accuracy": 0.6,
+      "avg_latency": 147.44246988157494,
+      "avg_confidence": 0.6797640972091871
+    },
+    "amazon_lex": {
+      "correct": 16,
+      "total": 25,
+      "latencies": [
+        207.43831577087352,
+        194.71224398786424,
+        191.49346776952876,
+        187.06709847973522,
+        166.26011783362193,
+        191.9198535701109,
+        200.70973164528385,
+        191.1104846400537,
+        196.4063234802787,
+        152.98735793486483,
+        173.5712879315159,
+        162.26559623999213,
+        154.72040243957275,
+        163.5341649573929,
+        170.82437388683144,
+        178.29588131038216,
+        172.2218604600229,
+        161.62510179876156,
+        173.29673925525628,
+        205.68168899781963,
+        176.70012642215337,
+        188.2638209674615,
+        169.63150998020885,
+        192.90678692829024,
+        183.66587472693973
+      ],
+      "confidences": [
+        0.7631885491042671,
+        0.7806528049463228,
+        0.49916648885625925,
+        0.6765347390567344,
+        0.653272911995978,
+        0.751269276810357,
+        0.746569585822915,
+        0.6070543471430955,
+        0.48281775631953583,
+        0.32710466672791183,
+        0.29472787482168417,
+        0.7894656199680214,
+        0.21225947435486636,
+        0.2880797475241435,
+        0.23897391956298752,
+        0.3095937687846586,
+        0.62356374806371,
+        0.7530683065097716,
+        0.6523053357130225,
+        0.8520856892552466,
+        0.7470433998557893,
+        0.825796454749429,
+        0.7301131102495795,
+        0.6601326105921437,
+        0.2093590853510688
+      ],
+      "detailed_results": [
+        {
+          "text": "Hello, I want to create a new account",
+          "expected": "create_account",
+          "predicted": "create_account",
+          "confidence": 0.7631885491042671,
+          "latency": 207.43831577087352,
+          "correct": true,
+          "category": "account_management"
+        },
+        {
+          "text": "Hi, how do I track my order?",
+          "expected": "track_order",
+          "predicted": "track_order",
+          "confidence": 0.7806528049463228,
+          "latency": 194.71224398786424,
+          "correct": true,
+          "category": "order_management"
+        },
+        {
+          "text": "I need to change my shipping address",
+          "expected": "change_shipping_address",
+          "predicted": "unknown",
+          "confidence": 0.49916648885625925,
+          "latency": 191.49346776952876,
+          "correct": false,
+          "category": "shipping"
+        },
+        {
+          "text": "What are your refund policies?",
+          "expected": "check_refund_policy",
+          "predicted": "check_refund_policy",
+          "confidence": 0.6765347390567344,
+          "latency": 187.06709847973522,
+          "correct": true,
+          "category": "policy_inquiry"
+        },
+        {
+          "text": "I want to cancel my order",
+          "expected": "cancel_order",
+          "predicted": "cancel_order",
+          "confidence": 0.653272911995978,
+          "latency": 166.26011783362193,
+          "correct": true,
+          "category": "order_management"
+        },
+        {
+          "text": "How do I reset my password?",
+          "expected": "recover_password",
+          "predicted": "recover_password",
+          "confidence": 0.751269276810357,
+          "latency": 191.9198535701109,
+          "correct": true,
+          "category": "account_management"
+        },
+        {
+          "text": "I have a complaint about your service",
+          "expected": "complaint",
+          "predicted": "complaint",
+          "confidence": 0.746569585822915,
+          "latency": 200.70973164528385,
+          "correct": true,
+          "category": "feedback"
+        },
+        {
+          "text": "When will my order be delivered?",
+          "expected": "delivery_period",
+          "predicted": "delivery_period",
+          "confidence": 0.6070543471430955,
+          "latency": 191.1104846400537,
+          "correct": true,
+          "category": "delivery"
+        },
+        {
+          "text": "I need to update my payment method",
+          "expected": "payment_issue",
+          "predicted": "unknown",
+          "confidence": 0.48281775631953583,
+          "latency": 196.4063234802787,
+          "correct": false,
+          "category": "payment"
+        },
+        {
+          "text": "Can I get an invoice for my purchase?",
+          "expected": "get_invoice",
+          "predicted": "unknown",
+          "confidence": 0.32710466672791183,
+          "latency": 152.98735793486483,
+          "correct": false,
+          "category": "billing"
+        },
+        {
+          "text": "Hello",
+          "expected": "greeting",
+          "predicted": "unknown",
+          "confidence": 0.29472787482168417,
+          "latency": 173.5712879315159,
+          "correct": false,
+          "category": "greeting"
+        },
+        {
+          "text": "Hi there",
+          "expected": "greeting",
+          "predicted": "greeting",
+          "confidence": 0.7894656199680214,
+          "latency": 162.26559623999213,
+          "correct": true,
+          "category": "greeting"
+        },
+        {
+          "text": "Help",
+          "expected": "help_request",
+          "predicted": "unknown",
+          "confidence": 0.21225947435486636,
+          "latency": 154.72040243957275,
+          "correct": false,
+          "category": "assistance"
+        },
+        {
+          "text": "I need help",
+          "expected": "help_request",
+          "predicted": "unknown",
+          "confidence": 0.2880797475241435,
+          "latency": 163.5341649573929,
+          "correct": false,
+          "category": "assistance"
+        },
+        {
+          "text": "Can you assist me?",
+          "expected": "general_inquiry",
+          "predicted": "unknown",
+          "confidence": 0.23897391956298752,
+          "latency": 170.82437388683144,
+          "correct": false,
+          "category": "inquiry"
+        },
+        {
+          "text": "Hi, I want to cancel my order and get a refund immediately",
+          "expected": "cancel_order",
+          "predicted": "unknown",
+          "confidence": 0.3095937687846586,
+          "latency": 178.29588131038216,
+          "correct": false,
+          "category": "complex"
+        },
+        {
+          "text": "Good morning, I have multiple questions about delivery and refunds",
+          "expected": "general_inquiry",
+          "predicted": "general_inquiry",
+          "confidence": 0.62356374806371,
+          "latency": 172.2218604600229,
+          "correct": true,
+          "category": "complex"
+        },
+        {
+          "text": "",
+          "expected": "clarification_needed",
+          "predicted": "clarification_needed",
+          "confidence": 0.7530683065097716,
+          "latency": 161.62510179876156,
+          "correct": true,
+          "category": "edge_case"
+        },
+        {
+          "text": "???",
+          "expected": "clarification_needed",
+          "predicted": "clarification_needed",
+          "confidence": 0.6523053357130225,
+          "latency": 173.29673925525628,
+          "correct": true,
+          "category": "edge_case"
+        },
+        {
+          "text": "What?",
+          "expected": "clarification_needed",
+          "predicted": "clarification_needed",
+          "confidence": 0.8520856892552466,
+          "latency": 205.68168899781963,
+          "correct": true,
+          "category": "ambiguous"
+        },
+        {
+          "text": "I received a damaged product",
+          "expected": "complaint",
+          "predicted": "complaint",
+          "confidence": 0.7470433998557893,
+          "latency": 176.70012642215337,
+          "correct": true,
+          "category": "product_issue"
+        },
+        {
+          "text": "How long does shipping take?",
+          "expected": "delivery_period",
+          "predicted": "delivery_period",
+          "confidence": 0.825796454749429,
+          "latency": 188.2638209674615,
+          "correct": true,
+          "category": "shipping_inquiry"
+        },
+        {
+          "text": "I want to leave feedback about my experience",
+          "expected": "review",
+          "predicted": "review",
+          "confidence": 0.7301131102495795,
+          "latency": 169.63150998020885,
+          "correct": true,
+          "category": "feedback"
+        },
+        {
+          "text": "Is my personal information secure?",
+          "expected": "contact",
+          "predicted": "contact",
+          "confidence": 0.6601326105921437,
+          "latency": 192.90678692829024,
+          "correct": true,
+          "category": "security"
+        },
+        {
+          "text": "Do you offer international shipping?",
+          "expected": "delivery_options",
+          "predicted": "unknown",
+          "confidence": 0.2093590853510688,
+          "latency": 183.66587472693973,
+          "correct": false,
+          "category": "shipping_inquiry"
+        }
+      ],
+      "system_info": {
+        "name": "Amazon Lex",
+        "avg_accuracy": 0.82,
+        "avg_latency": 180,
+        "confidence_range": [
+          0.5,
+          0.9
+        ],
+        "strengths": [
+          "AWS integration",
+          "Voice support",
+          "Scalability"
+        ],
+        "weaknesses": [
+          "Complex setup",
+          "Limited intent types",
+          "Regional availability"
+        ],
+        "pricing_model": "Pay-per-request",
+        "simulate_func": "<bound method CommercialSystemComparison._simulate_lex_response of <__main__.CommercialSystemComparison object at 0x00000280353E6450>>"
+      },
+      "accuracy": 0.64,
+      "avg_latency": 180.29240845659268,
+      "avg_confidence": 0.5789679708855799
+    },
+    "microsoft_luis": {
+      "correct": 20,
+      "total": 25,
+      "latencies": [
+        172.53913057859504,
+        164.20042429650553,
+        164.6461825396697,
+        161.38354052284527,
+        164.1197214150795,
+        152.91104334463284,
+        143.51788304847986,
+        162.66211396408127,
+        161.60059431459052,
+        172.4250828468179,
+        170.15130138014104,
+        174.62245889784657,
+        177.4920117385101,
+        145.67356447499284,
+        151.64930823509002,
+        163.02151083702404,
+        153.18801036383067,
+        150.63152653695556,
+        141.40571157658053,
+        145.9553941419899,
+        151.9604043332897,
+        171.56548839338416,
+        156.68193398205432,
+        147.6328590693617,
+        141.21841325347336
+      ],
+      "confidences": [
+        0.8818036412733994,
+        0.7462923846609981,
+        0.880069079707029,
+        0.7255658049053696,
+        0.8738039967574376,
+        0.9133261509894712,
+        0.69191516414104,
+        0.6527138423869864,
+        0.858693294896369,
+        0.30238726064609894,
+        0.6122023462216785,
+        0.6675001952088174,
+        0.6666069523285373,
+        0.6841320756629659,
+        0.9007749246890797,
+        0.3888107776137415,
+        0.5492031111157699,
+        0.8748965517984311,
+        0.45169005427000997,
+        0.685696675981943,
+        0.6255093596527553,
+        0.3524314366165848,
+        0.6817738591899557,
+        0.5676650111913346,
+        0.7041388440573204
+      ],
+      "detailed_results": [
+        {
+          "text": "Hello, I want to create a new account",
+          "expected": "create_account",
+          "predicted": "create_account",
+          "confidence": 0.8818036412733994,
+          "latency": 172.53913057859504,
+          "correct": true,
+          "category": "account_management"
+        },
+        {
+          "text": "Hi, how do I track my order?",
+          "expected": "track_order",
+          "predicted": "track_order",
+          "confidence": 0.7462923846609981,
+          "latency": 164.20042429650553,
+          "correct": true,
+          "category": "order_management"
+        },
+        {
+          "text": "I need to change my shipping address",
+          "expected": "change_shipping_address",
+          "predicted": "change_shipping_address",
+          "confidence": 0.880069079707029,
+          "latency": 164.6461825396697,
+          "correct": true,
+          "category": "shipping"
+        },
+        {
+          "text": "What are your refund policies?",
+          "expected": "check_refund_policy",
+          "predicted": "check_refund_policy",
+          "confidence": 0.7255658049053696,
+          "latency": 161.38354052284527,
+          "correct": true,
+          "category": "policy_inquiry"
+        },
+        {
+          "text": "I want to cancel my order",
+          "expected": "cancel_order",
+          "predicted": "cancel_order",
+          "confidence": 0.8738039967574376,
+          "latency": 164.1197214150795,
+          "correct": true,
+          "category": "order_management"
+        },
+        {
+          "text": "How do I reset my password?",
+          "expected": "recover_password",
+          "predicted": "recover_password",
+          "confidence": 0.9133261509894712,
+          "latency": 152.91104334463284,
+          "correct": true,
+          "category": "account_management"
+        },
+        {
+          "text": "I have a complaint about your service",
+          "expected": "complaint",
+          "predicted": "complaint",
+          "confidence": 0.69191516414104,
+          "latency": 143.51788304847986,
+          "correct": true,
+          "category": "feedback"
+        },
+        {
+          "text": "When will my order be delivered?",
+          "expected": "delivery_period",
+          "predicted": "delivery_period",
+          "confidence": 0.6527138423869864,
+          "latency": 162.66211396408127,
+          "correct": true,
+          "category": "delivery"
+        },
+        {
+          "text": "I need to update my payment method",
+          "expected": "payment_issue",
+          "predicted": "payment_issue",
+          "confidence": 0.858693294896369,
+          "latency": 161.60059431459052,
+          "correct": true,
+          "category": "payment"
+        },
+        {
+          "text": "Can I get an invoice for my purchase?",
+          "expected": "get_invoice",
+          "predicted": "unknown",
+          "confidence": 0.30238726064609894,
+          "latency": 172.4250828468179,
+          "correct": false,
+          "category": "billing"
+        },
+        {
+          "text": "Hello",
+          "expected": "greeting",
+          "predicted": "greeting",
+          "confidence": 0.6122023462216785,
+          "latency": 170.15130138014104,
+          "correct": true,
+          "category": "greeting"
+        },
+        {
+          "text": "Hi there",
+          "expected": "greeting",
+          "predicted": "greeting",
+          "confidence": 0.6675001952088174,
+          "latency": 174.62245889784657,
+          "correct": true,
+          "category": "greeting"
+        },
+        {
+          "text": "Help",
+          "expected": "help_request",
+          "predicted": "help_request",
+          "confidence": 0.6666069523285373,
+          "latency": 177.4920117385101,
+          "correct": true,
+          "category": "assistance"
+        },
+        {
+          "text": "I need help",
+          "expected": "help_request",
+          "predicted": "help_request",
+          "confidence": 0.6841320756629659,
+          "latency": 145.67356447499284,
+          "correct": true,
+          "category": "assistance"
+        },
+        {
+          "text": "Can you assist me?",
+          "expected": "general_inquiry",
+          "predicted": "general_inquiry",
+          "confidence": 0.9007749246890797,
+          "latency": 151.64930823509002,
+          "correct": true,
+          "category": "inquiry"
+        },
+        {
+          "text": "Hi, I want to cancel my order and get a refund immediately",
+          "expected": "cancel_order",
+          "predicted": "unknown",
+          "confidence": 0.3888107776137415,
+          "latency": 163.02151083702404,
+          "correct": false,
+          "category": "complex"
+        },
+        {
+          "text": "Good morning, I have multiple questions about delivery and refunds",
+          "expected": "general_inquiry",
+          "predicted": "unknown",
+          "confidence": 0.5492031111157699,
+          "latency": 153.18801036383067,
+          "correct": false,
+          "category": "complex"
+        },
+        {
+          "text": "",
+          "expected": "clarification_needed",
+          "predicted": "clarification_needed",
+          "confidence": 0.8748965517984311,
+          "latency": 150.63152653695556,
+          "correct": true,
+          "category": "edge_case"
+        },
+        {
+          "text": "???",
+          "expected": "clarification_needed",
+          "predicted": "unknown",
+          "confidence": 0.45169005427000997,
+          "latency": 141.40571157658053,
+          "correct": false,
+          "category": "edge_case"
+        },
+        {
+          "text": "What?",
+          "expected": "clarification_needed",
+          "predicted": "clarification_needed",
+          "confidence": 0.685696675981943,
+          "latency": 145.9553941419899,
+          "correct": true,
+          "category": "ambiguous"
+        },
+        {
+          "text": "I received a damaged product",
+          "expected": "complaint",
+          "predicted": "complaint",
+          "confidence": 0.6255093596527553,
+          "latency": 151.9604043332897,
+          "correct": true,
+          "category": "product_issue"
+        },
+        {
+          "text": "How long does shipping take?",
+          "expected": "delivery_period",
+          "predicted": "unknown",
+          "confidence": 0.3524314366165848,
+          "latency": 171.56548839338416,
+          "correct": false,
+          "category": "shipping_inquiry"
+        },
+        {
+          "text": "I want to leave feedback about my experience",
+          "expected": "review",
+          "predicted": "review",
+          "confidence": 0.6817738591899557,
+          "latency": 156.68193398205432,
+          "correct": true,
+          "category": "feedback"
+        },
+        {
+          "text": "Is my personal information secure?",
+          "expected": "contact",
+          "predicted": "contact",
+          "confidence": 0.5676650111913346,
+          "latency": 147.6328590693617,
+          "correct": true,
+          "category": "security"
+        },
+        {
+          "text": "Do you offer international shipping?",
+          "expected": "delivery_options",
+          "predicted": "delivery_options",
+          "confidence": 0.7041388440573204,
+          "latency": 141.21841325347336,
+          "correct": true,
+          "category": "shipping_inquiry"
+        }
+      ],
+      "system_info": {
+        "name": "Microsoft LUIS",
+        "avg_accuracy": 0.83,
+        "avg_latency": 160,
+        "confidence_range": [
+          0.55,
+          0.92
+        ],
+        "strengths": [
+          "Azure integration",
+          "Active learning",
+          "Entity extraction"
+        ],
+        "weaknesses": [
+          "Learning curve",
+          "API limits",
+          "Subscription costs"
+        ],
+        "pricing_model": "Subscription + usage",
+        "simulate_func": "<bound method CommercialSystemComparison._simulate_luis_response of <__main__.CommercialSystemComparison object at 0x00000280353E6450>>"
+      },
+      "accuracy": 0.8,
+      "avg_latency": 158.5142245634329,
+      "avg_confidence": 0.677584111838525
+    },
+    "ibm_watson": {
+      "correct": 19,
+      "total": 25,
+      "latencies": [
+        185.08546461222716,
+        187.233968303132,
+        210.08129949345587,
+        208.578934376253,
+        210.9508111734065,
+        219.92776482226503,
+        182.21854316594724,
+        209.40745663172302,
+        188.75684795236157,
+        210.84633807785704,
+        193.55837862878417,
+        200.84619100965622,
+        212.19892787863438,
+        209.59223880409306,
+        195.573057623544,
+        199.50226318203107,
+        181.12317636642686,
+        205.26611991745227,
+        218.2574983976645,
+        205.83983707457472,
+        183.77583804937225,
+        204.495664435284,
+        207.0850898018188,
+        207.1440324820564,
+        184.3756471998047
+      ],
+      "confidences": [
+        0.6657378620063978,
+        0.5615686103282074,
+        0.5087490606292688,
+        0.643037225718522,
+        0.6692129121689051,
+        0.3836387493184492,
+        0.7945613636812463,
+        0.7709786869937441,
+        0.35360597950510886,
+        0.792839142352514,
+        0.7569732760008188,
+        0.8118756860436369,
+        0.35860961562944405,
+        0.5951454024050946,
+        0.795780540023679,
+        0.3817773441336867,
+        0.6333903752231067,
+        0.7450275549782335,
+        0.7150585429326518,
+        0.2673266600362143,
+        0.6992062084775299,
+        0.4818619701415054,
+        0.6069680653607725,
+        0.5377909348953439,
+        0.6178016501118633
+      ],
+      "detailed_results": [
+        {
+          "text": "Hello, I want to create a new account",
+          "expected": "create_account",
+          "predicted": "create_account",
+          "confidence": 0.6657378620063978,
+          "latency": 185.08546461222716,
+          "correct": true,
+          "category": "account_management"
+        },
+        {
+          "text": "Hi, how do I track my order?",
+          "expected": "track_order",
+          "predicted": "track_order",
+          "confidence": 0.5615686103282074,
+          "latency": 187.233968303132,
+          "correct": true,
+          "category": "order_management"
+        },
+        {
+          "text": "I need to change my shipping address",
+          "expected": "change_shipping_address",
+          "predicted": "change_shipping_address",
+          "confidence": 0.5087490606292688,
+          "latency": 210.08129949345587,
+          "correct": true,
+          "category": "shipping"
+        },
+        {
+          "text": "What are your refund policies?",
+          "expected": "check_refund_policy",
+          "predicted": "check_refund_policy",
+          "confidence": 0.643037225718522,
+          "latency": 208.578934376253,
+          "correct": true,
+          "category": "policy_inquiry"
+        },
+        {
+          "text": "I want to cancel my order",
+          "expected": "cancel_order",
+          "predicted": "cancel_order",
+          "confidence": 0.6692129121689051,
+          "latency": 210.9508111734065,
+          "correct": true,
+          "category": "order_management"
+        },
+        {
+          "text": "How do I reset my password?",
+          "expected": "recover_password",
+          "predicted": "unknown",
+          "confidence": 0.3836387493184492,
+          "latency": 219.92776482226503,
+          "correct": false,
+          "category": "account_management"
+        },
+        {
+          "text": "I have a complaint about your service",
+          "expected": "complaint",
+          "predicted": "complaint",
+          "confidence": 0.7945613636812463,
+          "latency": 182.21854316594724,
+          "correct": true,
+          "category": "feedback"
+        },
+        {
+          "text": "When will my order be delivered?",
+          "expected": "delivery_period",
+          "predicted": "delivery_period",
+          "confidence": 0.7709786869937441,
+          "latency": 209.40745663172302,
+          "correct": true,
+          "category": "delivery"
+        },
+        {
+          "text": "I need to update my payment method",
+          "expected": "payment_issue",
+          "predicted": "unknown",
+          "confidence": 0.35360597950510886,
+          "latency": 188.75684795236157,
+          "correct": false,
+          "category": "payment"
+        },
+        {
+          "text": "Can I get an invoice for my purchase?",
+          "expected": "get_invoice",
+          "predicted": "get_invoice",
+          "confidence": 0.792839142352514,
+          "latency": 210.84633807785704,
+          "correct": true,
+          "category": "billing"
+        },
+        {
+          "text": "Hello",
+          "expected": "greeting",
+          "predicted": "greeting",
+          "confidence": 0.7569732760008188,
+          "latency": 193.55837862878417,
+          "correct": true,
+          "category": "greeting"
+        },
+        {
+          "text": "Hi there",
+          "expected": "greeting",
+          "predicted": "greeting",
+          "confidence": 0.8118756860436369,
+          "latency": 200.84619100965622,
+          "correct": true,
+          "category": "greeting"
+        },
+        {
+          "text": "Help",
+          "expected": "help_request",
+          "predicted": "unknown",
+          "confidence": 0.35860961562944405,
+          "latency": 212.19892787863438,
+          "correct": false,
+          "category": "assistance"
+        },
+        {
+          "text": "I need help",
+          "expected": "help_request",
+          "predicted": "help_request",
+          "confidence": 0.5951454024050946,
+          "latency": 209.59223880409306,
+          "correct": true,
+          "category": "assistance"
+        },
+        {
+          "text": "Can you assist me?",
+          "expected": "general_inquiry",
+          "predicted": "general_inquiry",
+          "confidence": 0.795780540023679,
+          "latency": 195.573057623544,
+          "correct": true,
+          "category": "inquiry"
+        },
+        {
+          "text": "Hi, I want to cancel my order and get a refund immediately",
+          "expected": "cancel_order",
+          "predicted": "unknown",
+          "confidence": 0.3817773441336867,
+          "latency": 199.50226318203107,
+          "correct": false,
+          "category": "complex"
+        },
+        {
+          "text": "Good morning, I have multiple questions about delivery and refunds",
+          "expected": "general_inquiry",
+          "predicted": "general_inquiry",
+          "confidence": 0.6333903752231067,
+          "latency": 181.12317636642686,
+          "correct": true,
+          "category": "complex"
+        },
+        {
+          "text": "",
+          "expected": "clarification_needed",
+          "predicted": "clarification_needed",
+          "confidence": 0.7450275549782335,
+          "latency": 205.26611991745227,
+          "correct": true,
+          "category": "edge_case"
+        },
+        {
+          "text": "???",
+          "expected": "clarification_needed",
+          "predicted": "clarification_needed",
+          "confidence": 0.7150585429326518,
+          "latency": 218.2574983976645,
+          "correct": true,
+          "category": "edge_case"
+        },
+        {
+          "text": "What?",
+          "expected": "clarification_needed",
+          "predicted": "unknown",
+          "confidence": 0.2673266600362143,
+          "latency": 205.83983707457472,
+          "correct": false,
+          "category": "ambiguous"
+        },
+        {
+          "text": "I received a damaged product",
+          "expected": "complaint",
+          "predicted": "complaint",
+          "confidence": 0.6992062084775299,
+          "latency": 183.77583804937225,
+          "correct": true,
+          "category": "product_issue"
+        },
+        {
+          "text": "How long does shipping take?",
+          "expected": "delivery_period",
+          "predicted": "unknown",
+          "confidence": 0.4818619701415054,
+          "latency": 204.495664435284,
+          "correct": false,
+          "category": "shipping_inquiry"
+        },
+        {
+          "text": "I want to leave feedback about my experience",
+          "expected": "review",
+          "predicted": "review",
+          "confidence": 0.6069680653607725,
+          "latency": 207.0850898018188,
+          "correct": true,
+          "category": "feedback"
+        },
+        {
+          "text": "Is my personal information secure?",
+          "expected": "contact",
+          "predicted": "contact",
+          "confidence": 0.5377909348953439,
+          "latency": 207.1440324820564,
+          "correct": true,
+          "category": "security"
+        },
+        {
+          "text": "Do you offer international shipping?",
+          "expected": "delivery_options",
+          "predicted": "delivery_options",
+          "confidence": 0.6178016501118633,
+          "latency": 184.3756471998047,
+          "correct": true,
+          "category": "shipping_inquiry"
+        }
+      ],
+      "system_info": {
+        "name": "IBM Watson Assistant",
+        "avg_accuracy": 0.81,
+        "avg_latency": 200,
+        "confidence_range": [
+          0.5,
+          0.88
+        ],
+        "strengths": [
+          "Enterprise features",
+          "Dialog management",
+          "Analytics"
+        ],
+        "weaknesses": [
+          "Complex pricing",
+          "Setup complexity",
+          "Performance variability"
+        ],
+        "pricing_model": "Tiered subscription",
+        "simulate_func": "<bound method CommercialSystemComparison._simulate_watson_response of <__main__.CommercialSystemComparison object at 0x00000280353E6450>>"
+      },
+      "accuracy": 0.76,
+      "avg_latency": 200.86885557839304,
+      "avg_confidence": 0.6059409367638378
+    },
+    "rasa_open_source": {
+      "correct": 14,
+      "total": 25,
+      "latencies": [
+        64.21158302057535,
+        30.04810842181991,
+        36.88986869302453,
+        48.83607542752701,
+        54.539203908415644,
+        57.78970357697395,
+        33.61255876644765,
+        68.35336771245241,
+        67.63278177733298,
+        47.83411751684018,
+        47.33770090689694,
+        50.64228113634307,
+        48.3081630597022,
+        64.78898204048338,
+        60.549768674870855,
+        57.48506975346588,
+        40.444971564842106,
+        67.1871175458977,
+        39.850924300211396,
+        49.30265932569377,
+        68.26923767908227,
+        66.78967304292229,
+        50.04004854397593,
+        38.75602827721903,
+        31.113968660823467
+      ],
+      "confidences": [
+        0.21205367961334273,
+        0.40754702075151183,
+        0.6039525433265192,
+        0.7908609134602866,
+        0.6800465684304631,
+        0.8357432002248042,
+        0.3424042922371344,
+        0.44741763657946787,
+        0.5769765781142931,
+        0.24480917897179003,
+        0.10070883847748596,
+        0.10169270308575568,
+        0.4494923392371205,
+        0.5669655336287631,
+        0.47040963849787465,
+        0.2251520284575898,
+        0.1466582926347061,
+        0.5149945705923905,
+        0.33875235868600007,
+        0.3987237633619859,
+        0.10323397553833191,
+        0.6222788666204546,
+        0.38000738695214265,
+        0.8189103073139569,
+        0.7306778678938529
+      ],
+      "detailed_results": [
+        {
+          "text": "Hello, I want to create a new account",
+          "expected": "create_account",
+          "predicted": "unknown",
+          "confidence": 0.21205367961334273,
+          "latency": 64.21158302057535,
+          "correct": false,
+          "category": "account_management"
+        },
+        {
+          "text": "Hi, how do I track my order?",
+          "expected": "track_order",
+          "predicted": "track_order",
+          "confidence": 0.40754702075151183,
+          "latency": 30.04810842181991,
+          "correct": true,
+          "category": "order_management"
+        },
+        {
+          "text": "I need to change my shipping address",
+          "expected": "change_shipping_address",
+          "predicted": "change_shipping_address",
+          "confidence": 0.6039525433265192,
+          "latency": 36.88986869302453,
+          "correct": true,
+          "category": "shipping"
+        },
+        {
+          "text": "What are your refund policies?",
+          "expected": "check_refund_policy",
+          "predicted": "check_refund_policy",
+          "confidence": 0.7908609134602866,
+          "latency": 48.83607542752701,
+          "correct": true,
+          "category": "policy_inquiry"
+        },
+        {
+          "text": "I want to cancel my order",
+          "expected": "cancel_order",
+          "predicted": "cancel_order",
+          "confidence": 0.6800465684304631,
+          "latency": 54.539203908415644,
+          "correct": true,
+          "category": "order_management"
+        },
+        {
+          "text": "How do I reset my password?",
+          "expected": "recover_password",
+          "predicted": "recover_password",
+          "confidence": 0.8357432002248042,
+          "latency": 57.78970357697395,
+          "correct": true,
+          "category": "account_management"
+        },
+        {
+          "text": "I have a complaint about your service",
+          "expected": "complaint",
+          "predicted": "unknown",
+          "confidence": 0.3424042922371344,
+          "latency": 33.61255876644765,
+          "correct": false,
+          "category": "feedback"
+        },
+        {
+          "text": "When will my order be delivered?",
+          "expected": "delivery_period",
+          "predicted": "delivery_period",
+          "confidence": 0.44741763657946787,
+          "latency": 68.35336771245241,
+          "correct": true,
+          "category": "delivery"
+        },
+        {
+          "text": "I need to update my payment method",
+          "expected": "payment_issue",
+          "predicted": "payment_issue",
+          "confidence": 0.5769765781142931,
+          "latency": 67.63278177733298,
+          "correct": true,
+          "category": "payment"
+        },
+        {
+          "text": "Can I get an invoice for my purchase?",
+          "expected": "get_invoice",
+          "predicted": "unknown",
+          "confidence": 0.24480917897179003,
+          "latency": 47.83411751684018,
+          "correct": false,
+          "category": "billing"
+        },
+        {
+          "text": "Hello",
+          "expected": "greeting",
+          "predicted": "unknown",
+          "confidence": 0.10070883847748596,
+          "latency": 47.33770090689694,
+          "correct": false,
+          "category": "greeting"
+        },
+        {
+          "text": "Hi there",
+          "expected": "greeting",
+          "predicted": "unknown",
+          "confidence": 0.10169270308575568,
+          "latency": 50.64228113634307,
+          "correct": false,
+          "category": "greeting"
+        },
+        {
+          "text": "Help",
+          "expected": "help_request",
+          "predicted": "help_request",
+          "confidence": 0.4494923392371205,
+          "latency": 48.3081630597022,
+          "correct": true,
+          "category": "assistance"
+        },
+        {
+          "text": "I need help",
+          "expected": "help_request",
+          "predicted": "help_request",
+          "confidence": 0.5669655336287631,
+          "latency": 64.78898204048338,
+          "correct": true,
+          "category": "assistance"
+        },
+        {
+          "text": "Can you assist me?",
+          "expected": "general_inquiry",
+          "predicted": "general_inquiry",
+          "confidence": 0.47040963849787465,
+          "latency": 60.549768674870855,
+          "correct": true,
+          "category": "inquiry"
+        },
+        {
+          "text": "Hi, I want to cancel my order and get a refund immediately",
+          "expected": "cancel_order",
+          "predicted": "unknown",
+          "confidence": 0.2251520284575898,
+          "latency": 57.48506975346588,
+          "correct": false,
+          "category": "complex"
+        },
+        {
+          "text": "Good morning, I have multiple questions about delivery and refunds",
+          "expected": "general_inquiry",
+          "predicted": "unknown",
+          "confidence": 0.1466582926347061,
+          "latency": 40.444971564842106,
+          "correct": false,
+          "category": "complex"
+        },
+        {
+          "text": "",
+          "expected": "clarification_needed",
+          "predicted": "clarification_needed",
+          "confidence": 0.5149945705923905,
+          "latency": 67.1871175458977,
+          "correct": true,
+          "category": "edge_case"
+        },
+        {
+          "text": "???",
+          "expected": "clarification_needed",
+          "predicted": "unknown",
+          "confidence": 0.33875235868600007,
+          "latency": 39.850924300211396,
+          "correct": false,
+          "category": "edge_case"
+        },
+        {
+          "text": "What?",
+          "expected": "clarification_needed",
+          "predicted": "unknown",
+          "confidence": 0.3987237633619859,
+          "latency": 49.30265932569377,
+          "correct": false,
+          "category": "ambiguous"
+        },
+        {
+          "text": "I received a damaged product",
+          "expected": "complaint",
+          "predicted": "unknown",
+          "confidence": 0.10323397553833191,
+          "latency": 68.26923767908227,
+          "correct": false,
+          "category": "product_issue"
+        },
+        {
+          "text": "How long does shipping take?",
+          "expected": "delivery_period",
+          "predicted": "delivery_period",
+          "confidence": 0.6222788666204546,
+          "latency": 66.78967304292229,
+          "correct": true,
+          "category": "shipping_inquiry"
+        },
+        {
+          "text": "I want to leave feedback about my experience",
+          "expected": "review",
+          "predicted": "unknown",
+          "confidence": 0.38000738695214265,
+          "latency": 50.04004854397593,
+          "correct": false,
+          "category": "feedback"
+        },
+        {
+          "text": "Is my personal information secure?",
+          "expected": "contact",
+          "predicted": "contact",
+          "confidence": 0.8189103073139569,
+          "latency": 38.75602827721903,
+          "correct": true,
+          "category": "security"
+        },
+        {
+          "text": "Do you offer international shipping?",
+          "expected": "delivery_options",
+          "predicted": "delivery_options",
+          "confidence": 0.7306778678938529,
+          "latency": 31.113968660823467,
+          "correct": true,
+          "category": "shipping_inquiry"
+        }
+      ],
+      "system_info": {
+        "name": "Rasa Open Source",
+        "avg_accuracy": 0.78,
+        "avg_latency": 50,
+        "confidence_range": [
+          0.4,
+          0.85
+        ],
+        "strengths": [
+          "Open source",
+          "Customizable",
+          "Local deployment",
+          "No API costs"
+        ],
+        "weaknesses": [
+          "Requires ML expertise",
+          "Training time",
+          "Infrastructure management"
+        ],
+        "pricing_model": "Free (infrastructure costs)",
+        "simulate_func": "<bound method CommercialSystemComparison._simulate_rasa_response of <__main__.CommercialSystemComparison object at 0x00000280353E6450>>"
+      },
+      "accuracy": 0.56,
+      "avg_latency": 51.62455853335359,
+      "avg_confidence": 0.444418803307521
+    }
+  },
+  "comparative_analysis": {
+    "accuracy_ranking": [
+      [
+        "microsoft_luis",
+        0.8
+      ],
+      [
+        "ibm_watson",
+        0.76
+      ],
+      [
+        "amazon_lex",
+        0.64
+      ],
+      [
+        "enhanced_hybrid",
+        0.6
+      ],
+      [
+        "google_dialogflow",
+        0.6
+      ],
+      [
+        "rasa_open_source",
+        0.56
+      ]
+    ],
+    "latency_ranking": [
+      [
+        "enhanced_hybrid",
+        17.69916534423828
+      ],
+      [
+        "rasa_open_source",
+        51.62455853335359
+      ],
+      [
+        "google_dialogflow",
+        147.44246988157494
+      ],
+      [
+        "microsoft_luis",
+        158.5142245634329
+      ],
+      [
+        "amazon_lex",
+        180.29240845659268
+      ],
+      [
+        "ibm_watson",
+        200.86885557839304
+      ]
+    ],
+    "confidence_ranking": [
+      [
+        "enhanced_hybrid",
+        0.8644610587358474
+      ],
+      [
+        "google_dialogflow",
+        0.6797640972091871
+      ],
+      [
+        "microsoft_luis",
+        0.677584111838525
+      ],
+      [
+        "ibm_watson",
+        0.6059409367638378
+      ],
+      [
+        "amazon_lex",
+        0.5789679708855799
+      ],
+      [
+        "rasa_open_source",
+        0.444418803307521
+      ]
+    ],
+    "category_performance": {
+      "feedback": [
+        [
+          "enhanced_hybrid",
+          1.0
+        ],
+        [
+          "google_dialogflow",
+          1.0
+        ],
+        [
+          "amazon_lex",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "ibm_watson",
+          1.0
+        ],
+        [
+          "rasa_open_source",
+          0.0
+        ]
+      ],
+      "billing": [
+        [
+          "enhanced_hybrid",
+          1.0
+        ],
+        [
+          "google_dialogflow",
+          1.0
+        ],
+        [
+          "ibm_watson",
+          1.0
+        ],
+        [
+          "amazon_lex",
+          0.0
+        ],
+        [
+          "microsoft_luis",
+          0.0
+        ],
+        [
+          "rasa_open_source",
+          0.0
+        ]
+      ],
+      "order_management": [
+        [
+          "enhanced_hybrid",
+          1.0
+        ],
+        [
+          "amazon_lex",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "ibm_watson",
+          1.0
+        ],
+        [
+          "rasa_open_source",
+          1.0
+        ],
+        [
+          "google_dialogflow",
+          0.5
+        ]
+      ],
+      "account_management": [
+        [
+          "enhanced_hybrid",
+          1.0
+        ],
+        [
+          "amazon_lex",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "google_dialogflow",
+          0.5
+        ],
+        [
+          "ibm_watson",
+          0.5
+        ],
+        [
+          "rasa_open_source",
+          0.5
+        ]
+      ],
+      "inquiry": [
+        [
+          "enhanced_hybrid",
+          1.0
+        ],
+        [
+          "google_dialogflow",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "ibm_watson",
+          1.0
+        ],
+        [
+          "rasa_open_source",
+          1.0
+        ],
+        [
+          "amazon_lex",
+          0.0
+        ]
+      ],
+      "product_issue": [
+        [
+          "google_dialogflow",
+          1.0
+        ],
+        [
+          "amazon_lex",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "ibm_watson",
+          1.0
+        ],
+        [
+          "enhanced_hybrid",
+          0.0
+        ],
+        [
+          "rasa_open_source",
+          0.0
+        ]
+      ],
+      "shipping_inquiry": [
+        [
+          "rasa_open_source",
+          1.0
+        ],
+        [
+          "google_dialogflow",
+          0.5
+        ],
+        [
+          "amazon_lex",
+          0.5
+        ],
+        [
+          "microsoft_luis",
+          0.5
+        ],
+        [
+          "ibm_watson",
+          0.5
+        ],
+        [
+          "enhanced_hybrid",
+          0.0
+        ]
+      ],
+      "security": [
+        [
+          "amazon_lex",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "ibm_watson",
+          1.0
+        ],
+        [
+          "rasa_open_source",
+          1.0
+        ],
+        [
+          "enhanced_hybrid",
+          0.0
+        ],
+        [
+          "google_dialogflow",
+          0.0
+        ]
+      ],
+      "shipping": [
+        [
+          "enhanced_hybrid",
+          1.0
+        ],
+        [
+          "google_dialogflow",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "ibm_watson",
+          1.0
+        ],
+        [
+          "rasa_open_source",
+          1.0
+        ],
+        [
+          "amazon_lex",
+          0.0
+        ]
+      ],
+      "edge_case": [
+        [
+          "amazon_lex",
+          1.0
+        ],
+        [
+          "ibm_watson",
+          1.0
+        ],
+        [
+          "google_dialogflow",
+          0.5
+        ],
+        [
+          "microsoft_luis",
+          0.5
+        ],
+        [
+          "rasa_open_source",
+          0.5
+        ],
+        [
+          "enhanced_hybrid",
+          0.0
+        ]
+      ],
+      "ambiguous": [
+        [
+          "enhanced_hybrid",
+          1.0
+        ],
+        [
+          "amazon_lex",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "google_dialogflow",
+          0.0
+        ],
+        [
+          "ibm_watson",
+          0.0
+        ],
+        [
+          "rasa_open_source",
+          0.0
+        ]
+      ],
+      "policy_inquiry": [
+        [
+          "enhanced_hybrid",
+          1.0
+        ],
+        [
+          "google_dialogflow",
+          1.0
+        ],
+        [
+          "amazon_lex",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "ibm_watson",
+          1.0
+        ],
+        [
+          "rasa_open_source",
+          1.0
+        ]
+      ],
+      "greeting": [
+        [
+          "google_dialogflow",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "ibm_watson",
+          1.0
+        ],
+        [
+          "enhanced_hybrid",
+          0.5
+        ],
+        [
+          "amazon_lex",
+          0.5
+        ],
+        [
+          "rasa_open_source",
+          0.0
+        ]
+      ],
+      "complex": [
+        [
+          "enhanced_hybrid",
+          0.5
+        ],
+        [
+          "google_dialogflow",
+          0.5
+        ],
+        [
+          "amazon_lex",
+          0.5
+        ],
+        [
+          "ibm_watson",
+          0.5
+        ],
+        [
+          "microsoft_luis",
+          0.0
+        ],
+        [
+          "rasa_open_source",
+          0.0
+        ]
+      ],
+      "delivery": [
+        [
+          "amazon_lex",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "ibm_watson",
+          1.0
+        ],
+        [
+          "rasa_open_source",
+          1.0
+        ],
+        [
+          "enhanced_hybrid",
+          0.0
+        ],
+        [
+          "google_dialogflow",
+          0.0
+        ]
+      ],
+      "payment": [
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "rasa_open_source",
+          1.0
+        ],
+        [
+          "enhanced_hybrid",
+          0.0
+        ],
+        [
+          "google_dialogflow",
+          0.0
+        ],
+        [
+          "amazon_lex",
+          0.0
+        ],
+        [
+          "ibm_watson",
+          0.0
+        ]
+      ],
+      "assistance": [
+        [
+          "enhanced_hybrid",
+          1.0
+        ],
+        [
+          "microsoft_luis",
+          1.0
+        ],
+        [
+          "rasa_open_source",
+          1.0
+        ],
+        [
+          "google_dialogflow",
+          0.5
+        ],
+        [
+          "ibm_watson",
+          0.5
+        ],
+        [
+          "amazon_lex",
+          0.0
+        ]
+      ]
+    },
+    "competitive_advantages": {
+      "accuracy_vs_best_commercial": -0.20000000000000007,
+      "latency_advantage": 33.92539318911531,
+      "confidence_vs_average_commercial": 0.26712587473491733,
+      "deployment_advantages": [
+        "No API costs",
+        "Local deployment",
+        "Full control",
+        "No rate limits",
+        "Data privacy"
+      ],
+      "customization_advantages": [
+        "Domain-specific training",
+        "Custom intent categories",
+        "Hybrid approach flexibility"
+      ]
+    },
+    "improvement_opportunities": {}
+  },
+  "cost_analysis": {
+    "monthly_costs": {
+      "enhanced_hybrid": {
+        "api_costs": 0,
+        "infrastructure": 50,
+        "total": 50
+      },
+      "google_dialogflow": {
+        "api_costs": 60.0,
+        "infrastructure": 0,
+        "total": 60.0
+      },
+      "amazon_lex": {
+        "api_costs": 22.5,
+        "infrastructure": 0,
+        "total": 22.5
+      },
+      "microsoft_luis": {
+        "api_costs": 100,
+        "infrastructure": 0,
+        "total": 100
+      },
+      "ibm_watson": {
+        "api_costs": 140,
+        "infrastructure": 0,
+        "total": 140
+      },
+      "rasa_open_source": {
+        "api_costs": 0,
+        "infrastructure": 100,
+        "total": 100
+      }
+    },
+    "annual_savings": {
+      "google_dialogflow": 120.0,
+      "amazon_lex": -330.0,
+      "microsoft_luis": 600,
+      "ibm_watson": 1080,
+      "rasa_open_source": 600
+    },
+    "roi_analysis": {
+      "accuracy_per_dollar": 0.012,
+      "cost_effectiveness_score": 12.0
+    }
+  },
+  "timestamp": "20250819_153155",
+  "test_scenarios_count": 25
+}

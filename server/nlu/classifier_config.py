@@ -8,6 +8,7 @@ from .intent_classifier import classify_intent_and_extract_entities as legacy_cl
 from .enhanced_intent_classifier import EnhancedIntentClassifier
 from .llm_intent_classifier import llm_intent_classifier
 from .optimized_intent_classifier import OptimizedIntentClassifier
+from .albert_enhanced_classifier import AlbertEnhancedClassifier
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +19,7 @@ class ClassifierType(Enum):
     LLM = "llm"  # LLM-powered classifier
     HYBRID = "hybrid"  # Combination of multiple classifiers
     OPTIMIZED = "optimized"  # 83.8% accuracy optimized Random Forest classifier
+    ALBERT = "albert"  # ALBERT-based transformer classifier (65.7% accuracy)
 
 class IntentClassifierManager:
     """
@@ -40,6 +42,7 @@ class IntentClassifierManager:
         # Initialize classifiers
         self.enhanced_classifier = None
         self.optimized_classifier = None
+        self.albert_classifier = None
         self._initialize_classifiers()
         
         logger.info(f"Intent Classifier Manager initialized with type: {self.classifier_type.value}")
@@ -63,6 +66,16 @@ class IntentClassifierManager:
         except Exception as e:
             logger.error(f"Failed to initialize optimized classifier: {e}")
             if self.classifier_type == ClassifierType.OPTIMIZED:
+                logger.warning("Falling back to LLM classifier")
+                self.classifier_type = ClassifierType.LLM
+        
+        try:
+            if self.classifier_type in [ClassifierType.ALBERT, ClassifierType.HYBRID]:
+                self.albert_classifier = AlbertEnhancedClassifier()
+                logger.info("ALBERT classifier initialized")
+        except Exception as e:
+            logger.error(f"Failed to initialize ALBERT classifier: {e}")
+            if self.classifier_type == ClassifierType.ALBERT:
                 logger.warning("Falling back to LLM classifier")
                 self.classifier_type = ClassifierType.LLM
     
@@ -93,6 +106,8 @@ class IntentClassifierManager:
                 return await self._classify_llm(text, previous_intent)
             elif self.classifier_type == ClassifierType.OPTIMIZED:
                 return await self._classify_optimized(text, previous_intent)
+            elif self.classifier_type == ClassifierType.ALBERT:
+                return await self._classify_albert(text, previous_intent)
             elif self.classifier_type == ClassifierType.HYBRID:
                 return await self._classify_hybrid(text, previous_intent)
             else:
@@ -150,6 +165,21 @@ class IntentClassifierManager:
             logger.error(f"Optimized classifier error: {e}")
             return await self._classify_llm(text, previous_intent)
     
+    async def _classify_albert(self, text: str, previous_intent: Optional[str] = None) -> Tuple[str, Dict[str, Any], float]:
+        """Use the ALBERT-enhanced classifier (65.7% accuracy)"""
+        try:
+            if self.albert_classifier is None:
+                logger.warning("ALBERT classifier not available, falling back to LLM")
+                return await self._classify_llm(text, previous_intent)
+            
+            # ALBERT classifier is synchronous, returns (intent, entities, confidence)
+            intent, entities, confidence = self.albert_classifier.classify_intent_and_extract_entities(text, previous_intent)
+            logger.info(f"ALBERT classification: {intent} (confidence: {confidence:.2f})")
+            return intent, entities, confidence
+        except Exception as e:
+            logger.error(f"ALBERT classifier error: {e}")
+            return await self._classify_llm(text, previous_intent)
+    
     async def _classify_hybrid(self, text: str, previous_intent: Optional[str] = None) -> Tuple[str, Dict[str, Any], float]:
         """
         Use a hybrid approach combining multiple classifiers.
@@ -185,6 +215,7 @@ class IntentClassifierManager:
             "type": self.classifier_type.value,
             "enhanced_available": self.enhanced_classifier is not None,
             "optimized_available": self.optimized_classifier is not None,
+            "albert_available": self.albert_classifier is not None,
             "llm_available": True,  # LLM is always available through the manager
         }
         

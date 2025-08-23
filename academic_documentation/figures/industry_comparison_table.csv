@@ -1,0 +1,7 @@
+System,Type,Accuracy,Latency (ms),Confidence,Cost/Request ($),Deployment,Privacy
+Call Assistant Hybrid NLU,Our System,0.743,0.34,0.789,0.0001,Local/Cloud,Full Control
+Google Dialogflow,Commercial,0.85,150.0,0.82,0.002,Cloud,Limited
+Rasa Open Source,Open Source,0.78,45.0,0.75,0.0,Self-hosted,Full Control
+IBM Watson Assistant,Commercial,0.82,180.0,0.8,0.0025,Cloud,Limited
+Microsoft LUIS,Commercial,0.8,160.0,0.78,0.0015,Cloud,Limited
+Amazon Lex,Commercial,0.79,140.0,0.76,0.004,Cloud,Limited

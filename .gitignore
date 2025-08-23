@@ -46,9 +46,31 @@ wheels/
 audio_cache.json
 response_cache.json
 
-# Evaluation results
+# Evaluation results and temporary files
 evaluation_results/
 deployment_reports/
+archive/
+monitoring_reports/
+
+# Test and debug files
+test_*.py
+debug_*.py
+simple_*.py
+check_*.py
+inspect_*.py
+*_test.py
+*test*.json
+*test*.md
+
+# Temporary analysis files
+*analysis*.json
+*analysis*.md
+*optimization*.json
+*optimization*.md
+*evaluation*.json
+*results*.json
+*.png
+*.pdf
 
 # IDE and editor files
 .vscode/

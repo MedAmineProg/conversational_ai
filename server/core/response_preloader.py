@@ -13,9 +13,9 @@ from typing import Dict, List, Optional
 from pathlib import Path
 
 # Import TTS and caching functions
-from audio_processing.tts import text_to_speech_bytes_async
-from core.audio_cache import cache_audio
-from core.response_cache import get_cached_response, cache_response
+from server.audio_processing.tts import text_to_speech_bytes_async
+from server.core.audio_cache import cache_audio
+from server.core.response_cache import get_cached_response, cache_response
 
 logger = logging.getLogger(__name__)
 

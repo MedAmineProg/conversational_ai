@@ -11,7 +11,7 @@ from enum import Enum
 from dataclasses import dataclass
 
 # Import audio cache
-from core.audio_cache import get_cached_audio, cache_audio
+from server.core.audio_cache import get_cached_audio, cache_audio
 
 # Advanced TTS providers
 try:

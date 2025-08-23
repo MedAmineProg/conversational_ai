@@ -6,7 +6,7 @@ from functools import lru_cache
 import time
 
 # Import LLM manager
-from core.llm_manager import llm_manager, QueryComplexity
+from server.core.llm_manager import llm_manager, QueryComplexity
 
 # Import existing intent definitions for compatibility
 from .intent_classifier import (
