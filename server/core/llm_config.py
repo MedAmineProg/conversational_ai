@@ -15,6 +15,7 @@ class LLMProviderConfig:
     rate_limit_per_minute: int = 60
     enabled: bool = True
     cost_per_1k_tokens: float = 0.0
+    local_config: Optional[Dict[str, Any]] = None  # For local model configurations
 
 class LLMConfig:
     """LLM Configuration Manager"""
@@ -33,7 +34,11 @@ class LLMConfig:
                 with open(self.config_file, 'r') as f:
                     file_config = json.load(f)
                     for provider, settings in file_config.items():
-                        config[provider] = LLMProviderConfig(**settings)
+                        # Handle local_config field separately
+                        local_config = settings.pop('local_config', None)
+                        provider_config = LLMProviderConfig(**settings)
+                        provider_config.local_config = local_config
+                        config[provider] = provider_config
             except Exception as e:
                 print(f"Warning: Could not load config file {self.config_file}: {e}")
         
@@ -130,7 +135,7 @@ class LLMConfig:
         """Save current configuration to file"""
         config_dict = {}
         for provider, config in self.providers.items():
-            config_dict[provider] = {
+            provider_dict = {
                 'api_key': config.api_key,
                 'base_url': config.base_url,
                 'model': config.model,
@@ -141,6 +146,10 @@ class LLMConfig:
                 'enabled': config.enabled,
                 'cost_per_1k_tokens': config.cost_per_1k_tokens
             }
+            # Add local_config if present
+            if config.local_config is not None:
+                provider_dict['local_config'] = config.local_config
+            config_dict[provider] = provider_dict
         
         with open(self.config_file, 'w') as f:
             json.dump(config_dict, f, indent=2)

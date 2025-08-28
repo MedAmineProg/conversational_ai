@@ -402,18 +402,98 @@ class OllamaProvider(BaseProvider):
             self.update_status(ProviderStatus.ERROR, str(e))
             raise e
 
+class LocalLLMProvider(BaseProvider):
+    """Local LLM Provider using transformers library"""
+    
+    def __init__(self, config_dict: dict = None):
+        from .local_llm_manager import local_llm_manager
+        
+        # Extract local config
+        local_config = config_dict.get('local_config', {}) if config_dict else {}
+        model_name = config_dict.get('model', 'llama-3.2-3b') if config_dict else 'llama-3.2-3b'
+        
+        config = ProviderConfig(
+            name="local_llm",
+            api_key="local",  # No API key needed for local
+            base_url="local",
+            models=list(local_config.get('available_models', {}).keys()) or ["llama-3.2-3b", "phi-3-mini", "gemma-2b", "qwen2.5-3b"],
+            rate_limits={"requests_per_minute": 10, "requests_per_day": 100},  # Conservative limits for local
+            cost_per_token={"input": 0.0, "output": 0.0}  # No cost for local
+        )
+        super().__init__(config)
+        
+        self.local_manager = local_llm_manager
+        self.current_model = model_name
+        self.local_config = local_config
+        
+        # Update local manager configuration if provided
+        if local_config:
+            if 'max_vram_mb' in local_config:
+                self.local_manager.max_vram_mb = local_config['max_vram_mb']
+    
+    async def generate(self, prompt: str, model: str = None, **kwargs) -> LLMResponse:
+        if not self.check_rate_limit():
+            raise Exception("Rate limit exceeded")
+        
+        # Use current model if none specified
+        if model is None:
+            model = self.current_model
+        
+        try:
+            # Generate response using local LLM manager
+            local_response = await self.local_manager.generate_response(
+                prompt=prompt,
+                model_name=model,
+                max_tokens=kwargs.get("max_tokens", 512),
+                temperature=kwargs.get("temperature", 0.7)
+            )
+            
+            self.update_status(ProviderStatus.ACTIVE)
+            
+            return LLMResponse(
+                content=local_response.content,
+                provider="local_llm",
+                model=local_response.model,
+                response_time=local_response.response_time,
+                tokens_used=local_response.tokens_used,
+                cost=0.0,  # No cost for local
+                metadata={
+                    "memory_used_mb": local_response.memory_used_mb,
+                    "gpu_memory_used_mb": local_response.gpu_memory_used_mb,
+                    "device": local_response.metadata.get("device", "unknown"),
+                    "quantization": local_response.metadata.get("quantization", "unknown")
+                }
+            )
+            
+        except Exception as e:
+            error_msg = f"Local LLM error: {str(e)}"
+            self.update_status(ProviderStatus.ERROR, error_msg)
+            raise Exception(error_msg)
+    
+    def get_available_models(self) -> List[str]:
+        """Get list of available local models"""
+        return self.local_manager.get_available_models()
+    
+    def get_model_status(self) -> Dict[str, Any]:
+        """Get status of local models"""
+        return self.local_manager.get_model_status()
+    
+    def get_performance_stats(self) -> Dict[str, Any]:
+        """Get performance statistics"""
+        return self.local_manager.get_performance_stats()
+
 class CloudLLMManager:
     """Main LLM Manager for routing and managing multiple providers"""
     
     def __init__(self):
         self.providers: Dict[str, BaseProvider] = {}
         self.routing_strategy = {
-            QueryComplexity.SIMPLE: ["groq", "ollama", "openrouter"],
-            QueryComplexity.MEDIUM: ["google", "openrouter", "groq"],
-            QueryComplexity.COMPLEX: ["openrouter", "google", "huggingface"],
-            QueryComplexity.REASONING: ["openrouter", "ollama", "google"]
+            QueryComplexity.SIMPLE: ["local_llm", "groq", "ollama", "openrouter"],
+            QueryComplexity.MEDIUM: ["google", "local_llm", "openrouter", "groq"],
+            QueryComplexity.COMPLEX: ["openrouter", "google", "local_llm", "huggingface"],
+            QueryComplexity.REASONING: ["openrouter", "local_llm", "ollama", "google"]
         }
-        self.fallback_order = ["ollama", "groq", "openrouter", "google", "huggingface"]
+        self.fallback_order = ["local_llm", "ollama", "groq", "openrouter", "google", "huggingface"]
         
         # Auto-initialize providers from configuration
         self._load_providers_from_config()
@@ -471,6 +551,18 @@ class CloudLLMManager:
                         self.add_provider(provider)
                     except Exception as e:
                         logger.warning(f"Ollama not available: {e}")
+                elif provider_name == 'local_llm':
+                    # Local LLM provider
+                    try:
+                        provider_dict = {
+                            'model': provider_config.model,
+                            'local_config': provider_config.local_config
+                        }
+                        provider = LocalLLMProvider(provider_dict)
+                        self.add_provider(provider)
+                        logger.info(f"Local LLM provider initialized with model: {provider_config.model}")
+                    except Exception as e:
+                        logger.warning(f"Local LLM not available: {e}")
             
             logger.info(f"Loaded {len(self.providers)} providers from configuration")
             

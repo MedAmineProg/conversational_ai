@@ -46,6 +46,7 @@ from sqlalchemy import or_
 try:
     from .llm_manager import CloudLLMManager, QueryComplexity, llm_manager
     from .llm_config import LLMConfig
+    from .performance_monitor import performance_monitor
     LLM_AVAILABLE = True
 except ImportError as e:
     print(f"Warning: LLM integration not available: {e}")
@@ -207,6 +208,37 @@ class LLMEnhancedReplyGenerator:
                 intent=intent
             )
             response_time = time.time() - start_time
+            
+            # Record performance metrics if monitoring is available
+            if LLM_AVAILABLE and response:
+                try:
+                    # Determine which provider was used (simplified)
+                    provider_used = "unknown"
+                    model_used = "unknown"
+                    tokens_used = 0
+                    cost = 0.0
+                    
+                    if hasattr(response, 'provider'):
+                        provider_used = response.provider
+                    if hasattr(response, 'model'):
+                        model_used = response.model
+                    if hasattr(response, 'tokens_used'):
+                        tokens_used = response.tokens_used or 0
+                    if hasattr(response, 'cost'):
+                        cost = response.cost or 0.0
+                    
+                    performance_monitor.record_request(
+                        provider=provider_used,
+                        model=model_used,
+                        intent=intent,
+                        response_time=response_time,
+                        tokens_used=tokens_used,
+                        cost=cost,
+                        success=True,
+                        complexity=complexity.value if hasattr(complexity, 'value') else str(complexity)
+                    )
+                except Exception as monitor_error:
+                    logger.debug(f"Performance monitoring failed: {monitor_error}")
             
             if response and response.strip():
                 response_content = response.strip()

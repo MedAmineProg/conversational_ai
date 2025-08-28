@@ -11,7 +11,10 @@ from enum import Enum
 from dataclasses import dataclass
 
 # Import audio cache
-from server.core.audio_cache import get_cached_audio, cache_audio
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from core.audio_cache import get_cached_audio, cache_audio
 
 # Advanced TTS providers
 try:

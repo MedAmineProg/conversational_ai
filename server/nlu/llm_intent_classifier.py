@@ -6,7 +6,10 @@ from functools import lru_cache
 import time
 
 # Import LLM manager
-from server.core.llm_manager import llm_manager, QueryComplexity
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from core.llm_manager import llm_manager, QueryComplexity
 
 # Import existing intent definitions for compatibility
 from .intent_classifier import (

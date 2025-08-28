@@ -72,6 +72,35 @@ inspect_*.py
 *.png
 *.pdf
 
+# Log files
+*.log
+production_monitoring.log
+
+# Downloaded model files (too large for git)
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Pickle files and cached models
+*.pkl
+*.pickle
+
+# Commercial comparison results
+commercial_comparison_results/
+
+# Node modules if any
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
 # IDE and editor files
 .vscode/
 .idea/

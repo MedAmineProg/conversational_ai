@@ -12,7 +12,7 @@ sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.
 
 from evaluation.intent_mapper import IntentMapper
 from evaluation.improved_classifiers import ImprovedRuleBasedClassifier, HybridNLUClassifier, LLMIntentClassifier, EnsembleClassifier
-from server.nlu.enhanced_intent_classifier import EnhancedIntentClassifier
+from .enhanced_intent_classifier import EnhancedIntentClassifier
 
 class ProductionIntentClassifier:
     """
