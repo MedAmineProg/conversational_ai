@@ -1,0 +1,1265 @@
+
+--- Page 1 ---
+…  
+REPUBLIQUE  TUNISIENNE  
+Ministère  de l’Enseignement  Supérieur  
+et de la Recherche  Scientifique  
+ 
+ÉCOLE SUPERIEURE PRIVÉE  
+DE TECHNOLOGIES  & INGENIERIE  
+ 
+ 
+ 
+ 
+Cycle  de Formation  des Ingénieurs  en Informatique/  Data Science  
+ 
+ 
+ Rapport  de Projet  de Fin 
+d’Études  
+ 
+Détéction De Fraud Logiciel  
+ 
+ 
+Elaboré  Par 
+Islem Sakhri  
+ 
+ 
+Encadré  Par 
+M. Walid Barreh  
+Mme . Khaoula  Tbarki   
+ 
+ 
+En collaboration  avec 
+ 
+   
+ 
+ 
+Année  Universitaire  : 2022/2023 
+  
+--- Page 2 ---
+.
+--- Page 3 ---
+J’autorise l’étudiante de faire le dépôt de son rapport de stage en vue d’une
+soutenance.
+Encadrant professionnel, Monsieur Walid Barreh
+Signature et cachet
+J’autorise l’étudiante de faire le dépôt de son rapport de stage en vue d’une
+soutenance.
+Encadrant académique, Madame Khaoula Tbarki
+Signature
+--- Page 4 ---
+Dédicaces
+Je tiens à être reconnaissante et à exprimer toute ma gratitude envers toutes
+personnes
+qui ont contribué de près ou de loin à effectuer ce modeste travail.
+Je dédie ce projet :
+À mes chers parents, pour tous leurs sacrifices, leur amour, leur tendresse,
+leur soutien et leurs prières tout au long de mes études M. Mahjoub Sakhri
+etMme Monjia Hamrouni ,
+À mon cher frère Hedi Sakhri , pour son appui et son encouragement.
+À ma chère amie Souhaila Mzeh , pour sa patience et son soutien moral.
+À tous mes amis pour leur soutien tout au long de mon parcours universitaire,
+Que ce travail soit l’accomplissement de vos vœux tant allégués, et le fuit de
+votre soutien infaillible,
+Merci d’être toujours là pour moi.
+Islem SAKHRI
+ii
+--- Page 5 ---
+Remerciements
+Ce projet de fin d’études a été proposé par l’équipe de Recherche et
+Développement du l’entreprise Comelit. Au terme de ce projet, je tiens d’abord
+à remercier très chaleureusement Mme Khaoula Tbarki qui m’ a permis de
+bénéficier de ses conseils précieux, sa patience, et la confiance qu’elle m’a
+témoigné pour ma réalisation de ce projet .
+J’adresse mes remerciements également à M. Walid Barreh qui m’a
+beaucoup soutenu pendant la période de mon stage et qui a considérablement
+présenté un encadrement de qualité.
+J’exprime de même ma gratitude aux membres du jury d’avoir assisté afin
+d’évaluer ce modeste travail, en espérant qu’ils y trouvent un travail à la
+hauteur.
+Je remercie également toute l’équipe d’enseignant de TEK-UP pour la qualité
+de la formation qu’ils nous ont fourni tout au long de mes années d’études.
+Enfin, j’adresse mes reconnaissances à ceux qui m‘ont soutenu pendant les
+moments difficiles et qui ont été toujours à mes côtes pour m’encourager à
+terminer ce travail avec toutes ses difficultés.
+iii
+--- Page 6 ---
+Résumé
+Ce rapport présente notre travail au sein de l’entreprise COMELIT, axé sur le développement
+d’un système de détection de fraudes logicielles. Notre solution intègre une interface conviviale pour
+télécharger des données en temps réel, des modèles d’apprentissage automatique pour une analyse
+précise, et des techniques de sur-échantillonnage pour gérer le déséquilibre des données.
+Pourunecommunicationefficaceentrelescomposants,nousavonsutiliséELK(Elasticsearch,
+Logstash, Kibana) avec Kafka et MongoDB pour le stockage. Notre architecture repose sur React
+et Python pour une expérience utilisateur fluide et une scalabilité optimale. Ce rapport détaille les
+phases clés du projet et met en avant l’impact positif des techniques de sur-échantillonnage sur la
+performance globale.
+Motsclés:Apprentissageautomatique,Détectiondefraudlogiciel,Sur-échantillonnage.
+iv
+--- Page 7 ---
+Abstract
+This report presents our work at COMELIT, focusing on the development of a software
+frauddetectionsystem.Oursolutionincorporatesauser-friendlyinterfaceforreal-timedatauploads,
+machinelearningmodelsforpreciseanalysis,andoversamplingtechniquestomanagedataimbalance.
+For effective communication among components, we employed ELK (Elasticsearch, Logstash,
+Kibana) in conjunction with Kafka and MongoDB for storage. Our architecture relies on React
+and Python, ensuring a seamless user experience and optimal scalability. This report details the
+key phases of the project, highlighting the positive impact of oversampling techniques on overall
+performance.
+This abstract summarizes the key aspects of your project in English. You can make further
+adjustments based on your specific requirements.
+Key words : Machine learning, Software defect detection, Oversampling.
+v
+--- Page 8 ---
+Table des matières
+Liste des figures viii
+Liste des tableaux x
+Liste des abréviations xi
+Introduction générale 1
+Chapitre 1: Cadre général du projet 3
+1.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.2 Présentation de l’organisme d’accueil . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.2.1 Domaines d’expertises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.2.2 Les objectifs de Comelit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.3 Présentation de projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.3.1 Contexte général . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.3.2 Problématique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.3.3 Solution proposée et objectif . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.3.4 Méthodologie de travail . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+1.3.5 La compréhension des données . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.4 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Chapitre 2: système de détection de fraud logiciel proposé 10
+2.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.2 Les principales notions utilisées dans notre solution . . . . . . . . . . . . . . . . . . . 11
+2.2.1 Les Types de données . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.2.2 Les Types d’apprentissage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.3 Architecture de Notre Solution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+2.4 Processus de la création du modèle . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+2.4.1 Collecte des données . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+2.4.2 Exploration et préparation de donnée . . . . . . . . . . . . . . . . . . . . . . 14
+2.4.3 Modélisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+2.4.4 Sauvegarde du modèle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+2.5 Déploiement de modèle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.6 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+vi
+--- Page 9 ---
+Chapitre 3: Réalisation de système de détection de fraud logiciel proposé 21
+3.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+3.2 Environnement de travail . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+3.2.1 Environnement matériel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+3.2.2 Environnement logiciel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+3.3 Les protocoles expérimentaux . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.3.1 La Matrice de confusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+3.3.2 Les Hyperparamètres . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+3.4 Forme et taille de données existantes . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+3.5 Analyse exploratoire des données . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+3.6 Résultats et discussions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+3.6.1 Préparation de la base de données . . . . . . . . . . . . . . . . . . . . . . . . 31
+3.6.2 Classification et résultats . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+3.6.3 Déploiement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+3.7 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+Conclusion générale 47
+Références 48
+vii
+--- Page 10 ---
+Liste des figures
+Figure 1.1 Logo Comelit. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Figure 1.2 La méthodologie Crisp. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+Figure 2.1 La différence entre les algorithmes supervisés et non-supervisés. . . . . . . . . 12
+Figure 2.2 Architecture de Notre solution. . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Figure 2.3 Organigramme de la création du modèle. . . . . . . . . . . . . . . . . . . . . . 13
+Figure 2.4 Label Encoder . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Figure 2.5 La courbe de la fonction Sigmoïde . . . . . . . . . . . . . . . . . . . . . . . . 15
+Figure 2.6 séparation entre deux classes en utilisant SVM. . . . . . . . . . . . . . . . . . 17
+Figure 2.7 Principe de l’arbre de décision. . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Figure 2.8 K plus proches voisins (KNN). . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Figure 2.9 Organigramme du déploiement de modèle. . . . . . . . . . . . . . . . . . . . . 20
+Figure 3.1 La matrice de Confusion. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Figure 3.2 Informations sur la base. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+Figure 3.3 Résumé statistique par la fonction « Describe ». . . . . . . . . . . . . . . . . . 30
+Figure 3.4 Distribution de la variable cible (Defective) . . . . . . . . . . . . . . . . . . . 30
+Figure 3.5 Principes des méthodes de subsampling. . . . . . . . . . . . . . . . . . . . . . 31
+Figure 3.6 Sur-échantillonnage. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+Figure 3.7 Variable ‘Defective’ avant Encodage. . . . . . . . . . . . . . . . . . . . . . . . 33
+Figure 3.8 Variable ‘Defective’ après Encodage. . . . . . . . . . . . . . . . . . . . . . . . 33
+Figure 3.9 Les étapes de la modélisation. . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+Figure 3.10 Courbe de Comparaison des Performances sur les Données PC5. . . . . . . . . 36
+Figure 3.11 Courbe de Comparaison des Performances sur les Données JM1. . . . . . . . . 36
+Figure 3.12 Courbe de Comparaison des Performances sur les Données CM1. . . . . . . . 37
+Figure 3.13 Courbe de Comparaison des Performances sur les Données KC1 . . . . . . . . 38
+Figure 3.14 Courbe de Comparaison des Performances sur les Données KC1. . . . . . . . 39
+Figure 3.15 Architecture Globale de déploiement. . . . . . . . . . . . . . . . . . . . . . . . 41
+Figure 3.16 Interface principale. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+Figure 3.17 Interface de téléchargement. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+viii
+--- Page 11 ---
+Figure 3.18 Résultats en temps réel. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+Figure 3.19 Historique des listes de projet. . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+Figure 3.20 Tableau de bord Kibana . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+ix
+--- Page 12 ---
+Liste des tableaux
+Tableau 3.1 Caractéristiques de l’ordinateur utilisé. . . . . . . . . . . . . . . . . . . . . . 22
+Tableau 3.2 Informations sur les données utilisées. . . . . . . . . . . . . . . . . . . . . . . 27
+Tableau 3.3 Informations sur les données utilisées. . . . . . . . . . . . . . . . . . . . . . . 34
+Tableau 3.4 Résultats de Performance du Système Entraîné sur les Données PC5 . . . . 35
+Tableau 3.5 Résultats de Performance du Système Entraîné sur les Données JM1. . . . . 36
+Tableau 3.6 Résultats de Performance du Système Entraîné sur les Données CM1. . . . . 37
+Tableau 3.7 Résultats de Performance du Système Entraîné sur les Données MC1. . . . . 38
+Tableau 3.8 Résultats de Performance du Système Entraîné sur les Données KC1. . . . . 38
+Tableau 3.9 Résultats de Performance du Système avec XGBOOST. . . . . . . . . . . . 39
+x
+--- Page 13 ---
+Liste des abréviations
+—ELK=Elasticsearch LogstashKibana
+—KNN=K-NearestNeighbors
+—ML=MachineLearning
+—SVM=SupportVectorMachine
+—XGBoost =EXtremeGradientBoost
+xi
+--- Page 14 ---
+Introduction générale
+Ce rapport synthétise notre travail au sein de l’entreprise COMELIT dans le cadre de notre
+projet de fin d’études. Notre mission consistait à développer un système complet de détection de
+fraud logiciel.
+La base de données initiale sur laquelle nous avons travaillé comprenait 13 fichiers de données
+variés. Cependant, pour une analyse plus ciblée et approfondie, nous avons choisi de continuer avec
+cinq fichiers spécifiques, soigneusement sélectionnés en fonction de nos critères de recherche.
+Notre système de détection de fraud logiciel intègre divers composants essentiels. Il comporte
+une interface conviviale qui permet aux utilisateurs de télécharger des fichiers de données et d’obtenir
+desrésultatsdedétectionentempsréel.Deplus,nousavonsmisenplaceunprocessusd’entraînement
+et de déploiement de modèles d’apprentissage automatique pour analyser les données de manière
+précise.
+Unélémentfondamentaldenotreapprocheaétél’applicationdeméthodesdesur-échantillonnage
+sur les données d’entraînement. Cette démarche visait à résoudre le problème de déséquilibre dans
+les données et à améliorer la performance de notre système dans la détection de fraud.
+Pour garantir une communication efficace entre les composants du système, nous avons opté
+pour l’utilisation de la pile ELK (Elasticsearch, Logstash, Kibana) conjointement avec Kafka. De
+plus, MongoDB a été déployé pour stocker les données historiques et les résultats à des fins de
+référence et d’analyse. Nous avons également utilisé Kibana pour visualiser les données et créer des
+tableaux de bord offrant des informations claires sur la détection de fraud logiciel.
+Le projet repose sur une combinaison judicieuse de technologies, exploitant la puissance de
+React et de Python dans ses composants frontend et backend pour offrir une expérience utilisateur
+fluide et efficace. Au-delà de ses fonctionnalités, l’architecture globale du projet a été soigneusement
+élaborée pour garantir la scalabilité, des performances optimales, et un traitement en temps réel. Elle
+se compose de divers composants travaillant en harmonie pour détecter la fraude logicielle, stocker
+les données historiques, et visualiser les résultats.
+Au cours de ce rapport, nous détaillerons les différentes phases de notre projet, du choix
+des fichiers de données à la conception et à la mise en œuvre de notre système de détection de
+fraud logiciel, en mettant en lumière l’impact positif des méthodes de sur-échantillonnage sur les
+performances globales.
+1
+--- Page 15 ---
+Introduction générale
+Ce rapport est réparti en trois chapitres illustrant la démarche de notre travail. Le premier
+chapitre, présente l’organisme d’accueil, le cadre général du projet et la méthodologie adoptée pour
+la réalisation du projet. Le second chapitre «Détection de fraud logiciel» décrit les notions théoriques
+et les concepts introduits pour la réalisation de notre solution. Le troisième chapitre « Réalisation
+du système de détection de fraud logiciel» détaille les résultats des algorithmes utilisés,une étude
+comparative des performances et déploiement.
+2
+--- Page 16 ---
+Chapitre 1
+Cadre général du projet
+--- Page 17 ---
+Chapitre 1. Cadre général du projet
+1.1 Introduction
+Le travail de mon projet de fin d’études est réalisé au sein de l’entreprise Comelit, L’objectif
+de mon projet est de proposer un nouveau système intelligent de Détection de fraud logiciel avec
+des modèles d’apprentissage automatique : Un système Dockerisé avec intégration Elasticsearch,
+Logstash et Kibana (ELK) et MongoDB
+Ce chapitre a pour objectif de situer notre projet dans son contexte général. Nous commençons
+tout d’abord par la présentation de l’organisme d’accueil. Ensuite, nous décrivons brièvement le
+contexte général du projet. Puis, nous exposons la problématique et la solution proposée. Enfin,
+nous détaillons la méthodologie appliquée lors de la conduite de ce stage de projet fin d’études.
+1.2 Présentation de l’organisme d’accueil
+La société Comelit est une société italienne renomée mondialement avec plus de 50 ans
+d’expérience.Latechnologieetlessystèmesdesécuritésontdescomposantsessentielsdel’expérience
+de Comelit. Au fil du temps, Comelit a acquis un savoir-faire de haut niveau dans les systèmes de
+vidéophonie, de vidéo surveillance, d’alarme anti-intrusion, de domotique et de contrôle des accès. La
+branche de la société Comelit est gérée par Mr Walid Barreh disposant d’un centre de développement
+situé au Pôle El Ghazala des Technologies de Communications en Ariana. Comelit a opéré sur des
+perspectives ambitieuses, une étude de marché cohérente, et une équipe de travail expérimentée
+et douée des dernières innovations en High Tech, afin de surmonter les challenges d’une période
+économique délicate. Avec un bon personnel hautement qualifié, Comelit a envisagé une demande
+en hausse et un large potentiel de clients à satisfaire. Son logo est indiqué dans la Figure 1.1 [1].
+Figure 1.1 :Logo Comelit.
+4
+--- Page 18 ---
+Chapitre 1. Cadre général du projet
+1.2.1 Domaines d’expertises
+Les activités principales de Comelit sont :
+•Lavidéo-protection: unegammecomplètedeproduitspourlavidéo-protection:Analogique,
+IP et HD sur câble coaxial.
+•L’anti-intrusion : un système complet en mesure de répondre à toutes les exigences en
+termes de sécurité via des systèmes câblés ou via radio.
+•La domotique : un système qui assure un contrôle total de votre espace, pour un maximum
+de confort et de sécurité
+•Le contrôle des accés : un système bénéficiant de la technologie Mifare.
+•Évacuation en cas d’incendie : un système de détection d’incendie avec technologie
+classique et adressable.
+1.2.2 Les objectifs de Comelit
+Comelit a deux objectifs principaux, qui sont les suivants :
+Mettre l’accent sur l’humanité et ses valeurs : Comelit a toujours placé l’humanité au centre
+de sa vision. Cette démarche humaniste se manifeste par la focalisation de l’entreprise sur ses
+collaborateurs, l’organisation de son environnement de travail, l’éthique de ses relations avec les
+fournisseurs et les distributeurs et le partenariat qu’elle entretien avec les installateurs. Chaque
+produit Comelit exprime cette vision, construite sur la base de valeurs durables.
+Une innovation constante et une technologie conviviale : cherche constamment à l’avenir
+de sa mission. l’innovation grâce à l’investissement continu dans la main-d’oeuvre et la technologie
+trouve un débouché dans la conception de nouvelles solutions dédiées à améliorer la qualité de la vie
+quotidienne en maximisant la simplicité et la fonctionnalité.
+1.3 Présentation de projet
+Dans cette partie nous décrivons en détail la problématique, l’étude et critique de l’existant
+ainsi la solution proposée.
+5
+--- Page 19 ---
+Chapitre 1. Cadre général du projet
+1.3.1 Contexte général
+Dans le contexte actuel de l’informatique et des applications logicielles, il est essentiel de
+garantirlasécuritéetl’intégritédessystèmesinformatiques. Lafraudelogicielreprésenteunemenace
+sérieuse pour ces systèmes, car elle peut entraîner des violations de sécurité, des pertes financières et
+des dommages à la réputation. Afin de prévenir et de détecter efficacement ces activités frauduleuses,
+il est nécessaire de développer des outils et des techniques avancées.
+1.3.2 Problématique
+La détection de fraude logiciel à travers plusieurs langages de programmation pose plusieurs
+défis. Les méthodes traditionnelles de détection de fraud peuvent être limitées en termes de précision
+et de capacité à identifier des modèles de code suspects. De plus, la gestion et la communication des
+résultats de détection peuvent être complexes, ce qui rend difficile la mise en place d’un système de
+détection de fraud efficace et évolutif.
+1.3.3 Solution proposée et objectif
+Pour résoudre les problèmes identifiés, nous proposons de développer un système de détection
+de fraude logiciel, en utilisant des modèles d’apprentissage automatique et une approche Dockerisée
+avecintégrationELKetMongoDB.Lasolutionproposéecomprendraplusieurscomposantsessentiels,
+notammentuneinterfaceutilisateurconvivialepourletéléchargementdescaractéristiquesdeslogiciels
+et la récupération en temps réel des résultats de détection de fraud. Les modèles d’apprentissage
+automatique seront entraînés sur un ensemble de données diversifié et annoté, afin de garantir
+des performances optimales. Le système sera Dockerisé pour assurer un déploiement facile, une
+portabilité et une scalabilité. L’intégration ELK et MongoDB permettra une communication efficace
+entre les composants, ainsi qu’une visualisation et une analyse avancées des résultats de détection
+de fraude. L’objectif ultime de ce projet est de fournir aux organisations un système fiable et efficace
+pour détecter et prévenir la fraude logicielle,en améliorant la sécurité et la confiance dans leurs
+applications logicielles. La combinaison des modèles d’apprentissage automatique, de l’approche
+Dockerisée et de l’intégration ELK et MangoDB permettra d’atteindre cet objectif en offrant des
+fonctionnalités avancées de détection de fraud.
+6
+--- Page 20 ---
+Chapitre 1. Cadre général du projet
+1.3.4 Méthodologie de travail
+LaméthodologieutiliséedurantceprojetestlaméthodeCRISP-DMquisignifie"Cross-Industry
+Standard Process for Data Mining". Il s’agit d’une méthode mise à l’épreuve pour les projets du data
+science et aujourd’hui c’est la seule méthode utilisable efficacement pour tous les projets de la Data
+Science. En tant que méthodologie, CRISP-DM comprend des descriptions des phases typiques d’un
+projet et des tâches comprises dans chaque phase, et une explication des relations entre ces tâches.
+En tant que modèle de processus, CRISP-DM offre un aperçu du cycle de vie de l’exploration de
+données. Composée de six étapes. Après une phase de compréhension du métier puis des données,
+les données sont ensuite préparées pour une phase de modélisation. Le modèle est enfin évalué avant
+de pouvoir l’automatiser. La répétition de ce processus peut être nécessaire, même plusieurs fois,
+avant de pouvoir faire passer le modèle en production puis en exploitation[2].
+La Figure 1.2 représente la méthodologie du travail adoptée tout au long de notre projet.
+Figure 1.2 :La méthodologie Crisp.
+1.3.4.1 La compréhension du problème métier
+La première étape consiste à bien comprendre les éléments métiers et problématiques que la
+Data Science vise à résoudre ou à améliorer.
+7
+--- Page 21 ---
+Chapitre 1. Cadre général du projet
+1.3.5 La compréhension des données
+Cette phase vise à déterminer précisément les données à analyser, à identifier la qualité des
+données disponibles et à faire le lien entre les données et leur signification d’un point de vue métier.
+La Data Science étant basée sur les données seules, les problèmes métiers relatifs à des données
+existantes, qu’ils soient internes ou externes, peuvent ainsi être résolus par la Data Science.
+1.3.5.1 La construction du Data Hub
+Cette phase de préparation des données regroupe les activités liées à la construction de
+l’ensemble précis des données à analyser, faite à partir des données brutes. Elle inclut ainsi le
+classement des données en fonction de critères choisis, le nettoyage des données, et surtout leur
+recodage pour les rendre compatibles avec les algorithmes qui seront utilisés. La paramétricité des
+données numériques et leur recodage en données catégorielles sont extrêmement importantes et à
+réaliser avec soin afin d’éviter que les algorithmes utilisés donnent des résultats faux dans la phase
+suivante. Toutes ces données doivent en effet être centralisées dans une base de données structurée
+et qui porte le nom de Data Hub.
+1.3.5.2 La modélisation
+C’est la phase de Data Science proprement dite. La modélisation comprend le choix, le
+paramétrageetletestdedifférentsalgorithmesainsiqueleurenchaînement,quiconstitueunmodèle.
+Ceprocessusestd’aborddescriptifpourgénérerdelaconnaissance,enexpliquantpourquoileschoses
+se sont passées. Il devient ensuite prédictif en expliquant ce qu’il va se passer, puis prescriptif en
+permettant d’optimiser une situation future.
+1.3.5.3 L’évaluation
+L’évaluation vise à vérifier les modèles ou les connaissances obtenues afin de s’assurer qu’ils
+répondent aux objectifs formulés au début du processus. Elle contribue aussi à la décision de
+déploiement du modèle ou, si besoin est, à son amélioration. A ce stade, on teste notamment la
+robustesse et la précision des modèles obtenus.
+1.3.5.4 Le déploiement
+Il s’agit de l’étape finale du processus. Elle consiste en une mise en production pour les
+utilisateursfinauxdesmodèlesobtenus.Sonobjectif:mettrelaconnaissanceobtenueparlamodélisation,
+8
+--- Page 22 ---
+Chapitre 1. Cadre général du projet
+dans une forme adaptée, et l’intégrer au processus de prise de décision. Le déploiement peut ainsi
+aller, selon les objectifs, de la simple génération d’un rapport décrivant les connaissances obtenues
+jusqu’à la mise en place d’une application, permettant l’utilisation du modèle obtenu, pour la
+prédiction de valeurs inconnues d’un élément d’intérêt.
+1.4 Conclusion
+Durantcechapitre,nousavonsprésentél’organismed’accueiloùnousavonsréalisénotrestage
+de fin d’études. En outre, nous avons défini brièvement la problématique et la solution adéquate tout
+en indiquant la méthodologie adoptée durant ce projet et dans le chapitre suivant nous présenterons
+en détails notre système automatique proposé de Détection de fraud logiciel.
+9
+--- Page 23 ---
+Chapitre 2
+système de détection de fraud
+logiciel proposé
+--- Page 24 ---
+Chapitre 2. système de détection de fraud logiciel proposé
+2.1 Introduction
+Après avoir mis l’accent sur la problématique, la solution proposée et la méthodologie à
+suivre pour notre projet dans le chapitre précédent, ce chapitre vise à fournir des connaissances
+théoriques pour une meilleure compréhension des détails de la solution. Il est divisé en trois sections :
+la première aborde les concepts clés utilisés dans notre solution proposée, la deuxième explique en
+détail l’architecture de notre solution en décrivant chaque étape, et enfin, la troisième section détaille
+le processus de déploiement du modèle.
+2.2 Les principales notions utilisées dans notre solution
+Avant de présenter en détail le système de la détection de fraud logiciel proposé nous allons
+commencer par expliquer les concepts fondamentaux utilisés. Cela comprend les différents types de
+données, les différentes approches d’apprentissage.
+2.2.1 Les Types de données
+Les données utilisées dans ce projet proviennent spécifiquement des fichiers CSV. Ces fichiers
+de type CSV contiennent principalement des données quantitatives.
+LesDonnéesquatitatives: représententunemesured’unobjet.Ellesrépondenttypiquement
+à des questions du type "combien". Elles sont de deux types : Des données quantitatives continues
+et des données quantitatives discrètes.
+2.2.2 Les Types d’apprentissage
+Dans cette partie nous citons les différents types d’apprentissage à savoir :
+•L’apprentissage automatique : L’apprentissage automatique (Machine Learning, ML) est
+un champ d’étude de l’intelligence artificielle qui se fonde sur des approches mathématiques
+et statistiques pour donner aux ordinateurs la capacité d’apprendre à partir de données,
+c’est-à-dired’améliorerleursperformancesàrésoudredestâchessansêtreexplicitementprogrammés
+pourchacune.Pluslargement,ilconcernelaconception,l’analyse,l’optimisation,ledéveloppement
+et l’implémentions de telles méthodes [3].
+•L’apprentissage supervisé : L’apprentissage supervisé est une approche dans laquelle les
+données d’entrée sont déjà classifiées ou étiquetées, ce qui permet aux algorithmes d’apprendre
+11
+--- Page 25 ---
+Chapitre 2. système de détection de fraud logiciel proposé
+à prédire des résultats pour de nouvelles données non catégorisées. Cette méthode utilise des
+modèles entraînés sur des données existantes pour généraliser et prendre des décisions précises
+sur de nouveaux exemples.
+•L’apprentissage non-supervisé : L’apprentissage non supervisé est une approche dans
+laquelle les données d’entrée ne sont pas préalablement catégorisées ou étiquetées, et parfois le
+nombre de groupes ou de classes est inconnu. Les algorithmes de l’apprentissage non supervisés
+permettent de trouver les étiquettes des observations ou bien le nombre de clusters [4].
+La Figure 2.1 résume la différence entre un algorithme supervisé et non-supervisé.
+Figure 2.1 :La différence entre les algorithmes supervisés et non-supervisés.
+2.3 Architecture de Notre Solution
+Le système de détection de fraud logiciel est principalement constitué de deux processus : Le
+processus de création du modèle et le processus d’application du modèle. Ces deux processus sont
+détaillés dans la Figure 2.2.
+Le processus du création du modèle est composé de 5 étapes, tel que l’acquisition, la prétraitement,
+etc. Ensuite, nous construirons le modèle à utiliser qui va être sauvegardé.
+Le processus de l’application du modèle est composé de 3 étapes, tel que le chargement du modèle,
+la prédiction. Ensuite, nous analysons les résultats.
+Le processus de la création et de l’application du modèle seront détaillés dans la section 2.4
+et 2.5, respectivement.
+12
+--- Page 26 ---
+Chapitre 2. système de détection de fraud logiciel proposé
+Figure 2.2 :Architecture de Notre solution.
+2.4 Processus de la création du modèle
+La création du modèle est la première phase de notre projet, elle est composée de 5 étapes
+qui sont présentés dans la Figure 2.3. Ces étapes sont détaillées dans les sous sections suivantes.
+Figure 2.3 :Organigramme de la création du modèle.
+2.4.1 Collecte des données
+Le jeu de données de référence de la National aeronautics and space administration (NASA)
+est composé de 13 projets logiciels. Le nombre d’instances varie de 127 à 17 001, tandis que le
+nombre de métriques varie de 20 à 40. Chaque projet représente un système ou sous-système logiciel,
+contenant les données de marquage des défauts correspondants ainsi que diverses mesures statiques
+de gestion de configuration.
+13
+--- Page 27 ---
+Chapitre 2. système de détection de fraud logiciel proposé
+2.4.2 Exploration et préparation de donnée
+À ce stade, nous allons décrire l’étape d’analyse exploratoire et de préparation des données.
+2.4.2.1 Préparation des données
+La préparation des données, une étape cruciale, implique le prétraitement des données afin
+de les convertir en valeurs numériques et d’appliquer la normalisation. Cette étape comprend les
+techniques suivantes :
+Label-Encoder : Cette technique permet d’encoder les étiquettes ou les classes en valeurs
+numériques. Chaque étiquette est convertie en une valeur allant de 0 à n-classes-1, où n-classes
+représente le nombre total de classes dans la variable. Cette transformation permet de représenter
+les étiquettes sous une forme numérique qui peut être interprétée par les algorithmes d’apprentissage
+automatique.
+Figure 2.4 :Label Encoder
+Ces méthodes de prétraitement des données jouent un rôle essentiel dans la transformation
+des données textuelles et catégorielles en valeurs numériques. Elles permettent de préparer les
+donnéespourl’entraînementdesmodèlesd’apprentissageautomatique,enveillantàcequ’ellessoient
+adaptées à l’algorithme utilisé et prêtes à être analysées.
+2.4.3 Modélisation
+Dans cette sous-section, nous allons expliquer les algorithmes utilisés pour la detection du
+fraud logiciel. Nous avons utilisé les algorithmes suivants : Random forest, Decision Tree,K-Nearest
+Neighbors (KNN), Logistic Regression, Xgboost, Support Vector Machine (SVM)
+14
+--- Page 28 ---
+Chapitre 2. système de détection de fraud logiciel proposé
+2.4.3.1 Régression Logistique
+La régression logistique [5] est une technique d’analyse de données qui utilise les équations
+mathématiques pour trouver des relations entre deux facteurs de données. Elle utilise ensuite cette
+relation pour prédire la valeur de l’un de ces facteurs en fonction de l’autre. La prédiction a
+généralement un nombre fini de résultats, comme 0 ou 1.
+Lemodèleestbasésurunefonctionmathématiqueappelée"fonctionlogistique"(ou"sigmoïde").
+La fonction logistique (sigmoïde) : est une courbe en forme de S qui transforme une valeur continue
+en une valeur comprise entre 0 et 1. Elle est définie au niveau de la Figure 2.5.
+Figure 2.5 :La courbe de la fonction Sigmoïde
+La formule mathématique de la fonction Sigmoïde est :
+f(x) =1
+1 + exp( −x)(Eq. 2.1)
+où :
+— x est la variable d’entrée
+— exp(x) représente la fonction exponentielle.
+— f(x) représente la valeur de sortie après application de la fonction logistique.
+L’objectif de la régression logistique est de modéliser la probabilité qu’une observation appartienne
+à la classe positive (classe 1) en fonction de ses caractéristiques (variables). Pour cela, on utilise une
+combinaison linéaire des caractéristiques pondérées par des coefficients, auxquels nous appliquons
+ensuite la fonction sigmoïde pour obtenir la probabilité. La formule de prédiction est la suivante :
+y=σ(β0+β1x1+β2x2+. . .+βrxr) (Eq. 2.2)
+15
+--- Page 29 ---
+Chapitre 2. système de détection de fraud logiciel proposé
+où :
+— y est la prédiction (la probabilité estimée d’appartenir à la classe positive),
+—σreprésentelafonctionsigmoïde(fonctionlogistique)quitransformelavaleurenuneprobabilité
+entre 0 et 1,
+—βest le terme de biais (biais) du modèle,
+—β,β, ...,βsont les coefficients associés à chaque caractéristique x, x, ..., x respectivement,
+— x, x, ..., x sont les valeurs des caractéristiques d’entrée.
+La prédiction y sera une valeur entre 0 et 1, et généralement, si y ≥0,5, l’observation est
+classée dans la classe positive, sinon, elle est classée dans la classe négative. Cependant, le seuil de
+décision (0,5) peut être ajusté en fonction des besoins spécifiques de la classification.
+2.4.3.2 Support Vector Machine (SVM)
+est un algorithme d’apprentissage automatique utilisé pour la classification binaire et la
+régression. Dans cette explication, nous sommes concentrons sur la classification binaire, qui est
+le cas dans notre applications[6].
+Les étapes de fonctionnement du SVM est comme suit :
+—Séparation des classes avec un hyperplan : L’objectif principal du SVM est de trouver
+l’hyperplanoptimalquiséparelesexemplesdedeuxclassesdifférentesdansunespacemultidimensionnel.
+Dans un problème de classification binaire, l’hyperplan est un (n-1)-dimensionnel, où n est le
+nombre de caractéristiques (variables) des données d’entrée. Dans un espace bidimensionnel
+(n=2), l’hyperplan est simplement une ligne droite.
+—Choix de l’hyperplan optimal : L’hyperplan optimal est celui qui maximise la marge,
+c’est-à-dire la distance entre l’hyperplan et les exemples les plus proches de chaque classe. Ces
+exemples,appelés"vecteursdesupport",déterminentlapositionetl’orientationdel’hyperplan.
+Le SVM vise à sélectionner l’hyperplan qui sépare les vecteurs de support des deux classes avec
+la plus grande marge possible.
+—Transformation des données (facultatif) : Parfois, les données d’entrée ne peuvent pas
+être séparées linéairement par un hyperplan dans leur forme d’origine. Dans de tels cas, le
+SVM peut utiliser une technique appelée "kernel trick" pour transformer les données dans un
+espace de dimension supérieure où une séparation linéaire devient possible.
+16
+--- Page 30 ---
+Chapitre 2. système de détection de fraud logiciel proposé
+—Prédiction des nouvelles données : Une fois que le modèle SVM est entraîné sur un
+ensemble de données d’entraînement, il peut être utilisé pour prédire les classes des nouvelles
+données en évaluant de quel côté de l’hyperplan elles se trouvent.
+La Figure 2.6 résume le principe de SVM.
+Figure 2.6 :séparation entre deux classes en utilisant SVM.
+En résumé, le SVM est un algorithme d’apprentissage supervisé qui cherche à trouver un
+hyperplan optimal pour séparer les exemples de deux classes différentes. Il est utilisé principalement
+pour les problèmes de classification binaire, mais peut également être étendu à des problèmes de
+classification multi-classe et de régression en utilisant différentes variantes et techniques avancées.
+2.4.3.3 L’arbre de décision
+Unarbrededécisionestunalgorithmed’apprentissageautomatiquequifonctionneenconstruisant
+un arbre hiérarchique de décisions basé sur les caractéristiques des données d’entrée. Il commence
+par le nœud racine représentant l’ensemble des données d’entraînement et choisit la meilleure
+caractéristique pour diviser les données en sous-ensembles. Ce processus est répété récursivement
+pour chaque nœud enfant jusqu’à ce qu’un critère d’arrêt soit atteint, créant ainsi des feuilles de
+l’arbre qui représentent des classes ou des valeurs de prédiction. Pour faire une prédiction, on suit le
+chemin à travers l’arbre en fonction des caractéristiques de la nouvelle instance, aboutissant à une
+feuille contenant le résultat de la prédiction. Les arbres de décision sont faciles à interpréter mais
+peuvent sur-ajuster les données, c’est pourquoi des techniques d’élagage ou des ensembles d’arbres
+sont souvent utilisés pour améliorer leur performance[7].
+La Figure 2.7 représente la façon de déterminer une situation ou individu en suivant une
+séquence de tests qui est évalué sur un ensemble de variables testées dans les nœuds internes de
+17
+--- Page 31 ---
+Chapitre 2. système de détection de fraud logiciel proposé
+l’algorithme de l’arbre de décision. Les décisions sont prises dans les feuilles.
+Figure 2.7 :Principe de l’arbre de décision.
+L’arbre de décision a beaucoup d’avantages :
+•Par rapport à d’autres algorithmes, les arbres de décision nécessitent moins d’effort pour la
+préparation des données lors du pré-traitement. Un arbre de décision ne nécessite pas de
+normalisation des données.
+•Un arbre de décision ne nécessite pas non plus la mise à l’échelle des données.
+•Les valeurs manquantes dans les données n’affectent pas non plus de manière considérable le
+processus de construction de l’arbre de décision.
+•Un modèle d’arbres de décision est très intuitif et facile à expliquer aux équipes techniques
+ainsi qu’aux parties prenantes.
+2.4.3.4 Extreme Gradient Boosting (XGBOOST) :
+XGBoostestunalgorithmed’apprentissagesuperviséquisebasesurlaméthodedurenforcement
+du gradient, offrant une implémentation spécifique qui utilise des approximations plus précises
+pour trouver le meilleur modèle d’arbre de décision. Il tire profit de nombreuses optimisations
+astucieuses qui lui confèrent un succès exceptionnel, en particulier avec des données structurées [11].
+Contrairement à d’autres méthodes, XGBoost n’exige pas de connaissances a priori sur le système
+qui a généré les données; il se contente de l’ensemble des mesures de sortie du système. L’algorithme
+18
+--- Page 32 ---
+Chapitre 2. système de détection de fraud logiciel proposé
+est également caractérisé par une régularisation avancée (L1, L2), qui améliore la généralisation du
+modèle. Parmi les avantages supplémentaires de XGBoost, on trouve une convergence très rapide et
+la possibilité de paralléliser ou de distribuer le processus sur plusieurs clusters[8].
+2.4.3.5 K plus proches voisins (KNN) :
+KNNestunalgorithmed’apprentissageautomatiqueutilisépourlaclassificationetlarégression.
+Son fonctionnement est simple : lorsqu’il doit prédire la classe ou la valeur cible d’une nouvelle
+instance,ilrecherchelesKexemplesd’entraînementlesplusprochesdansl’espacedescaractéristiques,
+en utilisant une mesure de distance (généralement la distance euclidienne). Pour la classification, il
+déterminelaclassemajoritaireparmilesKvoisinsetattribuecetteclasseàlanouvelleinstance.Pour
+la régression, il prend la moyenne des valeurs cibles des K voisins et l’utilise comme prédiction[9].
+Figure 2.8 :K plus proches voisins (KNN).
+KNN est non-paramétrique et ne nécessite pas de phase d’apprentissage coûteuse, mais il
+peut être sensible à la dimensionnalité élevée des données et nécessite une normalisation appropriée
+des caractéristiques pour obtenir de bonnes performances.
+2.4.4 Sauvegarde du modèle
+L’entraînement des modèles de Machine Learning est souvent une tâche lourde et surtout
+extrêmement chrono-phage. Il s’agit donc d’un travail qui doit pouvoir être sérialisé quelque part
+19
+--- Page 33 ---
+Chapitre 2. système de détection de fraud logiciel proposé
+afin que les programmes utilisés n’aient plus à ré-effectuer cette longue opération. C’est ce que l’on
+appelle l’optimisation du modèle. Pour ce fait, nous avons crée notre modèle sur la base de données
+d’apprentissage nettoyée et pré-traitée. Par la suite nous avons sauvegardé le modèle comme étant
+une fonction à utiliser dans le déploiement.
+2.5 Déploiement de modèle
+Unefoisquelemodèleaétévalidé,ladernièreétapeconsisteàledéployerdansl’environnement
+de production. Pour ce faire, nous exportons le modèle qui sera intégré dans le backend de notre
+application web, développée en utilisant le framework Python-React. Cette intégration permettra
+à notre application de tirer parti du modèle entraîné pour effectuer des prédictions en temps réel,
+fournissant ainsi une fonctionnalité de prédiction aux utilisateurs de l’application web. Le processus
+de déploiement du modèle est composé de plusieurs étapes qui sont présentes dans la Figure 2.9.
+Figure 2.9 :Organigramme du déploiement de modèle.
+2.6 Conclusion
+Danscechapitre,nousavonsintroduitlesconceptsfondamentauxnécessairesàlaconstruction
+de notre solution et nous avons décrit en détail le processus de création du modèle de classification.
+Dans le prochain chapitre, nous examinerons en détail l’implémentation de ces modèles, analyserons
+les résultats obtenus afin de sélectionner le modèle le plus performant, et procéderons à la phase de
+déploiement de notre solution.
+20
+--- Page 34 ---
+Chapitre 3
+Réalisation de système de détection
+de fraud logiciel proposé
+--- Page 35 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+3.1 Introduction
+Dans le chapitre précédent, nous avons expliqué les principales notions utilisées dans notre
+solution proposée. Ensuite nous avons détaillé l’architecture du modèle. Dans ce chapitre nous
+détailleronslesdifférentesphasesdelaréalisationdenotresystèmeendiscutantlesrésultatsobtenus.
+Ce chapitre est constitué de cinq sections commençant par définir l’environnement de travail, puis
+les protocoles expérimentaux pour évaluer notre système de prédiction, ensuite la forme et la taille
+des données utilisées et nous clôturons par les résultats et les discussions.
+3.2 Environnement de travail
+Dans cette partie nous présentons l’environnement du travail matériel et logiciel.
+3.2.1 Environnement matériel
+Le développement de notre application est effectué sur un ordinateur « LENOVO Ideapad
+L340 » dont les caractéristiques sont détaillées dans le Tableau 3.1.
+Tableau 3.1 :Caractéristiques de l’ordinateur utilisé.
+Caractéristique Type
+Processeur Intel Core i5 7ème gen
+Mémoire vive 16 Go
+Système d’exploitation Windows 10
+3.2.2 Environnement logiciel
+Au niveau de cette partie, nous citons les outils et les langages utilisés dans le développement
+de notre solution :
+•Python : Python est un langage de programmation interprété, de haut niveau et à usage
+général. Est devenu l’un des langages de programmation les plus populaires en plus d’être le
+langage de programmation le plus utilisé pour les tâches de calcul scientifique notamment pour
+l’analyse et la visualisation de grands ensembles de données. Nous avons utilisé Python pour
+la création de notre générateur de modèles d’apprentissage automatique, ainsi que pour notre
+backend. [10].
+22
+--- Page 36 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+•Colab : Google Colab est un service cloud, offert par Google, basé sur Jupyter Notebook.
+Cette plateforme permet d’entraîner des modèles de Machine Learning directement dans le
+cloud. [11].
+•Sklearn : Scikit-Learn est une bibliothèque utile et robuste pour l’apprentissage automatique
+en Python. Il fournit une sélection d’outils pour l’apprentissage automatique et la modélisation
+statistique en présentant divers algorithmes de classification, de régression et de clustering, y
+compris Logistic Regression, SVM, XGBOOST, K-Means etc... . [12].
+•Pandas : Pandas est une bibliothèque écrite pour le langage de programmation Python
+permettant la manipulation et l’analyse des données. Elle propose en particulier des structures
+de données et des opérations de manipulation de tableaux numériques et de séries temporelles.
+[13].
+•Docker : Docker est une plate-forme logicielle qui vous permet de concevoir, tester et déployer
+des applications rapidement. Docker intègre les logiciels dans des unités normalisées appelées
+conteneurs, qui rassemblent tous les éléments nécessaires à leur fonctionnement, dont les
+bibliothèques, les outils système, le code et l’environnement d’exécution. Avec Docker, vous
+pouvezfacilementdéployeretdimensionnerdesapplicationsdansn’importequelenvironnement,
+avec l’assurance que votre code s’exécutera correctement. [14].
+•ZooKeeper : ZooKeeper est un service centralisé destiné à la gestion des informations de
+configuration,àladésignation,àlafournituredelasynchronisationdistribuéeetàlafourniture
+de services de groupe. Tous ces types de services sont utilisés sous une forme ou une autre par
+des applications distribuées. Chaque fois qu’ils sont mis en œuvre, il y a beaucoup de travail
+à fournir pour corriger les bugs et les conditions de concurrence inévitables. En raison de la
+difficulté de mise en œuvre de ces types de services, les applications ont tendance à les négliger
+initialement, ce qui les rend fragiles en cas de changement et difficiles à gérer. Même lorsque
+celaestfaitcorrectement,différentesimplémentationsdecesservicesentraînentunecomplexité
+de gestion lors du déploiement des applications[15].
+•KAFKA : Apache Kafka est une plateforme de streaming d’événements distribuée open source
+utiliséepardesmilliersd’entreprisespourlacréationdepipelinesdedonnéeshauteperformance,
+l’analyse en continu, l’intégration de données et les applications critiques pour l’activité[16].
+•ELK :ELK est une suite open source comprenant 3 composants principaux : Elasticsearch,
+Logstash et Kibana. Beats a ensuite été ajouté pour former la stack ELK. ELK permet
+23
+--- Page 37 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+l’indexation et l’analyse de données. Vous pourrez par exemple charger différents types de
+données, comme vos logs, et les visualiser sous forme de diagrammes personnalisés [17].
+•Postman : Postman est une plateforme API destinée à la création et à l’utilisation d’API.
+Postman simplifie chaque étape du cycle de vie des API et facilite la collaboration, vous
+permettant ainsi de créer des API de meilleure qualité de manière plus rapide[18].
+•MinIO : MinIO est un magasin d’objets hautes performances compatible S3. Il est conçu pour
+les charges de travail d’IA/ML, de lacs de données et de bases de données à grande échelle. Il
+est défini par logiciel et s’exécute sur n’importe quelle infrastructure cloud ou sur site[19].
+•VSCode : Visual Studio Code est un éditeur de code extensible développé par Microsoft pour
+Windows, Linux et macOS. Les fonctionnalités incluent la prise en charge du débogage, la mise
+en évidence de la syntaxe, la complétion intelligente du code, les snippets, la refactorisation
+du code et Git intégré[20].
+•MongoDB : MongoDB est un système de gestion de base de données orienté documents,
+répartissable sur un nombre quelconque d’ordinateurs et ne nécessitant pas de schéma prédéfini
+des données. Il est écrit en C++ [21].
+3.3 Les protocoles expérimentaux
+Pour calculer la performance de la classification d’un algorithme une comparaison est réalisée
+entre le vecteur d’étiquettes réelles des classes et le vecteur d’étiquettes prédites pour chaque
+ensemble de données testé. Pour faciliter la comparaison, nous considérons l’objet non Defective
+comme un échantillon positif et l’objet Defective comme un échantillon négatif. Par conséquent,
+quatre résultats sont possibles :
+1) Si une instance est positive et qu’elle est classée comme positive, elle est donc comptée comme
+une correcte positive (True Positive (TP)).
+2) Si elle est classée comme négative, elle est comptée comme une fausse négative (False negative,
+(FN)).
+3) Si une instance est négative et qu’elle est classée comme négative, elle est comptée comme une
+correcte négative (True negative (TN)).
+4) Si elle est classée comme positive, elle est considérée comme une fausse positive (False positive
+(FP)).
+24
+--- Page 38 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+3.3.1 La Matrice de confusion
+En machine learning, la matrice de confusion est un outil d’évaluation essentiel pour évaluer
+la performance des modèles de classification. Elle permet de comparer les prédictions faites par le
+modèle avec les valeurs réelles des classes pour différents ensembles de données.
+La matrice de confusion est généralement représentée sous forme d’un tableau 2x2 pour les
+problèmes de classification binaire. Figure 3.1 montre un exemple de matrice de confusion.
+Figure 3.1 :La matrice de Confusion.
+La matrice de confusion permet d’évaluer la capacité du modèle à classifier correctement les
+données en fournissant une vue détaillée des prédictions correctes et des erreurs de classification. À
+partir de la matrice de confusion, nous pouvons calculer différentes métriques de classification telles
+que la précision, le rappel, le F1-score et l’AUC-ROC, qui nous permettent de mieux comprendre la
+performance globale du modèle et de prendre des décisions éclairées concernant son ajustement ou
+son optimisation.
+•Accuracy: mesurelesnombresdesinstancesclasséescorrectementparrapportauéchantillons
+totales, dont son équation est la suivante :
+TP+TN
+FP+FN+TP+TN=TP+TN
+N(Eq. 3.1)
+OùNest le nombre totale des échantillons.
+•Précision : mesure les nombres des instances classées correctement positivement par rapport
+aux TP et FP, dont sa équation est :
+TP
+TP+FP(Eq. 3.2)
+25
+--- Page 39 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+•Rappel : Proportion d’éléments bien classés par rapport au nombre d’éléments de la classe à
+prédire.
+TP
+TP+FN(Eq. 3.3)
+•F-mesure : Mesure de compromis entre précision et rappel.
+2∗(Precision +Rappel )
+Precision +Rappel(Eq. 3.4)
+3.3.2 Les Hyperparamètres
+Leshyperparamètresdansledomainedel’apprentissageautomatiqueseréfèrentàdesparamètres
+ajustables qui exercent une influence sur le déroulement de l’apprentissage d’un modèle, mais qui
+ne sont pas appris directement à partir des données. Leur configuration est nécessaire avant le
+commencement de l’apprentissage et peut considérablement affecter à la fois les performances et la
+capacité de généralisation du modèle. La recherche d’hyperparamètres en apprentissage automatique
+peut être réalisée à l’aide de différentes techniques et approches. Parmi les méthodes utilisées pour
+effectuer la recherche d’hyperparamètres nous citons :
+Grid Search : Cette méthode consiste à spécifier une liste de valeurs possibles pour chaque
+hyperparamètre à régler. Le processus explore systématiquement toutes les combinaisons possibles
+de ces valeurs et évalue les performances du modèle pour chaque combinaison. La combinaison qui
+donne les meilleures performances est sélectionnée.
+3.4 Forme et taille de données existantes
+Toutes les expériences décrites dans cette partie ont été menées en utilisant les ensembles
+de données MDP de la NASA pour la prédiction des défauts logiciels. Ces ensembles de données
+portent les noms suivants : CM1, JM1, KC1, KC3, MC1, MC2, MW1, PC1, PC2, PC3, PC4 et PC5.
+Le nombre de catégories non défectueuses dans chaque ensemble de données est bien plus élevé que
+le nombre de catégories défectueuses, ce qui fait de la classe non défectueuse la classe majoritaire et
+de la classe défectueuse la classe minoritaire.
+Les informations pertinentes concernant l’ensemble de données expérimental sont présentées dans
+Le Tableau 3.2.
+26
+--- Page 40 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+Tableau 3.2 :Informations sur les données utilisées.
+Données Nombre de variable Defective (%)
+CM1 344 12,2
+JM1 9593 18,3
+KC1 2096 15,5
+KC3 200 18,0
+MC1 9277 0,7
+MC2 127 34,6
+MW1 264 10,2
+PC1 759 8,0
+PC2 1585 1,0
+PC3 1125 12,4
+PC4 1399 12,7
+PC5 17001 3,0
+L’ensemble de données est composé de 12 fichiers CSV, chacun contenant 40 variables et un
+nombre variable d’observations (lignes) comme indiqué dans le tableau précédent. Parmi les variables
+disponibles,noustrouvonsdesattributstelsque«CONDITION-COUNT»,«NUMBER-OF-LINES»,
+«CALL-PAIRS», «CYCLOMATIC-DENSITY», «EDGE-COUNT», «Defective», etc. Nous allons
+utiliser ces données pour construire un modèle de détection de fraud qui permettra de prédire les
+fraudes logiciels.
+Description des Features de la base de données :
+—LOC_BLANK : Nombre de lignes contenant uniquement des espaces ou restant en blanc.
+—BRANCH_COUNT : Nombre de branches dans le code.
+—CALL_PAIRS : Nombre de paires d’appels de fonctions.
+—LOC_CODE_AND_COMMENT : Nombre de lignes contenant à la fois du code et des commentaires.
+—LOC_COMMENTS : Nombre de lignes contenant des commentaires.
+—CONDITION_COUNT : Nombre de conditions dans le code.
+—CYCLOMATIC_COMPLEXITY : Une mesure de la complexité du code source.
+—CYCLOMATIC_DENSITY : Une mesure de la complexité relative du code.
+27
+--- Page 41 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+—DECISION_COUNT : Nombre de décisions dans le code.
+—DESIGN_COMPLEXITY : Complexité de conception du code.
+—DESIGN_DENSITY : Densité de conception du code.
+—EDGE_COUNT : Nombre d’arêtes dans le graphe de contrôle du programme.
+—ESSENTIAL_COMPLEXITY : Une mesure de la complexité minimale requise.
+—ESSENTIAL_DENSITY : Une mesure de la complexité minimale relative.
+—LOC_EXECUTABLE : Nombre de lignes de code exécutable.
+—PARAMETER_COUNT : Nombre de paramètres dans les fonctions.
+—GLOBAL_DATA_COMPLEXITY : Complexité des données globales.
+—GLOBAL_DATA_DENSITY : Densité des données globales.
+—HALSTEAD_CONTENT : Une mesure basée sur la théorie de la mesure de la complexité du logiciel
+de Halstead.
+—HALSTEAD_DIFFICULTY : Une mesure de la difficulté du logiciel.
+—HALSTEAD_EFFORT : Une mesure de l’effort requis pour écrire le logiciel.
+—HALSTEAD_ERROR_EST : Une estimation du nombre d’erreurs attendues dans le logiciel.
+—HALSTEAD_LENGTH : Une mesure de la longueur du logiciel.
+—HALSTEAD_LEVEL : Une mesure du niveau du logiciel.
+—HALSTEAD_PROG_TIME : Une estimation du temps nécessaire pour programmer le logiciel.
+—HALSTEAD_VOLUME : Une mesure du volume du logiciel.
+—MAINTENANCE_SEVERITY : Une mesure de la gravité des problèmes de maintenance.
+—MODIFIED_CONDITION_COUNT : Nombre de conditions modifiées dans le code.
+—MULTIPLE_CONDITION_COUNT : Nombre de conditions multiples dans le code.
+—NODE_COUNT : Nombre de nœuds dans le graphe de contrôle du programme.
+—NORMALIZED_CYCLOMATIC_COMPLEXITY : Complexité cyclomatique normalisée.
+—NUM_OPERANDS : Nombre d’opérandes dans le code.
+—NUM_OPERATORS : Nombre d’opérateurs dans le code.
+—NUM_UNIQUE_OPERANDS : Nombre d’opérandes uniques dans le code.
+—NUM_UNIQUE_OPERATORS : Nombre d’opérateurs uniques dans le code.
+28
+--- Page 42 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+—NUMBER_OF_LINES : Nombre total de lignes dans le code.
+—PERCENT_COMMENTS : Pourcentage de lignes contenant des commentaires par rapport au total
+des lignes.
+—LOC_TOTAL : Nombre total de lignes de code, y compris les commentaires.
+—Defective : Variable binaire indiquant si une entrée est défectueuse (1) ou non (0).
+Nousutiliseronsensuitelafonction.info(Python)pourobtenirdesinformationssurl’ensemble
+de données comme nous montre la figure 3.2.
+Figure 3.2 :Informations sur la base.
+3.5 Analyse exploratoire des données
+Dans cette partie, nous avons essayé de comprendre notre base de données. Généralement,
+nous utiliserons la visualisation pour présenter des informations utiles sur la base de données. Nous
+29
+--- Page 43 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+prenons l’exemple du fichier "PC5.csv" et nous appliquons la méthode describe() qui affiche un
+résumé des attributs, comme le montre la Figure 3.3.
+Figure 3.3 :Résumé statistique par la fonction « Describe ».
+à partir de figure 3.3, Nous remarquons que les moyennes et les écarts-types sont similaires
+d’une variable à une autre. Cela veut dire que les données sont dans la même échelle. Par conséquent,
+il n’est pas nécessaire de les normaliser avant de les modéliser.
+Le graphique suivant illustre la distribution de l’attribut "Defective". Cet attribut indique si
+un logiciel est défectueux ou non.
+Figure 3.4 :Distribution de la variable cible (Defective)
+Selon la Figure 3.4, ces résultats révèlent qu’il existe un déséquilibre de classes très significatif
+danslesdonnées.Eneffet,seulementenviron3%deslogicielssont«Defective»contre97%delogiciels
+«Non Defective».
+Dans le contexte de la détection de fraude logiciel, il est fréquent de constater un déséquilibre
+marqué entre les classes, où la majorité des cas sont associés à des logiciels légitimes, tandis qu’une
+minorité correspond à des cas de fraud. Cette disparité, bien qu’attendue, présente un défi significatif
+lorsqu’il s’agit d’appliquer des algorithmes d’apprentissage automatique à la détection de fraud. Au
+cours de la phase de classification pour la modélisation, il sera nécessaire de résoudre ce problème
+de déséquilibre afin d’obtenir des résultats précis et fiables.
+30
+--- Page 44 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+3.6 Résultats et discussions
+Dans cette section, nous présentons les résultats de différentes étapes réalisées dans notre
+projet.
+3.6.1 Préparation de la base de données
+Cette sous section explique les différentes étapes utilisées pour préparer la base de données
+d’apprentissage.
+3.6.1.1 Échantillonnage de données
+Dansnotreprocessusd’explorationdesdonnées,nousavonsrencontréunedonnéesdéséquilibrées.
+Le déséquilibre des données peut poser des défis lors de la création de modèles d’apprentissage
+automatique, car les algorithmes ont tendance à être biaisés vers la classe majoritaire, ce qui peut
+entraîner de mauvaises performances de prédiction pour la classe minoritaire. Le subsampling est
+une méthode permettant de compenser un phénomène de déséquilibre au sein d’une base de données
+multi-classes. Elle permet de créer une base de données équitablement répartie entre les labels,
+normalisant ainsi la prise en compte de toutes les classes dans la phase d’apprentissage. Les deux
+méthodes de subsampling testées sont l’undersampling et l’oversampling.
+Oversampling Uneméthoded’oversamplingcomplètelesclasseslesmoinsreprésentéesenrenforçant
+leurseffectifspardescopiesd’individusprésentsdanscesclasses,jusqu’àatteindreunebaseéquilibrée.
+Undersampling Une méthode d’undersampling écarte aléatoirement des individus de la base parmi
+les classes les plus représentées, jusqu’à ce que chaque classe ait le même nombre d’individus que la
+classe initialement la moins représentée.
+Figure 3.5 :Principes des méthodes de subsampling.
+31
+--- Page 45 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+Il est à noter que l’objectif de cette mesure n’est pas d’équilibrer la base de test : celle-ci doit
+toujours être répartie telle qu’elle serait observée dans un cas réel.
+Après une analyse détaillée des différentes stratégies pour résoudre le problème des données
+déséquilibrées, nous avons opté pour la méthode de sur-échantillonnage "Oversampling". Cette
+décisiondécouledeplusieursconsidérationsessentielles.Premièrement,laméthodedesur-échantillonnage
+nous permet de tirer parti de la vaste quantité de données disponibles. En générant des instances
+synthétiques de la classe minoritaire, nous avons cherché à équilibrer les proportions entre les classes
+tout en exploitant pleinement l’ensemble de données. Cette approche est cruciale pour favoriser
+l’apprentissage robuste des modèles, en évitant que notre modèle ne soit biaisé en faveur de la classe
+majoritaire.
+Deuxièmement, l’aspect de la préservation des données est également un élément central de ma
+décision.Lesur-échantillonnagenouspermetd’éviterlasuppressiond’instancesdelaclassemajoritaire,
+garantissant ainsi que chaque observation contribue de manière significative à la compréhension
+générale des données. En choisissant le sur-échantillonnage, nous nous assurons de capitaliser sur
+l’abondancedesdonnéestoutenévitantlaperted’informationscrucialesquipourraitsurveniravecle
+sous échantillonnage. Dans l’ensemble, cette stratégie est conçue pour offrir une approche équilibrée
+et complète pour traiter les données déséquilibrées et garantir des résultats de modélisation plus
+précis et généralisables. L’oversampling sera appliqué sur données d’entraînement à la variable cible
+’Defective’. comme illustré dans la Figure3.6
+Figure 3.6 :Sur-échantillonnage.
+32
+--- Page 46 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+3.6.1.2 Préparations des données pour la phase de modélisation
+Encodage : L’encodage en apprentissage automatique (ML) fait référence au processus
+de transformation de données catégorielles (ou qualitatives) en une forme numérique qui peut
+être comprise par les algorithmes d’apprentissage automatique. Les algorithmes de ML travaillent
+généralement avec des données numériques, il est donc essentiel de convertir les caractéristiques
+catégorielles en valeurs numériques afin que les modèles puissent les utiliser pour la prédiction
+ou la classification. Il existe plusieurs méthodes courantes pour réaliser l’encodage des données
+catégorielles. Nous avons choisi d’utiliser la méthode LabelEncoder() car elle permet un encodage
+simple des valeurs catégoriques sans biaiser l’information des données par une relation d’ordinalité
+inexistante.
+L’encodage sera appliqué au champ ’Defective’, comme illustré dans les Figures 3.7 et 3.8.
+Figure 3.7 :Variable ‘Defective’ avant Encodage.
+Figure 3.8 :Variable ‘Defective’ après Encodage.
+La Figure 3.8 montre la modification de variable qualitative en quantitative.
+33
+--- Page 47 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+Les données nous ont été fournies sous forme de douze fichiers au format CSV, chacun présentant une
+taille différente. Après une analyse attentive, nous avons choisi de travailler avec un sous-ensemble
+de cinq fichiers en prenant en compte plusieurs critères de sélection. Notre choix s’est basé sur la
+taille des fichiers, nous avons opté pour deux fichiers de grande taille, deux fichiers de taille moyenne
+et un fichier de petite taille. Cette diversité dans la taille des fichiers visait à représenter différentes
+échelles de complexité et de volume de données, ce qui nous permettrait d’évaluer la performance
+du projet dans des conditions variées. Ensuite, nous avons appliqué la même méthodologie de
+test et d’évaluation à chacun des cinq fichiers, en utilisant des techniques appropriées à chaque
+scénario. Notre objectif était d’évaluer les résultats obtenus pour chaque fichier et de comparer
+les performances respectives. Cette évaluation comparative nous a permis d’identifier le fichier qui
+présente le meilleur équilibre entre taille de données et qualité des résultats obtenus. Le choix du
+fichier à privilégier était fondamental pour orienter la suite de notre travail, en nous concentrant
+sur les données qui maximiseraient l’efficacité du projet. Cette approche méthodique de sélection a
+permisdegarantirquelasuiteduprojetsedéroulesurunebasesolideetadaptéeauxcaractéristiques
+spécifiques des données.
+Le tableau ci-dessous illustre la sélection des fichiers que nous avons effectuée. Le Tableau 3.3.
+Tableau 3.3 :Informations sur les données utilisées.
+Données Nombre de variable Pourcentage de Fraud (%)
+CM1 344 12,2
+JM1 9593 18,3
+KC1 2096 15,5
+PC4 1399 12,7
+PC5 17001 3,0
+3.6.2 Classification et résultats
+Après les étapes de préparation ainsi que le prétraitement, les données sont bien prêtes
+pour la modélisation. Dans cette partie, nous expliquons les résultats du système de prédiction de
+détection de fraud logiciel et l’évaluation des modèles en termes de performance selon les protocoles
+expérimentaux utilisés.
+34
+--- Page 48 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+3.6.2.1 Evaluation des modèles
+Cette étape consiste à diviser les données en 2/3 pour la phase d’apprentissage (train)
+et 1/3 pour la phase de test. Après avoir effectué cette division, nous appliquerons la technique
+d’oversampling sur les données d’entraînement pour équilibrer les classes. Une fois l’oversampling
+effectué, nous passerons à l’application des algorithmes de Machine Learning, enfin nous calculerons
+les performances de chaque modèle. Ces étapes sont résumées dans la Figure 3.9.
+Figure 3.9 :Les étapes de la modélisation.
+Danslaprochaineétape,nousappliqueronslesmêmesalgorithmed’apprentissageautomatique
+aux cinq fichiers CSV pour évaluer leur résultats. Comme nous avons mentionné précédemment pour
+l’évaluation du modèle de détection de fraud logiciel , nous avons utilisé comme métriques l’accuracy,
+précision, recall et roc-AUC.
+•PC5
+Le Tableau 3.4 et la Figure 3.10 résument la comparaison des résultats des algorithmes utilisés
+sur la base de données PC5.
+Tableau 3.4 :Résultats de Performance du Système Entraîné sur les Données PC5
+index Log_Reg Decision_Tree SVM-OneClass KNN XGBoost Random_Forest
+Accuracy 73,68 % 83,33 % 85,96 % 81,58 % 90,35 % 88,60 %
+Precision 22,58 % 20,00 % 33,33 % 16,67 % 100 % 50,00 %
+Recall 53,85 % 15,38 % 23,08 % 15,38 % 15,38 % 07,69 %
+roc_auc 65,04 % 53,73 % 58,57 % 52,74 % 57,69 % 53,35 %
+35
+--- Page 49 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+Figure 3.10 :Courbe de Comparaison des Performances sur les Données PC5.
+En se basant sur les informations présentées dans Le Tableau 3.4 et la Figure 3.10, nous
+pouvons conclure que XGBoost présente la plus haute précision parmi les modèles évalués.
+•JM1Le Tableau 3.5 et la Figure 3.11 résument la comparaison des résultats des algorithmes
+utilisés pour la base de données JM1.
+Tableau 3.5 :Résultats de Performance du Système Entraîné sur les Données JM1.
+index Log_Reg Decision_Tree SVM-OneClass KNN XGBoost Random_Forest
+Accuracy 86,67 % 96,43 % 79,85 % 92,67 % 96,62 % 96,43 %
+Precision 57,52 % 90,26 % 18,54 % 77,04 % 91,44 % 89,96 %
+Recall 85,27 % 88,77 % 05,16 % 81,58 % 88,58 % 89,13 %
+roc_auc 86,11 % 93,39 % 50,23 % 88,28 % 93,43 % 93,54 %
+Figure 3.11 :Courbe de Comparaison des Performances sur les Données JM1.
+36
+--- Page 50 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+Selon Le Tableau 3.5 et la Figure 3.11, nous pouvons observé que XGBoost, Decision Tree
+et Random Forest se démarquent comme les trois meilleurs algorithmes en termes d’accuracy, de
+précision, de recall et de roc-AUC. Parmi eux, XGBoost se distingue comme étant le meilleur.
+•CM1Le Tableau 3.7 et la Figure 3.12 résument la comparaison des résultats des algorithmes
+utilisés sur la base de données CM1.
+Tableau 3.6 :Résultats de Performance du Système Entraîné sur les Données CM1.
+index Log_Reg Decision_Tree SVM-OneClass KNN XGBoost Random_Forest
+Accuracy 73,68 % 83,33 % 85,96 % 81,58 % 90,35 % 88,60 %
+Precision 22,58 % 20,00 % 33,33 % 16,67 % 100 % 50,00 %
+Recall 53,85 % 15,38 % 23,08 % 15,38 % 15,38 % 07,69 %
+roc_auc 65,04 % 53,73 % 58,57 % 52,74 % 057,69 % 53,35 %
+Figure 3.12 :Courbe de Comparaison des Performances sur les Données CM1.
+En examinant les données fournies dans Le Tableau 3.7 et la Figure 3.12 , il est possible de
+déduire que parmi les modèles évalués, XGBoost affiche l’accuracy la plus élevée.
+•PC4Le Tableau 3.7 et la Figure 3.13 résument la comparaison des résultats des algorithmes
+utilisés sur la base de données PC4.
+37
+--- Page 51 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+Tableau 3.7 :Résultats de Performance du Système Entraîné sur les Données MC1.
+index Log_Reg Decision_Tree SVM-OneClass KNN XGBoost Random_Forest
+Accuracy 85,06 % 95,02 % 82,90 % 86,58 % 96,54 % 95,45 %
+Precision 43,64 % 74,24 % 00,00 % 43,40 % 80,00 % 76,56 %
+Recall 87,27 % 89,09 % 00,00 % 41,82 % 94,55 % 89,09 %
+roc_auc 86,02 % 92,46 % 47,05 % 67,22 % 95,68 % 92,70 %
+Figure 3.13 :Courbe de Comparaison des Performances sur les Données KC1
+DecisionTree,XGBoostetRandomForestaffichenttousdesvaleursaccurancyconsidérablement
+élevées, cependant, XGBoost demeure le leader en termes d’accurancy.
+•KC1Le Tableau 3.9 et la Figure 3.14 résument la comparaison des résultats des algorithmes
+utilisés sur la base de données PC4.
+Tableau 3.8 :Résultats de Performance du Système Entraîné sur les Données KC1.
+index Log_Reg Decision_Tree SVM-OneClass KNN XGBoost Random_Forest
+Accuracy 68,21 % 81,21 % 85,12 % 80,49 % 86,99 % 85,69 %
+Precision 27,34 % 39,16 % 41,67 % 34,75 % 56,52 % 50,00 %
+Recall 73,74 % 56,57 % 10,10 % 41,41 % 39,39 % 42,42 %
+roc_auc 70,51 % 70,95 % 53,87 % 64,21 % 67,17 % 67,67 %
+38
+--- Page 52 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+Figure 3.14 :Courbe de Comparaison des Performances sur les Données KC1.
+Selon ces résultats, il est clair que parmi les cinq algorithmes appliqués à nos données,
+XGBoost présente la valeur la plus élevée en termes d’accuracy et de précision.
+Lorsque nous avons utilisé les algorithmes : XGBoost, Decision Tree, KNN, Random Forest
+et SVM OneClass pour la détection de fraud logiciel sur les cinq fichiers de données différents, il
+est devenu évident que XGBoost offrait les performances les plus élevées de manière constante.
+En effet, XGBoost est réputé pour sa capacité à gérer efficacement des ensembles de données
+complexes et déséquilibrés, ce qui est souvent le cas dans la détection de fraude logiciel. Son
+utilisation de l’agrégation d’arbres de décision et de techniques de régularisation permet d’obtenir
+des prédictions précises et robustes. De plus, XGBoost offre une grande flexibilité pour l’ajustement
+des hyperparamètres, ce qui nous a permis de l’adapter efficacement à nos besoins spécifiques. Par
+conséquent, en se basant sur ces principes de fonctionnement, XGBoost s’est avéré être le choix
+optimal pour nos données dans l’ensemble des cinq fichiers de données, fournissant des résultats de
+détection de fraud logiciel exceptionnels.
+Le Tableau 3.9 illustre les résultats de XGBOOST obtenus par les cinq fichiers de données
+mentionnés précédemment (PC5, JM1, CM1, PC4, KC1).
+Tableau 3.9 :Résultats de Performance du Système avec XGBOOST.
+Algorithme CM1 JM1 KC1 PC4 PC5
+Accuracy 90,35 % 92,67 % 86,99 % 96,54 % 90,35 %
+Precision 100 % 91,44 % 56,52 % 80,00 % 100 %
+Recall 15,38 % 88,58 % 39,39 % 94,55 % 15,38 %
+roc_auc 57,69 % 93,43 % 67,17 % 95,68 % 57,69 %
+39
+--- Page 53 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+Nous avons remarqué que XGBOOST a montré de solides performances avec l’ensemble des
+données que nous avons utilisées, mais il s’est particulièrement démarqué avec les données du PC4,
+produisantlesrésultatslesplussatisfaisants.C’estpourquoinousavonsdécidéd’adopterXGBOOST
+commemodèlepourladétectiondefraudlogicieldansl’étapesuivantededéploiement.Cettedécision
+repose sur plusieurs avantages clés de XGBOOST qui en font la solution optimale pour notre cas
+spécifique.
+3.6.3 Déploiement
+Dans cette étape, nous présenterons les étapes nécessaires pour le déploiement.
+3.6.3.1 Architecture Globale
+Le projet de détection de fraud logiciel est une application de pointe conçue pour analyser les
+métriques de code et identifier les cas de fraude au sein des logiciels. En utilisant des modèles avancés
+d’apprentissage automatique, ce système offre une solution robuste. En combinant la puissance de
+ReactetdePythondanssescomposantsfrontendetbackend,leprojetoffreuneexpérienceutilisateur
+fluide.
+La figure 3.15 au niveau de la page suivante illustre ce processus de déploiement :
+40
+--- Page 54 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+Figure 3.15 :Architecture Globale de déploiement.
+3.6.3.2 Aperçu de l’architecture
+L’architectureduprojetestsoigneusementplanifiéepourgarantirlascalabilité,lesperformances
+etletraitemententempsréel.Ellecomprenddiverscomposantstravaillantenharmoniepourdétecter
+la fraude logicielle, stocker les données historiques et visualiser les résultats en temps réel. Voici un
+aperçu des principaux éléments architecturaux :
+—Frontend (React) : L’utilisateur interagit avec le système via une application web conviviale
+basée sur React. Ce composant frontend permet aux utilisateurs de télécharger des fichiers
+CSV contenant des métriques pour analyse.
+—Backend (Python) : Le backend se base sur Python gère les demandes des utilisateurs, Il
+établit une connexion WebSocket entre l’utilisateur et KAFKA pour fournir un retour de
+résultat en temps réel.
+—Minio Bucket : Les fichiers CSV téléchargés par les utilisateurs sont directement stockés
+41
+--- Page 55 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+dans un Minio Bucket, garantissant un stockage sécurisé et efficace des données.
+—Kafka : Kafka joue un rôle clé dans le système en facilitant la communication basée sur des
+événements entre différents modules. Il gère des événements tels que les téléchargements de
+fichiers et le transfert de données de métriques.
+—ModuledeGénérationdeMétriques: Suiteàlaréceptiond’unévénementdetéléchargement
+par Kafka, ce module parcourt méthodiquement le fichier CSV téléchargé, le traitant ligne par
+ligne, et transmet les métriques spécifiques à Kafka pour une étape ultérieure de traitement.
+—Module de prédiction ML : Responsable de la détection de fraude logiciel, ce module
+reçoit les données de Kafka, applique des modèles d’apprentissage automatique pour prédire
+la fraude, puis renvoie les résultats à Kafka.
+—Logstash : Responsable de l’agrégation des résultats en provenance de Kafka, ce composant a
+pourmissiondelesacheminerversdeuxdestinationsdistinctes:Elasticsearch,pourl’indexation
+des données pour futur analyse et BI, et MongoDB, pour le stockage et l’historique.
+—Elasticsearch : Elasticsearch stocke les résultats dans un format optimisé pour une recherche
+et une évolutivité efficaces, ce qui simplifie la récupération et la visualisation des données avec
+Kibana.
+—MongoDB : MongoDB il stocke les données historiques et les résultats, assurant ainsi la
+solidité de sa capacité de stockage backend.
+—Kibana : Kibana est déployé pour la visualisation des données, permettant aux utilisateurs
+de générer des tableaux de bord informatifs et d’extraire des informations de valeur à partir
+des données stockées dans Elasticsearch.
+3.6.3.3 Processus de travail :
+Le processus de travail du projet de détection de fraude logiciel se résume comme suit :
+—Téléchargement de fichiers CSV par l’utilisateur : Les utilisateurs téléchargent des
+fichiers CSV via l’application web.
+—Stockage du fichier dans le bucket MinIO : Le fichier CSV téléchargé est immédiatement
+stocké dans le compartiment MinIO , ce qui déclenche un événement de téléchargement.
+—Gestion d’événements Kafka : Kafka assure la prise en charge de la gestion de l’événement
+de téléchargement et l’achemine vers le module de génération de métriques.
+42
+--- Page 56 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+—Génération de métriques : Le module de génération de métriques lit le fichier CSV, extrait
+les métriques, puis les transmet à Kafka sous forme d’événements distincts.
+—Prédiction par apprentissage automatique : Le module de prédiction par apprentissage
+automatique reçoit les données de Kafka, applique des modèles d’apprentissage automatique
+pour prédire la fraude, et renvoie les résultats à Kafka.
+—Traitement des résultats : Kafka transmet ensuite les résultats à Logstash.
+—Logstash Data Distribution : Logstash distribue les résultats à la fois à Elasticsearch et à
+MongoDB pour le stockage et l’indexation.
+—Real-time Feedback : Le composant WebSocket du backend récupère les résultats de Kafka
+et les diffuse en temps réel aux utilisateurs finaux via l’application web.
+3.6.3.4 Interface Web
+Notreinterfacejoueunrôlecentraldansnotresystèmededétectiondefraude.Sonfonctionnement
+est efficacement conçu, offrant aux utilisateurs un ensemble de fonctionnalités essentielles.
+Figure 3.16 :Interface principale.
+Tout d’abord, l’interface web permet aux utilisateurs de télécharger facilement des fichiers
+de données qu’ils souhaitent soumettre pour évaluation.
+43
+--- Page 57 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+Figure 3.17 :Interface de téléchargement.
+Ensuite, l’interface fournit des résultats de détection de fraud en temps réel. Cela signifie que
+dès que les fichiers sont téléchargés et analysés, les utilisateurs peuvent consulter immédiatement les
+résultats.
+Figure 3.18 :Résultats en temps réel.
+De plus, l’interface web conserve un historique de la liste des projets déjà exécutés. Cela
+permet aux utilisateurs de suivre l’évolution de leurs analyses précédentes, de revoir les résultats
+et de comparer les performances de différents projets au fil du temps. Cette fonctionnalité facilite
+également la gestion de multiples projets et assure une traçabilité précise des opérations passées.
+44
+--- Page 58 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+Figure 3.19 :Historique des listes de projet.
+En plus de cela, pour simplifier davantage la visualisation des résultats, nous avons mis en
+place un tableau de bord basé sur Kibana. Cela signifie que les utilisateurs peuvent accéder à un
+tableau de bord interactif et en temps réel qui affiche visuellement les résultats de détection de
+fraude. Cette intégration de Kibana dans notre interface facilite la compréhension et la réaction
+rapides aux informations importantes.
+Figure 3.20 :Tableau de bord Kibana
+45
+--- Page 59 ---
+Chapitre 3. Réalisation de système de détection de fraud logiciel proposé
+3.7 Conclusion
+Danscechapitre,nousavonsdétaillélabasededonnéesutiliséeetl’environnementmatérielet
+logiciel.Ainsi,nousavonsmontrénosréalisationspourlesétapesdelapréparation,lepré-traitement,
+les résultats des algorithmes utilisés ainsi que notre choix de XGBOOST qui est le plus adéquat pour
+notre solution selon l’accuracy et la précision et nous avons finis par le déploiement que nous avons
+réalisés.
+46
+--- Page 60 ---
+Conclusion générale
+Notreprojetdefind’étudeauseindel’entrepriseCOMELITvisaitàdévelopperunsystèmede
+détectiondefraudlogicielperformant.Aprèsavoirsélectionnéjudicieusementcinqfichiersspécifiques
+pouruneanalyseapprofondie,nousavonsmisenplaceunsystèmecomplet.Ilcomprenduneinterface
+conviviale, un processus d’entraînement de modèles d’apprentissage automatique, et la techniques
+de sur-échantillonnage Oversampling pour résoudre les problèmes de déséquilibre des données.
+L’utilisation de l’algorithme XGBoost a constitué un point fort de notre projet, démontrant
+des performances exceptionnelles sur la base de données PC4. De plus, notre architecture, assure
+une expérience utilisateur fluide et une scalabilité optimale.
+EndéployantnotresystèmedansdesconteneursDockeravecELK,Kafka,MongoDBetMinio
+Bucket, nous avons créé une solution complète et flexible pour la détection de fraud logiciel. Cette
+architecture garantit des performances élevées et une adaptabilité aux futures fonctionnalités.
+Notre projet ne se limite pas à la détection de fraude, il offre également un potentiel continu
+d’innovation et de croissance.
+En conclusion, nous avons réussi à créer un système complet de détection de fraud logiciel qui répond
+aux besoins actuels et ouvre la voie à de futures améliorations.
+47
+--- Page 61 ---
+Références
+[1]Comelit. [Accès le 20-Mai-2023]. url:https://comelitgroup.com/fr-fr/a-propos-de-
+nous/a-propos-de-nous/ .
+[2]CRISP-DM . [Accès le 25-Mai-2023]. url:https : / / www . sv - europe . com / crisp - dm -
+methodology/ .
+[3] Apprentissage automatique . [Accès le 19-Juin-2023]. url:https : / / www . ionos . fr /
+digitalguide/web-marketing/analyse-web/quest-ce-que-lapprentissage-automatique/ .
+[4] Apprentissage supervisé . [Accès le 19-Juin-2023]. url:https://le-datascientist.fr/
+apprentissage-supervise-vs-non-supervise .
+[5] Régression logisqtique . [Accès le 18-Juin-2023]. url:https://www.ibm.com/fr- fr/
+topics/logistic-regression .
+[6]SVM. [Accès le 18-Juin-2023]. url:https://towardsdatascience.com/support-vector-
+machine-introduction-to-machine-learning-algorithms-934a444fca47 .
+[7] L’arbre de décision . [Accès le 22-Juin-2023]. url:https://cedric.cnam.fr/vertigo/
+cours/ml2/coursArbresDecision.html .
+[8]XGBoost . [Accès le 22-Juin-2023]. url:https://www.nvidia.com/en-us/glossary/data-
+science/xgboost/ .
+[9]KNN. [Accès le 20-Juillet-2023]. url:https://www.kdnuggets.com/2019/07/classifying-
+heart-disease-using-k-nearest-neighbors.html .
+[10] Python . [Accès le 10-Juin-2023]. url:https://datascientest.com/python-tout-savoir .
+[11] GoogleColab . [Accès le 28-Juillet-2023]. url:https://colab.google/ .
+[12] SKLearn . [Accès le 18-août-2023]. url:https://www.data-transitionnumerique.com/
+scikit-learn-python/ .
+[13] Pandas.url:https://datascientest.com/pandas-python-data-science .
+[14] Docker . [Accès le 1-août-2023]. url:https://aws.amazon.com/fr/docker/ .
+[15] ZooKeeper . [Accès le 1-août-2023]. url:https://zookeeper.apache.org/ .
+[16] KAFKA . [Accès le 4-août-2023]. url:https://kafka.apache.org/ .
+48
+--- Page 62 ---
+Références
+[17] ELK. [Accès le 4-août-2023]. url:https://www.elastic.co/fr/elastic-stack .
+[18] Postman . [Accès le 7-août-2023]. url:https://www.postman.com/ .
+[19] MinIO. [Accès le 10-août-2023]. url:https://min.io/ .
+[20] VSCode . [Accès le 10-août-2023]. url:https://code.visualstudio.com/ .
+[21] MongoDB . [Accès le 10-août-2023]. url:https://www.mongodb.com/fr-fr .
+49

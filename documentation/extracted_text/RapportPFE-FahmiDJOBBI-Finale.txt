@@ -1,0 +1,2521 @@
+
+--- Page 1 ---
+…  
+REPUBLIQUE  TUNISIENNE  
+Ministère  de l’Enseignement  Supérieur  
+et de la Recherche  Scientifique  
+ 
+ÉCOLE SUPERIEURE PRIVÉE  
+DE TECHNOLOGIES  & INGENIERIE  
+ 
+ 
+ 
+ 
+Cycle  de Formation  des Ingénieurs  en Informatique  
+ 
+ 
+Rapport  de Projet  de Fin d’Études  
+Conception  et réalisation  d’une  application  web de 
+recommandation intelligente de contenu  pour le 
+réseau socia l Pepolls  
+ 
+Elaboré  Par 
+DJOBBI Fahmi  
+ 
+ 
+ 
+Encadré Par  
+Mme.  TBARKI  Khaoula  
+M. BEN RHOUMA Ami ne 
+ 
+En collaboration  avec 
+ 
+ 
+ 
+ 
+               
+ 
+ 
+Année  Universitaire  : 2022/2023 
+
+--- Page 2 ---
+ 
+--- Page 3 ---
+Encadrantprofessionnel, M.BENRHOUMAAmine
+Signatureetcachet
+Encadrantacadémique, Mme.TBARKIKhaoula
+Signature
+--- Page 4 ---
+DÉDICACE
+À ma mère Fadhila ,rayonnante lumière qui a embrasé mon existence de sa flamme,
+infusantespoirdanslesméandresdemonâme.Àchaquemomentd’abattement,laclartédeta
+présence,chèremaman,réanimemoncœuravecardeur.
+Àmonpère Jalel,pilierinébranlablequim’aémerveilléparsessacrifices,guidequim’a
+enseignél’artdevivreenhommevéritable.Tuesmonmodèleinégalé,sourceconstantedefierté.
+À mes chers frères et sœurs ,vous qui êtes mon soutien infaillible, colonnes solides
+quinefléchissentpoint.Parvotreprésence,madéterminationsefortifieetmavolontés’enracine
+avecpuissance.
+ÀLayanetJoud,douxéclatsderire,àvousquej’aimesansréserve.Votresourireirradie
+enmoiuneénergierenouvelée,etvotreoptimismenourritmonêtre.
+ÀHakim,Pourl’âmegénéreusequiatoujoursétéàmescôtés,commeuneboussoledans
+mesmomentsd’égarement.Plusqu’unfrère,tuasétéunpharedanslatempête.
+Àmesamisetmafamille ,gardiensbienveillantsendépitdelanoirceurdumonde,
+témoinsdesincéritéfaceauxépreuvesdelavie.Vousquenousavonsaimésavecuneprofonde
+authenticité,etquidemeurezfidèlesànosliensindéfectibles.
+Àcellequiunjourmemurmura: ’Jecroisentoi,necessejamaisderêver’ ,tes
+parolesrestentgravéesàjamais,intemporellesetineffaçables.
+Queceprojetsoitdédiéàchacundevous,unisdansunesymbioseéternelle.
+FahmiDJOBBI
+iv
+--- Page 5 ---
+REMERCIEMENT
+Tout d’abord, nous tenons à exprimer notre profonde gratitude envers Allahpour nous
+avoiraccordélaforceetladéterminationnécessairespourmeneràbiencetravail.
+Avantdeprésenternotretravail,noussouhaitonsexprimernotresincèrereconnaissanceen-
+verstouteslespersonnesquiontcontribuéàlaréalisationdeceprojet.
+Enparticulier,noustenonsàremercierchaleureusement Monsieur AmineBnRhouma ,
+notre encadrant professionnel, pour sa disponibilité, ses encouragements et sa patience tout
+au long de notre stage. Sa précieuse expertise et ses conseils avisés ont grandement contribué
+àl’aboutissementdeceprojet.
+Noustenonségalementàexprimernotreprofondegratitudeenvers Madame Khaoula
+Tbarki,notreencadranteacadémique,poursesconseilséclairés,sondévouementetsonsou-
+tientout aulong dela réalisationdenotre projetainsi quedansla rédactionde cerapport de
+find’études.
+Nos remerciements vont également à toute l’équipe de Pepolls, notamment à Monsieur
+JihedRahmouni etMadame JihenRahmouni ,pourleuraccueilchaleureuxetleurs
+encouragementstoutaulongdenotrecollaboration.
+Nous exprimons également notre reconnaissance envers Monsieur Ahmed Khelifi
+poursonaideprécieuseetsonsoutienindéfectiblequiontjouéunrôleessentieldansnotreac-
+quisitiond’uneexpérienceprofessionnelleenrichissante.
+Enfin, nous souhaitons exprimer notre gratitude envers tous nos professeurs académiques
+pourleurseffortsinlassablestoutaulongdenotreparcoursd’étudesàl’Université Tek-up.
+Nousespéronsqueceprojetseraàlahauteurdevosattentes.
+v
+--- Page 6 ---
+Résumé
+Dans le cadre de notre projet de fin d’études, réalisé en vue de l’obtention du diplôme
+nationald’ingénieur,nousavonscollaboréavecl’entreprise«Pepolls»pourdévelopperune
+applicationwebderecommandationdecontenuintelligentpourleurréseausocial.Notreob-
+jectifétaitdefournirauxutilisateursdessuggestionspertinentesensebasantsurleursinter-
+actions passées avec la plateforme. Pour cela, nous avons adopté une approche centrée sur
+l’utilisationdemodèlesavancésdetraitementdulangagenaturel(NLP).Enutilisantlestech-
+nologiesFlasketReactJS,nousavonscrééuneplateformedemédiassociauxquinousaper-
+misdedéployercesmodèlesdemanièreefficaceetoptimisée.
+Mots clés : Traitement du Langage Naturel, ReactJS, MongoDB, Recommandation, Deep
+Learning,IntelligenceArtificielle,RéseauSocial.
+vi
+--- Page 7 ---
+Abstract
+Aspartofourfinalyearproject,conductedtoobtainthenationalengineeringdegree,we
+collaboratedwith«Pepolls»companytodevelopanintelligentcontentrecommendationweb
+applicationfortheirsocialnetwork.Ourobjectivewastoprovideuserswithrelevantsugges-
+tions based on their past interactions with the platform. To achieve this, we adopted an ap-
+proach centered around the utilization of advanced natural language processing (NLP) mo-
+dels.ByleveragingFlaskandReactJStechnologies,webuiltasocialmediaplatformthatfaci-
+litatedtheefficientandoptimizeddeploymentofthesemodels.
+Keywords :NaturalLanguageProcessing,ReactJs,MongoDB,Recommendation,DeepLear-
+ning,ArtificialIntelligence,SocialNetwork.
+vii
+--- Page 8 ---
+TABLEDESMATIÈRES
+ListedesFigures xiii
+Listedestableaux xvii
+Listedesacronymes xviii
+Introductiongénérale 1
+Chapitre1: Contextegénéralduprojet 3
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.1 Présentationdel’organismed’accueil . . . . . . . . . . . . . . . . . . . . . . . 4
+1.1.1 Présentationgénérale . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.1.2 Organigrammedel’entreprise . . . . . . . . . . . . . . . . . . . . . . . 5
+1.1.3 Objectifsdel’entreprise . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.2 Présentationduprojet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.2.1 Contextegénérale . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.2.2 MotivationetProblématique . . . . . . . . . . . . . . . . . . . . . . . . 7
+1.2.3 Solutionproposée . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.3 Méthodologieetapprochededéveloppement . . . . . . . . . . . . . . . . . . . 8
+1.3.1 Méthodologiestraditionnellesvsagiles . . . . . . . . . . . . . . . . . . 8
+1.3.2 Gestionduprojet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+1.3.2.1 AperçudeScrum . . . . . . . . . . . . . . . . . . . . . . . . . 10
+1.3.2.2 RôlesdansScrum . . . . . . . . . . . . . . . . . . . . . . . . . 10
+1.3.2.3 PrincipesdeScrum . . . . . . . . . . . . . . . . . . . . . . . . 11
+viii
+--- Page 9 ---
+1.4 Langagedemodélisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Chapitre2: SystèmederecommandationNLPproposé 13
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+2.1 Lesnotionsdebasesurlessystèmesderecommandation . . . . . . . . . . . . 14
+2.1.1 Lessystèmesderecommandations . . . . . . . . . . . . . . . . . . . . 14
+2.1.2 TraitementduLangageNaturelNLP . . . . . . . . . . . . . . . . . . . . 14
+2.1.3 LessystèmesderecommandationsNLP . . . . . . . . . . . . . . . . . . 14
+2.1.4 HistoriquedessystèmesderecommandationsNLP . . . . . . . . . . . 15
+2.1.5 Avantagesdessystèmesderecommandation"NLP" . . . . . . . . . . . 16
+2.1.6 TypesdessystèmesderecommandationNLP . . . . . . . . . . . . . . . 16
+2.1.7 DifférentesapplicationsdessystèmesderecommandationNLP . . . . 17
+2.2 LefonctionnementdusystèmederecommandationNLPproposé . . . . . . . 19
+2.3 SystèmederecommandationbaséesurDeepLearning . . . . . . . . . . . . . 20
+2.3.1 Prétraitementdesdonnées . . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.3.1.1 Tokenisation . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.3.1.2 Paddingdeséquences . . . . . . . . . . . . . . . . . . . . . . 20
+2.3.1.3 L’approcheId2Word . . . . . . . . . . . . . . . . . . . . . . . 21
+2.3.2 Vectorisationdesdonnées(WordEmbedding) . . . . . . . . . . . . . . 21
+2.3.2.1 L’approcheWord2Vec . . . . . . . . . . . . . . . . . . . . . . 21
+2.3.2.2 L’approcheTF-IDF . . . . . . . . . . . . . . . . . . . . . . . . 23
+2.3.2.3 L’approcheOneHotEncoding . . . . . . . . . . . . . . . . . 24
+2.3.3 ModèlesdedeeplearningpourlarecommandationbaséesurNLP . . . 25
+2.3.3.1 ConvolutionalNeuralNetworks(CNN) . . . . . . . . . . . . . 25
+2.3.3.2 LongShort-TermMemory(LSTM) . . . . . . . . . . . . . . . 27
+2.3.3.3 BidirectionalLongShort-TermMemory(BLSTM) . . . . . . . 29
+2.3.3.4 GatedRecurrentUnit(GRU) . . . . . . . . . . . . . . . . . . . 30
+2.3.4 Protocolesexpérimentauxd’évalueretaméliorerlesperformancesdes
+modèles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+2.3.4.1 Métriquesd’évaluation . . . . . . . . . . . . . . . . . . . . . . 31
+2.3.4.2 Overfitting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+2.3.4.3 Solutionspourprévenirl’overfitting . . . . . . . . . . . . . . . 33
+Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+ix
+--- Page 10 ---
+Chapitre3: Conceptionetarchitectureduprojet 35
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+3.1 Spécificationdesbesoins . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+3.1.1 Identificationdesacteurs . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+3.1.2 Besoinsfonctionnels . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+3.1.3 Besoinsnonfonctionnels . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+3.2 Étudeanalytique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+3.2.1 Diagrammedecasd’utilisationgénéral . . . . . . . . . . . . . . . . . . 38
+3.2.2 Diagrammedeclasseglobal . . . . . . . . . . . . . . . . . . . . . . . . 39
+3.3 PilotageduprojetavecScrum . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+3.3.1 LeBacklogduproduit . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+3.3.2 Planificationdesreleases . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+3.4 Architecturedelasolution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+3.4.1 DéveloppementFullstack . . . . . . . . . . . . . . . . . . . . . . . . . 42
+3.4.2 Coucheetniveau . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+3.4.3 Architecturelogiqueduprojet . . . . . . . . . . . . . . . . . . . . . . . 43
+3.4.4 Diagrammedepaquetagesglobal . . . . . . . . . . . . . . . . . . . . . 44
+3.4.5 Architecturephysiqueduprojet . . . . . . . . . . . . . . . . . . . . . . 45
+3.5 Environnementdetravail . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+3.5.1 Environnementmatériel . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+3.5.2 Environnementlogiciel . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+3.5.2.1 Éditeurdecode . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+3.5.2.2 ClientAPI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+3.5.2.3 OpenAPI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+3.5.2.4 FrameworksetTechnologiesdedéveloppement . . . . . . . . 48
+3.5.2.5 Langagesdeprogrammation . . . . . . . . . . . . . . . . . . 49
+3.5.2.6 Basededonnée . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+3.5.2.7 OutilsDevOps . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+3.5.2.8 Outilsdemodélisation . . . . . . . . . . . . . . . . . . . . . . 51
+Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Chapitre4: Release1 53
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+4.1 Développementdesprint1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+x
+--- Page 11 ---
+4.1.1 Analyseetconception . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+4.1.1.1 Diagrammedecasd’utilisationdusprint1 . . . . . . . . . . . 55
+4.1.1.2 Diagrammesdeséquence . . . . . . . . . . . . . . . . . . . . 55
+4.1.2 Réalisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+4.1.2.1 Interfaced’inscription . . . . . . . . . . . . . . . . . . . . . . 58
+4.1.2.2 Interfacedel’authentification . . . . . . . . . . . . . . . . . . 59
+4.1.2.3 Interfacesderéinitialisationdemotsdepasse . . . . . . . . . 59
+4.2 Développementdusprint2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+4.2.1 Analyseetconception . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+4.2.1.1 Diagrammesdecasd’utilisationdusprint2 . . . . . . . . . . 61
+4.2.1.2 Diagrammesdeséquence . . . . . . . . . . . . . . . . . . . . 63
+4.2.2 Réalisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 68
+4.2.2.1 Interfaced’éditiondeprofil . . . . . . . . . . . . . . . . . . . 68
+4.2.2.2 Interfacedemessagerie"Talk" . . . . . . . . . . . . . . . . . . 69
+4.2.2.3 Interfacesd’ajoutdepublication . . . . . . . . . . . . . . . . 69
+4.2.2.4 Interfaced’ajoutdecommentaire . . . . . . . . . . . . . . . . 70
+4.2.2.5 Interfacedesuppressiondepublication . . . . . . . . . . . . 71
+4.2.2.6 Interfacesdufluxd’actualités . . . . . . . . . . . . . . . . . . 71
+4.2.2.7 Interfacedepartagedepublication . . . . . . . . . . . . . . . 72
+Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73
+Chapitre5: Release2 74
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75
+5.1 Choixméthodologique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75
+5.1.1 CompréhensionduBusiness . . . . . . . . . . . . . . . . . . . . . . . . 75
+5.1.2 CompréhensiondesDonnées . . . . . . . . . . . . . . . . . . . . . . . 76
+5.1.3 PréparationdesDonnées . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+5.1.4 Modélisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+5.1.5 Évaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+5.1.6 Déploiement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 77
+5.2 Élaborationdusprint3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 77
+5.2.1 Businesscomprendre . . . . . . . . . . . . . . . . . . . . . . . . . . . . 77
+5.2.2 CompréhensiondesDonnées . . . . . . . . . . . . . . . . . . . . . . . 78
+5.2.2.1 Analysedesdonnéesréellesdel’applicationPepolls . . . . . . 78
+5.2.2.2 Extractiondedonnées(Scraping) . . . . . . . . . . . . . . . . 79
+xi
+--- Page 12 ---
+5.2.2.3 Explorationdesdonnées . . . . . . . . . . . . . . . . . . . . . 80
+5.2.3 PréparationdesDonnées . . . . . . . . . . . . . . . . . . . . . . . . . . 83
+5.2.3.1 Nettoyagedetexte . . . . . . . . . . . . . . . . . . . . . . . . 83
+5.2.3.2 L’éliminationdesvaleursmanquantesetindéfinies . . . . . . 84
+5.2.3.3 Dévisiondesdonnées . . . . . . . . . . . . . . . . . . . . . . 84
+5.2.3.4 Lemmatisation . . . . . . . . . . . . . . . . . . . . . . . . . . 85
+5.2.3.5 ID2Word,TokenizationetPaddingdesséquences . . . . . . . 85
+5.2.3.6 VisualisationavecWordCloud . . . . . . . . . . . . . . . . . . 86
+5.3 Élaborationdusprint4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87
+5.3.1 Modélisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87
+5.3.2 Évaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 89
+5.3.2.1 ScoredecohérenceetperplexitédemodéleLDA . . . . . . . 89
+5.3.2.2 Étudecomparativedesrésultatsdeclassificationdessujets . 90
+5.3.2.3 Analyse des domaines à améliorer et identification des pro-
+chainesétapes . . . . . . . . . . . . . . . . . . . . . . . . . . 92
+5.3.3 Déploiementdusystémederecommandation . . . . . . . . . . . . . . 92
+5.3.3.1 Analyseetconception . . . . . . . . . . . . . . . . . . . . . . 92
+5.3.3.2 Processusderecommandationenback-end . . . . . . . . . . 93
+5.3.3.3 Processusderecommandationenfront-end . . . . . . . . . 94
+Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 95
+Conclusiongénérale 96
+Références 97
+xii
+--- Page 13 ---
+LISTEDESFIGURES
+1.1 LogodePepolls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.2 Fiched’informationdePepolls . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.3 Organigrammedudépartementtechnologie . . . . . . . . . . . . . . . . . . . 5
+1.4 ObjectifsdePepolls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.5 CycleitératifagilevsCycleséquentieltraditionnel . . . . . . . . . . . . . . . . 9
+1.6 CycleScrumpourunsprint . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+1.7 Les6principesdeScrum . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+2.1 TypesdessystèmesderecommandationNLP,(a)FiltrageCollaboratif,(b)Fil-
+tragebasésurlecontenu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+2.2 PrincipedeTokenizer,(a)avantTokenizer,(b)aprésTokenizer . . . . . . . . . 20
+2.3 Principedepadsequences,(a)avantpadsequence,(b)apréspadsequence . . 21
+2.4 Similaritédesmots . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+2.5 Skip-gramvsCBOW . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+2.6 LaconversionduTF-IDF,(a)avantTF-IDF,(b)aprèsTF-IDF . . . . . . . . . . 23
+2.7 ExempledeOneHotEncoding . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+2.8 L’architecturedumodèleCNNdansledomaineNLP . . . . . . . . . . . . . . . 25
+2.9 L’architecturedumodèleCNNdeclassificationdetexte . . . . . . . . . . . . . 26
+2.10 L’architecturedumodèleRNN . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+2.11 LastructureinternedeRNN . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+2.12 L’architecturedeLSTM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+2.13 LastructureinternedeBLSTM . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+2.14 L’architecturedeGRU . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+xiii
+--- Page 14 ---
+LISTEDESFIGURES
+2.15 lamatricedeconfusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+2.16 OverfittingdansleDeepLearning . . . . . . . . . . . . . . . . . . . . . . . . . 33
+3.1 Diagrammedecasd’utilisationgénéral . . . . . . . . . . . . . . . . . . . . . . 38
+3.2 Diagrammedeclasseglobal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+3.3 Planificationdesreleases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+3.4 DéveloppementFullstack . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+3.5 DiagrammedePackageGlobal . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+3.6 Aperçudel’architecturephysiquedelasolution . . . . . . . . . . . . . . . . . . 46
+3.7 LogoVsCode . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+3.8 LogoGoogleColab . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+3.9 LogoThunderClient . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+3.10 LogoSwagger . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+3.11 LogoReactJs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+3.12 LogoFlask . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+3.13 LogoBootstrap . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+3.14 LogoPusher . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+3.15 LogoTensorFlow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+3.16 LogoPython . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+3.17 LogoJavaScript . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+3.18 LogoMongoDB . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+3.19 LogoGit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+3.20 LogoGitLab . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+3.21 LogoClickUp . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+3.22 LogoDraw.io . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+4.1 Diagrammedecasd’utilisationdusprint1 . . . . . . . . . . . . . . . . . . . . 55
+4.2 Diagrammedeséquenceducasd’utilisation«S’inscrire» . . . . . . . . . . . . 56
+4.3 Diagrammedeséquenceducasd’utilisation«S’authentifier» . . . . . . . . . . 57
+4.4 Diagrammedeséquenceducasd’utilisation«Réinitialiserdemotdepasse» . . 57
+4.5 L’interfaceinitialed’inscription . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+4.6 Ladeuxièmeinterfaced’inscription . . . . . . . . . . . . . . . . . . . . . . . . 58
+4.7 Interfacedel’authentification . . . . . . . . . . . . . . . . . . . . . . . . . . . 59
+4.8 Interfacederéinitialisationdemotdepasse . . . . . . . . . . . . . . . . . . . 59
+4.9 Interfacedevérificationcode . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+xiv
+--- Page 15 ---
+LISTEDESFIGURES
+4.10 Diagrammedecasd’utilisationduGestionprofiletmessages . . . . . . . . . . 61
+4.11 Diagrammedecasd’utilisationduGestionpublicationsetcommentaires . . . 62
+4.12 Diagrammedeséquenceducasd’utilisation«ConsulterProfil» . . . . . . . . . 63
+4.13 Diagrammedeséquenceducasd’utilisation«ModifierProfil» . . . . . . . . . . 64
+4.14 Diagrammedeséquenceducasd’utilisation«Gérermessages» . . . . . . . . . 64
+4.15 Diagrammedeséquenceducasd’utilisation«Créerpublication» . . . . . . . . 65
+4.16 Diagrammedeséquenceducasd’utilisation«Explorerpublication» . . . . . . 66
+4.17 Diagrammedeséquenceducasd’utilisation«Partagerpublication» . . . . . . 66
+4.18 Diagrammedeséquenceducasd’utilisation«Gérercommentaires» . . . . . . 67
+4.19 Diagrammedeséquenceducasd’utilisation«Réagirsurpublication» . . . . . 68
+4.20 Interfaced’éditiondeprofil . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+4.21 Interfaced’éditiondeprofil . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+4.22 Interfaced’ajoutdepublication . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+4.23 Interfaced’ajoutdepublication . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+4.24 Interfaced’ajoutdecommentaire . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+4.25 Interfacedesuppressiondepublication . . . . . . . . . . . . . . . . . . . . . . 71
+4.26 Interfacesdufluxd’actualités . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+4.27 Interfacesdufluxd’actualités . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+4.28 Interfacedepartagedepublication . . . . . . . . . . . . . . . . . . . . . . . . . 72
+5.1 SchémadelaméthodologieCRISP . . . . . . . . . . . . . . . . . . . . . . . . . 75
+5.2 Graphiquedepollspartyped’activités . . . . . . . . . . . . . . . . . . . . . . . 78
+5.3 Graphiquedepollspartopics . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+5.4 ScrapingdataàpartirdeReddit . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+5.5 Lesdonnéesextraites . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 80
+5.6 Histogrammedesubreddit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 81
+5.7 Diagrammecirculairedupourcentagedesubreddit . . . . . . . . . . . . . . . 81
+5.8 UnevisualisationenTreemapetHeatmap . . . . . . . . . . . . . . . . . . . . . 82
+5.9 Unscatterplotpourlafréquencedesubreddit . . . . . . . . . . . . . . . . . . . 82
+5.10 Informationssurnotredonnées . . . . . . . . . . . . . . . . . . . . . . . . . . 83
+5.11 Nettoyagedetexte,(a)avantnettoyage,(b)aprésnettoyage . . . . . . . . . . . 84
+5.12 l’éliminationdesvaleursmanquantesetindéfinies . . . . . . . . . . . . . . . . 84
+5.13 Taillededonnéesdetrainetdetest . . . . . . . . . . . . . . . . . . . . . . . . . 85
+5.14 Lemmatisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 85
+xv
+--- Page 16 ---
+LISTEDESFIGURES
+5.15 ID2Word,TokenizationetPaddingdesséquences . . . . . . . . . . . . . . . . . 85
+5.16 lesmotslesplusfréquemmentutilisésdansnotreData . . . . . . . . . . . . . 86
+5.17 lesmotslesplusfréquemmentutilisésdanschaquesujet . . . . . . . . . . . . 86
+5.18 RéductiondedimensionsavecLDA . . . . . . . . . . . . . . . . . . . . . . . . 87
+5.19 Unaperçudesparamètresutilisésdanschaquemodèle . . . . . . . . . . . . . 88
+5.20 ScoredecohérenceetperplexitédemodéleLDA . . . . . . . . . . . . . . . . . 89
+5.21 Comparaisondelaprécision,durappeletduf1sccoreentreGRUetDescionTree 91
+5.22 ComparaisondelamatricedeconfusionentreGRUetDescionTree . . . . . . . 91
+5.23 Testdemodéle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 92
+5.24 Diagrammedecasd’utilisationderecommandation . . . . . . . . . . . . . . . 93
+5.25 Processusderecommandationenback-end . . . . . . . . . . . . . . . . . . . . 93
+5.26 APIRecommandation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 94
+5.27 Déploiementdusystémederecommandation . . . . . . . . . . . . . . . . . . 95
+xvi
+--- Page 17 ---
+LISTEDESTABLEAUX
+3.1 Backlogdeproduit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+3.2 CaractéristiquesduPortatif . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+4.1 Backlogdupremiersprint . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+4.2 BacklogdudeuxiemeSprint . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+5.1 Descriptiondescolonnesdenosdonnées . . . . . . . . . . . . . . . . . . . . . 80
+5.2 Comparaisondel’exactitude(accuracy)des5modèles . . . . . . . . . . . . . 90
+xvii
+--- Page 18 ---
+LISTEDESACRONYMES
+BLSTM=BidirectionalLongShort-TermMemory( 29)
+CNN=ConvolutionalNeuralNetworks( 25)
+CRISP-DM =Cross-IndustryStandardProcessforDataMining( 75)
+CSV=Comma-SeparatedValues( 79)
+DL=DeepLearning( 33)
+DS=DataScience( 75)
+GRU=GatedRecurrentUnit( 30)
+IA=IntelligenceArtificielle( 5,6)
+JSON=JavaScriptObjectNotation( 94)
+LDA=LatentDirichletAllocation( 87)
+LSTM=LongShort-TermMemory( 27)
+ML=MachineLearning( 33)
+NLP=TraitementduLangageNaturel( 8,14,19)
+RNN=RecurrentNeuralNetwork( 27)
+UML=LangagedeModélisationUnifié( 12)
+xviii
+--- Page 19 ---
+INTRODUCTIONGÉNÉRALE
+Danscemondeenconstanteévolution,l’intelligenceartificielle(IA)apparaîtcommeune
+forceindéniablequifaçonnenotreréalité.Aufildesdécennies,l’IAs’estrépanduedanstous
+lesdomaines,influençantnosinteractions,nosdécisionsetmêmenotreperceptiondelaréa-
+litédemanièreinédite.
+Parmilessecteurstouchés,lesréseauxsociauxsedistinguentparleurproliférationmas-
+siveetdésordonnéededonnées,habilementexploitéesparlesgéantsdelatechnologieàtra-
+versledéploiementdesystèmesderecommandationbaséssurl’IA,danslebutdemanipuler
+l’opinionpubliqueàleuravantage.Faceàcetteréalité,ildevientessentieldebienréfléchirà
+l’éthiqueetàlaresponsabilitéquientourentlasciencedesdonnées.Ainsi,lamiseenplacede
+systèmesderecommandationrégulésdemanièrepacifiqueettransparenteestprimordiale,
+toutenoffrantauxutilisateursdessuggestionspersonnaliséesbaséessurleurspréférenceset
+leurcomportementpassé,enrespectantleursdroitsetenévitantlesabus.
+Dans ce contexte, notre projet est réalisé au sein de l’équipe d’intelligence artificielle de
+Pepolls,danslecadredenotreprojetdefind’étudeseningénierieinformatique,spécialiséen
+DataScience.Notreobjectifprincipalestd’automatiserleprocessusderecommandationsur
+le réseau social Pepolls, afin de fournir aux utilisateurs des suggestions pertinentes, basées
+de manière transparente et éthique sur leurs interactions passées avec la plateforme. Notre
+approche est centrée sur l’utilisation de modèles avancés de traitement du langage naturel
+(NLP).Noussommesconvaincusquel’utilisationdecesmodèlespermettraauxutilisateurs
+dedécouvrirdenouvellesidées,des’immergerdansdenouveauxdomainesd’intérêtetd’in-
+teragirdemanièreenrichissanteaveclacommunauté.
+1
+--- Page 20 ---
+Introductiongénérale
+Dans le même temps, notre mécanisme de recommandation offre des avantages signifi-
+catifs aux annonceurs, en leur fournissant des moyens plus efficaces d’atteindre leur public
+cibleetd’accroîtreleurvisibilité.
+Ceprésentrapports’articuleautourdecinqchapitres.Lepremierchapitreintroduitl’or-
+ganismed’accueil,présenteendétaillesujetetexposelesméthodologiesetlamodélisation
+quenousavonsadoptées.Dansledeuxièmechapitre,nousexaminonsenprofondeurlessys-
+tèmesderecommandationNLP,enexpliquantlefonctionnementdenotresystèmederecom-
+mandationetendiscutantdel’approchebaséesurl’apprentissageprofond.Letroisièmecha-
+pitre fournit une analyse complète, spécifiant les besoins fonctionnels et non fonctionnels,
+la gestion et la planification, l’architecture de la solution et l’environnement de travail. Les
+quatrièmeetcinquièmechapitresfournissentuneanalysedétailléedesdifférentesReleases.
+Enfin,nousclôturonscerapportparuneconclusiongénéraleetabordonsquelquesperspec-
+tivesd’avenir.
+2
+--- Page 21 ---
+CHAPITRE1
+CONTEXTEGÉNÉRALDUPROJET
+3
+--- Page 22 ---
+CHAPITRE1. CONTEXTEGÉNÉRALDUPROJET
+Introduction
+Le travail de mon projet de fin d’études est réalisé au sein de l’entreprise Pepolls dans le
+départementRecherche&Développement(R&D).Notreprojetviseàproposerunesolution
+webderecommandationintelligentedepublicationsdansunréseausocial.
+Commetouteinitiationcommenceparunephasededécouverte,cechapitreviseàsituer
+notreprojetdanssoncontextegénéral.Nouscommençonstoutd’abordparlaprésentationde
+l’organismed’accueil.Ensuite,nousdécrivonsbrièvementlecontextegénéralduprojet.Puis,
+nousexposonslaproblématiqueetlasolutionproposée.Enfin,nousdéfinissonslaméthode
+detravailetlelangagedemodélisationadopté.
+1.1 Présentationdel’organismed’accueil
+Cette section présente l’organisme d’accueil Pepolls, ses objectifs ainsi que leur organi-
+gramme.
+1.1.1 Présentationgénérale
+Pepolls est une startup tunisienne où leur logo est présenté dans la figure 1.1, qui utilise
+la technologie de la blockchain pour révolutionner le monde numérique, en particulier les
+réseaux sociaux. Son objectif est de créer une nouvelle définition de la présence digitale en
+connectantlesutilisateursdansunespaceproactif,décentraliséetauto-souverain.Pourcela,
+Pepollsacrééunréseausocialbasésurdessondagesquifusionnelesstylesdevie,lesintérêts
+etlesrevenusdesutilisateurs.Ceréseausocialvalorisel’opinionpubliqueetledébatenoffrant
+un espace de participation et de collaboration globales. Les utilisateurs peuvent publier des
+sondagesetgagnerdesrécompensesencrypto-monnaiepourleurparticipation.L’objectifde
+Pepolls est de lancer des solutions centrées sur l’humain qui équilibrent le progrès social et
+économiqueetlarésolutiondesproblèmeshumainsdansunsystèmequiintègrefortement
+l’espacecybernétiqueetphysique[1].
+FIGURE 1.1 –LogodePepolls
+4
+--- Page 23 ---
+CHAPITRE1. CONTEXTEGÉNÉRALDUPROJET
+Lafigure1.2détaillelesinformationsnécessairesdel’entreprised’accueilPepolls.
+FIGURE 1.2 –Fiched’informationdePepolls
+1.1.2 Organigrammedel’entreprise
+La figure 1.3 présente l’organigramme de toutes les équipes rattachées à la direction re-
+chercheetdéveloppementtechnologique.
+FIGURE 1.3 –Organigrammedudépartementtechnologie
+Notre projet est réalisé au sein du département technologique R&D et plus précisément
+dansl’équipeIntelligenceArtificielle(IA).
+1.1.3 Objectifsdel’entreprise
+L’objectif de Pepolls est de réaliser le potentiel de l’humanité et de bâtir un monde où la
+coopérationetlarésolutioncollectivedesproblèmessontprioritaires.Pepollsestprêtàcol-
+laboreravectouteslesentitésetpersonnespouratteindrelesobjectifsdedéveloppementdu-
+rablequisont,commemontrelafigure1.4.
+•Mettrefinàlapauvreté
+•Santéetbien-êtrenumériques
+•Partagerlesconnaissances
+5
+--- Page 24 ---
+CHAPITRE1. CONTEXTEGÉNÉRALDUPROJET
+•L’équiténumérique
+•Faitesentendrelavoix
+•Travaillenttousensemble
+FIGURE 1.4 –ObjectifsdePepolls
+1.2 Présentationduprojet
+Cettepartieestcomposéedetroissous-sections.Danslapremièresous-section,nousex-
+pliquonslecontexteetl’objectifduprojet.Ensuite,nousdétaillonsnotreproblématique.Dans
+ladernièresous-section,nousprésentonsnotresolutionproposée.
+1.2.1 Contextegénérale
+Pepollsestuneplateformedemédiassociauxquipermetauxutilisateursdes’exprimerli-
+brementetlesrécompenseavecdesPecoinspourmonétiserlessondagesetacheterdesoffres.
+Puisque leurs intérêts sont une priorité, Pepolls prévoit d’utiliser la technologie de l’IA pour
+améliorerencorel’expériencedel’utilisateurdansl’application.
+Notreprojets’articuleautourdecesdeuxobjectifsfondamentaux:
+— Réaliserunsystèmederecommandationdecontenubasésurl’intelligenceartificielle
+pouraiderlesutilisateursàdécouvrirdescontenuspertinentsetintéressantsenfonc-
+tiondeleurspréférencesetdeleurhistoriquedenavigation.
+— Développeruneplateformewebdemédiasocialpourincorporerlesmodèlesd’Intelligence
+Artificielle(IA).
+6
+--- Page 25 ---
+CHAPITRE1. CONTEXTEGÉNÉRALDUPROJET
+1.2.2 MotivationetProblématique
+Le fil d’actualités d’une plateforme de médias sociaux fait référence au flux de contenu
+qu’unutilisateurvoitlorsqu’ilouvrel’applicationoulesiteweb.Lefild’actualitéssecompose
+généralementdepublications,dephotos,devidéosetd’autrestypesdecontenuspartagéspar
+lesconnexionsdel’utilisateuroulescomptesqu’ilsuitsurlaplateforme.
+L’expérience de l’utilisateur dans le fil d’actualités peut varier en fonction de la manière
+dontlaplateformeconçoitetprésentelecontenu.Lorsqu’ils’agitd’unfild’actualitésstatique,
+lecontenuestaffichédansunordreprédéterminé,souventenfonctiondel’heureàlaquellele
+contenuaétépubliéoudelasourceducontenu.Lesutilisateurspeuventainsivoirdesconte-
+nus qui ne sont pas pertinents ou intéressants pour eux, ce qui peut rendre leur expérience
+moinsattrayante.Enoutre,l’absencederecommandationspublicitairespersonnaliséeslimite
+l’engagementdesutilisateursetl’efficacitédesdépensespublicitaires,cequirisqued’entraî-
+nerdesinvestissementspublicitairesinutilesetdespertesfinancièrespourlesannonceurs.
+Si le fil d’actualités d’une plateforme de médias sociaux est statique et ne repose pas sur
+l’IA,celapeutentraînerplusieursproblèmes:
+➢Unepersonnalisationlimitée: Lesfluxdemédiassociauxsontlimitésdansleurcapa-
+citéàpersonnaliserlecontenupourlesutilisateursindividuels.Lesutilisateursrisquent
+doncdevoirdescontenusnonpertinentsouinintéressants,cequipeutentraînerune
+baissedel’engagementetdelasatisfactionàl’égarddelaplateforme.
+➢Uneutilisationinefficacedesressources: Lesfluxstatiquespeuventsetraduirepar
+uncontenumoinspertinentpourlesutilisateurs,cequipeutentraînerungaspillagede
+ressourcesetunretoursurinvestissementplusfaiblepourlesannonceursquiutilise-
+rontlesfluxàdesfinspublicitaires,ainsiqu’unebaissedesrevenuspourlaplateforme.
+➢Unedifficultéàsuivrelevolumedecontenu: Enraisondugrandvolumedecontenu
+publié sur les médias sociaux, les fils d’actualité peuvent rapidement devenir saturés
+pourlesutilisateurs.Cettesaturationpeutentraînerunesurcharged’informations,qui
+peuventalorssesentirdépassésetdésengagésdelaplateforme.
+7
+--- Page 26 ---
+CHAPITRE1. CONTEXTEGÉNÉRALDUPROJET
+1.2.3 Solutionproposée
+La solution proposée pour résoudre les problèmes liés à l’engagement des utilisateurs, à
+ladécouvertedecontenuetàl’efficacitédelapublicitésuruneplateformedemédiassociaux
+consiste à mettre en œuvre un système de recommandation basé sur l’IA avec des modèles
+TraitementduLangageNaturel(NLP).
+Enanalysantlecomportementdesutilisateurssurlaplateforme,lesystèmederecomman-
+dation basé sur l’IA peut identifier les contenus susceptibles de les intéresser, augmentant
+ainsileurengagementetleursatisfactionglobale.Celapeutaiderlesutilisateursàdécouvrir
+de nouveaux contenus et profils à suivre, tout en offrant aux annonceurs des moyens plus
+efficacesd’atteindreleuraudiencecible.
+Pour tester l’efficacité de cette solution, il est nécessaire de développer une plateforme
+d’essaicapabledecollecterdesdonnéesd’utilisation,tellesquel’historiquedenavigationet
+lesinteractionsdel’utilisateuraveclecontenu.
+Globalement, la mise en œuvre d’un système de recommandation basé sur l’IA avec des
+modèlesNLPpeutconstituerunesolutionprometteusepouraméliorerl’expériencedesuti-
+lisateursetstimulerl’engagementsurlesplateformesdemédiassociaux,toutenoffrantaux
+annonceursdesmoyensplusefficacesd’atteindreleurpubliccible.
+1.3 Méthodologieetapprochededéveloppement
+Il existe des nombreuses méthodologies de gestion de projets où leur choix le choix se
+fait suivant la nature du projet lui-même. Toutefois, dans un environnement changeable et
+évolutif,lesméthodologiestraditionnellescommeleWaterfalloulecycleenVneprésentent
+pluslerésultatsouhaitédupointdevuedutempsetdequalité,cequiapoussélesentreprises
+àchangerleursméthodesdegestion.Decefait,d’autresméthodologiesplusadaptéesquise
+basentsurl’espritagilelesontremplacéessurlemarché.
+1.3.1 Méthodologiestraditionnellesvsagiles
+La gestion de projet traditionnelle est linéaire. Elle mène un cycle séquentiel : initiation,
+planification, implémentation, vérification, acceptance. Avant le commencement du déve-
+loppement, elle nécessite une planification complète, y compris les tâches, le budget et le
+tempsnécessaire.Généralement,leclientn’estprésentavecl’équipededéveloppementqu’au
+débutlorsdel’explicationdesbesoinsetàlafinaprèsl’achèvementdudéveloppement.Par
+8
+--- Page 27 ---
+CHAPITRE1. CONTEXTEGÉNÉRALDUPROJET
+conséquent, c’est la méthodologie à suivre quand il s’agit d’un projet prévisible et de com-
+plexitéfaibleayantdesobjectifstrèsclairsaupréalable.
+Lagestiondeprojetagileestitérative.C’estl’approcheàsuivrelorsqu’ils’agitd’unprojet
+imprévisible et versatile. Le développement du projet est divisé en itérations de petites du-
+réestellesquechaqueitérationcommenceavecuneplanificationetfinitavecunincrément
+livrable.Ellesebasesurletravaild’équipe,laflexibilitéetl’adaptationauxchangementsaufur
+etàmesuredudéveloppement.Leclientestprésenttoutaulongdudéveloppementduprojet
+et il collabore avec l’équipe pour la création d’incréments satisfaisants grâce à ses feedback
+fréquents.Commeexemplesd’approchesagiles:Kanban,Scrumban,SAFeetScrum.Doncla
+distinctionentrelagestiond’unprojetselonchaqueméthodologiepeutêtreillustréedansla
+figure1.5suivante.
+FIGURE 1.5 –CycleitératifagilevsCycleséquentieltraditionnel
+1.3.2 Gestionduprojet
+Au sein de l’équipe IA à Pepolls, la méthodologie adéquate choisie depuis le début de la
+startupestScrumetnousavonsdécidédecontinueraveccetteméthodologie.Cettedécision
+estdueàplusieursraisons:
+1. Lebesoinn’estpascomplètementfixédèsledébut.Effectivement,larégieprépareses
+demandesaufuretàmesuredudéveloppementdel’application.Decefait,Scrumest
+adéquat car il est un framework agile dont la phase de planification se fait graduelle-
+mentetparallèlementaudéveloppementduproduit.
+2. Le changement des besoins est fréquent. En effet, Scrum encourage l’adaptation au
+changementviaunensembledeprocessusetdeprincipesrichesenretourd’informa-
+tionsdelapartdespartiesprenantes.
+3. Lescontraintesdutemps,coûtetqualitésontmajeures.Commesolution,Scrumfour-
+nitdesprocessusetdesoutilsdétaillésquiserventàgérercescontraintes.
+9
+--- Page 28 ---
+CHAPITRE1. CONTEXTEGÉNÉRALDUPROJET
+1.3.2.1 AperçudeScrum
+UncycleScrumcommenceparuneréuniondespartiesprenantespourdéfinirlavisiondu
+projet. Ensuite, le Product Owner crée le Product Backlog contenant une liste priorisée non
+finalisée des besoins du client, appelées User Stories, qui peut être affinée tout au long du
+projet[2].
+Le développement du produit se fait en itérations appelées Sprints qui, chacun, dure en
+général entre 1 et 6 semaines. Un sprint commence par une réunion de planification appe-
+léeSprintPlanning,oùl’équipecréeensembleunSprintBacklogàpartirduProductBacklog
+contenantlesUserStoriesàfaireauseindusprint.IlfinitparuneréuniondeRevue,appelée
+SprintReview,etuneautrederétrospection,appeléeSprintRetrospective,pouravoirlefeed-
+backdespartiesprenantessurl’incrémentlivrableissuduSprintetpouraméliorerletravail
+lorsdesprochainssprints.
+Durantlesprint,l’équipecoreScrumseréunitpendant15minutesquotidiennementdans
+uneréunionnomméeDailyStanduppourparlerdeleursobjectifspourcejour-làetpourtrou-
+verdessolutionsàleursobstacless’ilyena.
+LafinduprojetmarquelafinducycleScrumavecuneréunionrétrospectivepourleprojet
+aucomplet.CecycleScrumpourunsprintestillustrédanslafigure1.6ci-dessous.
+FIGURE 1.6 –CycleScrumpourunsprint
+1.3.2.2 RôlesdansScrum
+⇒IlyadeuxtypesderôlesdansScrum:lesrôlescoreetlesrôlesnoncore.
+⇒Les rôles core sont les rôles indispensables à l’application du framework Scrum. Ils
+formentlaScrumCoreTeametilssont:
+—Scrummaster :Ilguidel’équipesurl’applicationdespratiquesscrum,facilitelacom-
+municationentreeuxetprotègel’environnementdetravaildel’équipededéveloppe-
+ment.
+—Productowner :Ilreprésentelavoixduclient.C’estsonvisàvisavecl’équipeScrum.
+Ilcomprendlebesoinduclientetl’expliqueàl’équipededéveloppement.
+10
+--- Page 29 ---
+CHAPITRE1. CONTEXTEGÉNÉRALDUPROJET
+—Scrumteam :C’estl’ensembledesdéveloppeursquitravaillentsurlesincrémentsd’un
+produit.Ilsontdusavoirsurplusieursdomainesetchacunenmaîtriseaumoinsun.
+1.3.2.3 PrincipesdeScrum
+Scrumestunframeworkricheenprocessusetenpratiquesqui,enlesappliquantcorrec-
+tement,promettentdelavaleurcommercialepourl’organisation.Eneffet,Scrumfournit19
+processus,5aspectset6principes.CesdernierssontlecoeurdeScrum,ilssontinvariantset
+inchangeables contrairement aux processus et aux aspects qui peuvent être ajustés aux be-
+soinsduprojet.
+VoicilesprincipesdeScrum:
+—EmpiricalprocesscontrolouprocessusEmpirique: Aulieudesebasersurunepla-
+nification à l’avant et un développement prédictif, Scrum se base sur l’observation et
+l’expérimentationpuisl’adaptation.
+—Self-organizationouAuto-organisation: Scrumencouragelesmembresdel’équipe
+dedéveloppementàêtreindépendantetàs’autoorganiseraulieudetravaillersousles
+ordresetlescommandes.
+—Collaboration: L’équipetravailleensembleavecuneresponsabilitépartagéeentreeux
+pourcréerlemaximumdevaleurajoutée.
+—Valuebasedprioritizationoupriorisationbaséesurlavaleur: Scrumseconcentre
+surlavaleurlorsdelapriorisationdestâches.LespartiesquiontleplusdevaleurBu-
+sinesssonttraitéesavant.
+—Time-boxing ou délimité dans le temps : Le temps est une contrainte dans le déve-
+loppement. De ce fait, scrum délimite plusieurs pratiques par le temps. Par exemple,
+lesSprintsoulesréunionsquotidiennesDailyStandup.
+—Iterativedevelopmentoudéveloppementitératif: Scrumpartduprincipequelebe-
+soin est toujours changeant. Par conséquent, Scrum encourage le développement en
+itérationsdelivrablespourpouvoirs’adapterrapidementauxchangements.
+Cesprincipessontillustrésàlafigure1.7.
+11
+--- Page 30 ---
+CHAPITRE1. CONTEXTEGÉNÉRALDUPROJET
+FIGURE 1.7 –Les6principesdeScrum
+1.4 Langagedemodélisation
+Nousavonsoptépourl’utilisationdel’LangagedeModélisationUnifié(UML)commelan-
+gagedemodélisationpourfaciliternotretravail.L’UMLestunlangagegraphiquedemodéli-
+sationquiestprincipalementutilisépourlaconception,l’architectureetlamiseenplacede
+systèmeslogicielscomplexes.Ilpermetdereprésenterlastructureetlecomportementd’un
+systèmedemanièrevisuelle,cequifacilitelacompréhensionetlacommunicationentreles
+membresdel’équipe[3].
+Conclusion
+Durantcechapitre,nousavonsprésentél’organismed’accueiloùnousavonsréalisénotre
+stagedefind’études.Enoutre,nousavonsdéfinibrièvementlaproblématiqueetlasolution
+adéquatetoutenindiquantlaméthodologieadoptéedurantceprojetetdanslechapitresui-
+vantnousprésenteronslesdéfinitionsetlesnotionsthéoriquesnécessairespourlacompré-
+hensiondenotreprojet.
+12
+--- Page 31 ---
+CHAPITRE2
+SYSTÈMEDERECOMMANDATIONNLP
+PROPOSÉ
+13
+--- Page 32 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+Introduction
+Dansleprécédentchapitre,nousavonsabordélesaspectsgénérauxdusujetavantdenous
+concentrersurlecontextespécifiquedenotreprojet,laproblématiquequenouscherchonsà
+résoudre,ainsiquelasolutionquenousproposonsetlaméthodologiequenousavonsadop-
+tée.Danscechapitre,nousallonsapprofondirnotrecompréhensiondessystèmesderecom-
+mandationenexpliquantplusendétailleurfonctionnement.
+2.1 Lesnotionsdebasesurlessystèmesderecommandation
+Cette section se consacre à l’exploration des notions fondamentales des systèmes de re-
+commandationNLP.
+2.1.1 Lessystèmesderecommandations
+Lessystèmesderecommandationsontdessystèmesd’informationquianalysentlespré-
+férencesdesutilisateurspourleurrecommanderdesproduitsoudesservicessusceptiblesde
+lesintéresser.Cessystèmesutilisentdestechniquesdetraitementautomatiquedel’informa-
+tion et de l’apprentissage automatique pour extraire des informations à partir des données
+desutilisateursetdesdonnéesdesproduitsouservicesproposés[4].
+2.1.2 TraitementduLangageNaturelNLP
+Le Traitement du Langage Naturel (NLP) est une branche de l’intelligence artificielle qui
+seconcentresurl’interactionentrelesordinateursetleslangagesnaturelshumains,telsque
+l’anglaisoulefrançais.LeNLPutilisedesalgorithmespouranalyser,comprendreetgénérer
+des langages naturels, ce qui permet aux ordinateurs de communiquer avec les humains de
+manièreplusnaturelleetintuitive[5].
+2.1.3 LessystèmesderecommandationsNLP
+LessystèmesderecommandationTraitementduLangageNaturel(NLP)sontdessystèmes
+de recommandation qui utilisent des techniques de traitement du langage naturel pour ex-
+traire des informations à partir de données textuelles telles que les commentaires, les cri-
+tiques, les publications, les évaluations et les descriptions de produits ou services. Les sys-
+tèmesderecommandationNLPutilisentcesinformationspourcomprendrelespréférences
+14
+--- Page 33 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+etlesintérêtsdesutilisateursetleurrecommanderdesproduits,servicesoucontenusperti-
+nents.LestechniquesdeNLPutiliséesdanslessystèmesderecommandationcomprennentla
+classificationdetexte,lamodélisationdethèmes,l’analysesémantiqueetlacompréhension
+dulangagenaturel.
+2.1.4 HistoriquedessystèmesderecommandationsNLP
+L’histoiredessystèmesderecommandationNLPestrelativementrécente,carelleestnée
+de la convergence de deux domaines distincts : le traitement du langage naturel et les sys-
+tèmesderecommandation.Lessystèmesderecommandationontcommencéàsedévelopper
+danslesannées1990,avecl’essorducommerceélectroniqueetl’introductiondespremières
+approches de filtrage collaboratif pour recommander des produits en se basant sur les pré-
+férences des utilisateurs similaires. Le filtrage basé sur le contenu a également été introduit
+pouraméliorerlapertinencedesrecommandations[6].
+Del’autrecôté,letraitementdulangagenaturelaconnudesavancéesimportantesdans
+lesannées1990et2000avecl’introductiondetechniquesdemodélisationdelangagecomme
+lesmodèlesdeMarkovcachésetlesréseauxdeneurones.L’utilisationdetechniquesdetrai-
+tementdulangagenatureldanslessystèmesderecommandationaétéinitiéedanslesannées
+2000,avecl’introductiondetechniquestellesquelamodélisationdethèmesetl’analysesé-
+mantiquepouraméliorerlaqualitédesrecommandations.
+Depuislors,lessystèmesderecommandationNLPontconnudesavancéessignificatives
+avec l’introduction de techniques d’apprentissage en profondeur telles que les réseaux de
+neurones récurrents et les réseaux de neurones convolutifs. De nos jours, ces systèmes sont
+largementutilisésdansdenombreuxdomaines.
+Cependant,lessystèmesderecommandationNLPsontconfrontésàdesdéfisimportants
+telsquelacompréhensiondulangagenaturelcomplexe,l’analysedegrandsvolumesdedon-
+nées et la personnalisation des recommandations pour des utilisateurs individuels. Les dé-
+veloppementsfutursdansletraitementdulangagenatureletl’apprentissageenprofondeur
+devraient conduire à des améliorations continues dans la précision et la pertinence des re-
+commandations, ainsi qu’à de nouvelles opportunités d’application de ces systèmes de re-
+commandationdansdiverssecteurs.
+15
+--- Page 34 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+2.1.5 Avantagesdessystèmesderecommandation"NLP"
+LessystèmesderecommandationNLPpeuventoffrirplusieursavantagesdanslecontexte
+desmédiassociaux[7]:
+➢Uneanalyseplusapprofondiedesinteractionssociales: Lessystèmesderecomman-
+dation NLP peuvent analyser les commentaires, les messages et les interactions so-
+cialesdesutilisateurspourcomprendreleurspréférences,leurscentresd’intérêtetleur
+comportement.Celapermetdepersonnaliserlesrecommandationsenfonctiondeces
+facteursetd’augmenterlapertinencedesrecommandationspourchaqueutilisateur.
+➢L’identificationdestendancesémergentes: Les systèmes de recommandation NLP
+peuventdétecterlestendancesémergentesenanalysantlescommentairesetlesmes-
+sagesdesutilisateurssurlesréseauxsociaux.Celapermetauxentreprisesderéagirra-
+pidementauxtendancesdumarchéetd’adapterleurstratégieenconséquence.
+➢Uneaugmentationdel’engagementdesutilisateurs: Enrecommandantdesconte-
+nus pertinents aux utilisateurs, les systèmes de recommandation NLP peuvent aug-
+menterleurengagementaveclecontenuetlesmédiassociaux,cequipeutconduireà
+uneaugmentationdelafidélitéetdelasatisfactiondesclients.
+Ces avantages peuvent aider les entreprises à mieux comprendre les préférences et les
+comportementsdeleursclientssurlesmédiassociaux,àaccroîtrel’engagementetlafidélité
+decesderniersetàaméliorerleurstratégiedemarketingetdecommunication.
+2.1.6 TypesdessystèmesderecommandationNLP
+IlexistedifférentstypesdesystèmesderecommandationNLP,chacunayantdescaracté-
+ristiquesspécifiques[8].Parmicessystèmesnouscitons:
+➢Filtragecollaboratifbasésurletexte: Ce type de système de recommandation uti-
+lisedestechniquesdeNLPpouranalyserlecontenutextuel(parexemple,lescritiques
+ou les commentaires) et identifie des groupes d’utilisateurs ayant des préférences si-
+milaires.Lesrecommandationssontensuitebaséessurlespréférencesdesutilisateurs
+similaires.
+➢Filtragebasésurlecontenu: Ce type utilise des techniques de NLP pour analyser le
+contenu textuel et extraire les caractéristiques pertinentes du contenu (par exemple,
+16
+--- Page 35 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+lesmots-clés,lesthèmesoulessentiments).Lesrecommandationssontensuitebasées
+surlescaractéristiquesducontenuquicorrespondentauxpréférencesdel’utilisateur.
+➢Recommandationcontextuelle: Cetypederecommandationcomprendlecontexte
+dans lequel elle est faite, comme la localisation de l’utilisateur, l’heure de la journée,
+l’âge ou le sexe. Les recommandations sont alors personnalisées en fonction de ces
+facteurscontextuels.
+➢Recommandationdeséquence: Lessystèmesdecettecatégorieanalysentlesséquences
+d’actions de l’utilisateur (par exemple, les clics ou les achats précédents) et génèrent
+desrecommandationsbaséessurlesséquencesd’actionsprécédentes.
+La figure 2.1 explique, avec un exemple, les deux types de systèmes de recommandation fil-
+tragecollaboratifetfiltragebasésurlecontenu.
+FIGURE 2.1 –TypesdessystèmesderecommandationNLP,(a)FiltrageCollaboratif,(b)Filtrage
+basésurlecontenu
+Notre projet consiste à développer un système de recommandation basé sur le contenu
+quiutilisedesinformationssurlespropriétésdesélémentspourrecommanderdeséléments
+similaires.
+2.1.7 DifférentesapplicationsdessystèmesderecommandationNLP
+Les systèmes de recommandation NLP ont de nombreuses applications dans différents
+domaines,telsque:
+17
+--- Page 36 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+➢E-commerce: Afinderecommanderdesproduitsenfonctiondespréférencesetdes
+achatspassésdel’utilisateur.Enanalysantlescommentaires,lesavisetlesdescriptions
+de produits, le système de recommandation peut fournir des recommandations plus
+pertinentesetpersonnaliséespourchaqueutilisateur.
+➢Médias sociaux : Les systèmes de recommandation NLP peuvent être utilisés pour
+recommanderdespublications,desvidéosoudespagesàsuivreenfonctiondespré-
+férencesdel’utilisateuretdesinteractionspassées.Enanalysantlescommentaires,les
+likes et les partages, le système de recommandation peut offrir des suggestions plus
+cibléesetindividualiséesàchaqueutilisateur.
+➢Servicesdestreaming: OnutiliseégalementdessystèmesderecommandationNLP
+dans les services de diffusion en continu pour recommander des films, des séries, de
+lamusiqueoudespodcastsenfonctiondespréférencesetdeshabitudesd’écoutede
+chaque utilisateur. En analysant les descriptions, les critiques et les titres de chaque
+contenu, le système de recommandation peut proposer des conseils mieux adaptés ,
+améliorantainsil’expériencedel’utilisateuretmaximisantsasatisfaction.
+➢Servicesderecrutement: Ilpeutégalementêtreutilisépourrecommanderdescan-
+didats en fonction des préférences et des compétences requises pour chaque poste.
+EnanalysantlesdescriptionsdepostesetlesCVdescandidats,lesystèmederecom-
+mandation peut fournir des recommandations plus précises et plus spécifiques pour
+chaqueemployeur.
+➢Services de voyage : Pour recommander des hôtels, des vols ou des restaurants, les
+systèmes de recommandation NLP peuvent être utilisés en fonction des préférences
+del’utilisateuretdesesréservationsantérieures.
+➢Assistanceàlasanté: Ilestpossibled’utilisercessystèmespouraiderlesprofession-
+nelsdelasantéàprendredesdécisionsmédicalesenrecommandantdestraitements,
+desmédicamentsoudesprotocolesdesoinsenfonctiondessymptômes,desantécé-
+dentsmédicauxetd’autresdonnéescliniques.
+LessystèmesderecommandationNLPpeuventêtreutilisésdansunevariétédedomaines
+pouroffrirdesrecommandationspersonnalisées,pertinentesetengageantes,cequipermet
+d’améliorerl’expérienced’utilisateuretd’optimiserlesrésultatspourlesentreprisesetlesor-
+ganisations.
+18
+--- Page 37 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+2.2 LefonctionnementdusystèmederecommandationNLP
+proposé
+NotresystèmederecommandationNLPproposépourlesmédiassociauxreposesurplu-
+sieursétapesclés:
+➢Collecte les interactions de l’utilisateur : Nous collectons les interactions des utili-
+sateurs, telles que les «likes» et les «dislikes», ainsi que les tendances actuelles sur le
+fil d’actualité. Ces interactions fournissent des informations précieuses sur les préfé-
+rencesetlesintérêtsdesutilisateurs.
+➢Modèle NLP pour l’analyse textuelle de topic : Nous utilisons un modèle de Traite-
+mentduLangageNaturel(NLP)pouranalyserlecontenutextueldesstatuts.cemodèle
+NLPidentifieles«topics»oulessujetsprincipauxabordésdanslesstatutsenutilisant
+destechniquestellesquelaclassificationdetexteoulamodélisationdethèmes.
+➢Rechercherdespublicationssimilairesdanslabasededonnées: Unefoisquele«to-
+pic»estidentifié,nousutilisonscetteinformationpourrechercherdansnotrebasede
+donnéesMongoDBdesstatutssimilaires.Nousutilisonsdesalgorithmesderecherche
+etdecorrespondancepourtrouverlesstatutsquiserapprochentleplusdece«topic».
+➢Recommandationdecontenussimilaires: Enutilisantlesrésultatsdelarecherche,
+nous générons des recommandations personnalisées en proposant à l’utilisateur des
+statutssimilairesàceuxqu’ilaaimésoutrendés.Celapermetd’offrirdesrecomman-
+dations pertinentes et adaptées aux intérêts de chaque utilisateur. En outre, le flux
+de contenu devient dynamique avec des publicités sponsorisées correspondant aux
+centresd’intérêtdel’utilisateur,ainsiquedesactualitésdemagazinesreflétantsespré-
+férences.Cetteapprochegarantituneexpérienceauxutilisateursoptimale.
+Grâceàcesdifférentesétapes,notresystèmederecommandationNLPbasésurlefiltrage
+ducontenuestcapabledefournirdesrecommandationspersonnaliséesetcibléesauxutilisa-
+teursdesmédiassociaux.Enanalysantleursinteractionsetenutilisantl’analysetextuellede
+«topic»,notresystèmeidentifiedespublicationssimilairesdansnotrebasededonnées,per-
+mettantainsideproposerdesrecommandationsadaptéesauxintérêtsdechaqueutilisateur.
+19
+--- Page 38 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+2.3 SystèmederecommandationbaséesurDeepLearning
+Danscettesection,nousallonsexplorerendétailslesdifférentestechniquesdeDeepLear-
+ning utilisées pour créer notre modèle de recommandation. Nous aborderons les méthodes
+clésquinouspermettrontd’identifierlessujetsd’intérêtdesutilisateurs.
+2.3.1 Prétraitementdesdonnées
+Nous allons explorer les techniques essentielles pour le prétraitement des données dans
+lecontextedessystèmesderecommandationbaséssurleNLP.
+2.3.1.1 Tokenisation
+Selon Manning et Schütze (1999) [9] : La tokenisation est une étape fondamentale dans
+letraitementdulangagenaturelquiconsisteàdiviseruntexteenunitésindividuellesappe-
+lées«tokens».Ceux-cipeuventêtredesmots,desexpressionsoumêmedescaractères,selon
+latâcheoul’applicationspécifique.L’objectifdelatokenisationestdesegmenterletexteen
+unitéssignificativesquipeuventêtreensuitetraitéesetanalysées.Lafigureci-dessous2.2ex-
+pliqueleprincipedelaTokenisation.
+FIGURE 2.2 –PrincipedeTokenizer,(a)avantTokenizer,(b)aprésTokenizer
+2.3.1.2 Paddingdeséquences
+SelonFrançoisChollet(2018)[10]:Lepaddingdeséquencepermetdes’assurerquetoutes
+lesséquencesd’entréeontlamêmelongueur.Dansdenombreuxcas,lestextespeuventavoir
+deslongueursvariables,cequipeutposerdesproblèmeslorsdel’utilisationdemodèlesd’ap-
+prentissage profond qui nécessitent des entrées de taille fixe. Il s’agit d’ajouter des éléments
+spécifiques(généralementdeszéros)àlafindesséquencespluscourtespourqu’ellesaientla
+mêmelongueurquelesséquencespluslongues.Lafigureci-dessous2.3expliqueleprincipe
+dePaddingdeséquences.
+20
+--- Page 39 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+FIGURE 2.3 –Principedepadsequences,(a)avantpadsequence,(b)apréspadsequence
+2.3.1.3 L’approcheId2Word
+L’approcheId2Word,égalementconnuesouslenomd’indexationdesmots,estunetech-
+nique utilisée dans le traitement du langage naturel pour attribuer un identifiant unique à
+chaquemotd’uncorpusdetexte.Aulieudereprésenterlesmotspardesvecteursdenombres
+réels, comme dans les approches d’embedding, l’Id2Word associe un identifiant numérique
+(ou token) à chaque mot. L’utilisation de l’approche Id2Word présente plusieurs avantages,
+notammentuneréductiondeladimensionnalitédesdonnées,unemeilleureefficacitédesto-
+ckageetunefacilitéd’utilisationdanslesmodèlesdetraitementdulangagenaturel.
+2.3.2 Vectorisationdesdonnées(WordEmbedding)
+LeWordEmbeddingarévolutionnélareprésentationdesmotsdansletraitementdulan-
+gage naturel. Plutôt que de les considérer comme des symboles isolés, le Word Embedding
+attribueàchaquemotunvecteurnumériquequicapturelesrelationssémantiquesetcontex-
+tuelles. Cette approche permet aux modèles de mieux comprendre la signification des mots
+dansuncontextespécifique,améliorantainsilaprécisiondestâchestellesquelaclassification
+detexte,latraductionautomatiqueetlessystèmesderecommandation.EnutilisantleWord
+Embedding,lesmodèlespeuventexploiterlessimilaritésentrelesmotsetsaisirlesnuances
+dulangagehumain[11].
+2.3.2.1 L’approcheWord2Vec
+L’approcheWord2VecestuneméthodepopulairedeWordEmbeddingquiviseàapprendre
+desreprésentationsvectoriellesdensespourlesmots.Ellepermetdecapturerlessimilarités
+21
+--- Page 40 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+sémantiquesetlesrelationsentrelesmotsdansuncorpusdetexte.Word2Vecsebasesurl’idée
+selonlaquellelesmotsayantdescontextessimilairesonttendanceàavoirdessignifications
+similaires.
+LaFigure2.4montrel’unedesimageslesplusfréquemmentutiliséesdansWord2Vec.La
+proximitésémantiqueentrecesmotsestéquivalenteàlaproximitémathématiquedesvaleurs
+vectoriellesentreeux.L’undesexemplessouventdonnésestl’équation“king-man+woman
+=queen”.Cequisepasseici,c’estquelavaleurvectorielleobtenueensoustrayantetenajou-
+tantlesvecteurslesunsauxautresestégaleauvecteurcorrespondantàl’expression“queen”.
+Onpeutcomprendrequelesmots“king”et“queen”sonttrèssimilaires,maisdesdifférences
+vectoriellesapparaissentuniquementenraisondeleurgenre.
+FIGURE 2.4 –Similaritédesmots
+IlexistedeuxmodèlesWord2Veccourammentutilisés:lemodèleSkip-grametlemodèle
+ContinuousBag-of-Words(CBOW).LemodèleSkip-gramviseàprédirelesmotsenvironnants
+àpartird’unmotcible,tandisquelemodèleCBOWpréditunmotcibleàpartirdesesmots
+environnants. Ces modèles permettent de générer des embeddings de mots riches en infor-
+mation.Cettedifférenceestmontréedanslafigure2.5suivante.
+FIGURE 2.5 –Skip-gramvsCBOW
+22
+--- Page 41 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+2.3.2.2 L’approcheTF-IDF
+L’approcheTF-IDF(TermFrequency-InverseDocumentFrequency)estuneméthodecou-
+rammentutiliséepourreprésenterlesmotsdansleNLP.Contrairementàl’approcheWord2Vec,
+TF-IDFestbaséesurunepondérationstatistiquedesmotsdansuncorpusdedocuments.
+TF(FréquencedesTermes)mesurel’importanced’unmotdansundocumentspécifique
+encalculantlenombred’occurrencesdumotdiviséparlenombretotaldemotsdansledocu-
+ment.IDF(FréquenceInversedesDocuments)mesurel’importanced’unmotdanslecorpus
+globalencalculantlelogarithmedunombretotaldedocumentsdiviséparlenombrededo-
+cumentscontenantlemot.
+LavaleurTF-IDFestobtenueenmultipliantlavaleurTFparlavaleurIDF.Ainsi,lesmots
+quiapparaissentfréquemmentdansundocumentmaisrarementdansleresteducorpusau-
+rontunevaleurTF-IDFélevée,cequiindiqueleurimportancerelative.
+L’équation2.1représentel’expressiondeTf-Idf.
+TF-IDF = TF ×IDF = TF ×log(N
+DF) (Eq.2.1)
+où
+N=Nombretotaldemots.
+DF=Nombrededocumentsquicontiennentletermeconsidéré.
+La Figure 2.6 représente le résultat de la fonction TF-IDF sur une phrase convertie par
+CountVectorizerdansl’étapeprécédente.
+FIGURE 2.6 –LaconversionduTF-IDF,(a)avantTF-IDF,(b)aprèsTF-IDF
+23
+--- Page 42 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+2.3.2.3 L’approcheOneHotEncoding
+L’approche One Hot Encoding est une méthode de représentation des données utilisée
+dansleNLP.Elleconsisteàreprésenterchaquemotoutokend’untexteparunvecteurbinaire
+dedimensionégaleaunombretotaldemotsdistinctsdanslecorpus.Danscettereprésenta-
+tion,touslesélémentsduvecteursontnuls,àl’exceptiond’ununiqueélémentquiestmisà1
+pourindiquerlaprésencedumotcorrespondant.Parexemple,supposonsquenotrecorpus
+contiennelesmots"MacOS","Windows"et"Linux".Chaquemotserareprésentéparunvec-
+teurdetaille3:[1,0,0]pour"MacOs",[0,1,0]pour"Linux"et[0,0,1]pour"Windows".Ainsi,
+chaquemotestreprésentéparunvecteurdistinct,etl’ensembledesvecteursformeunema-
+triceappeléelamatriceOneHotEncoding.L’avantagedel’approcheOneHotEncodingestsa
+simplicitéetsoninterprétabilité.Cependant,cetteméthodepeutconduireàdesvecteursde
+grandedimension,enparticulierpourlescorpusdegrandetailleavecunvocabulaireétendu.
+Deplus,ellenecapturepaslesinformationssémantiquesourelationnellesentrelesmots,car
+chaquemotestconsidérécommeindépendantdesautres.Lafigureci-dessous2.7explique
+leprincipeOneHotEncoding.
+FIGURE 2.7 –ExempledeOneHotEncoding
+⇒DanslesCNNetlesLSTM,lacouched’embeddingestgénéralementbaséesurword2vec
+oudesembeddingsdemotspré-entraînés,telsqueGloVeouFastText,plutôtquesurl’enco-
+dageone-hotouTF-IDF.Cestechniquesd’embeddingcaptentlesrelationssémantiquesentre
+lesmotsetfournissentdesreprésentationsplussignificativespourlesdonnéestextuelles.
+Danslasectionsuivante,nousexamineronsdeplusprèslefonctionnementdesmodèles
+de deep learning dans le contexte des systèmes de recommandation basés sur le traitement
+dulangagenaturel.
+24
+--- Page 43 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+2.3.3 ModèlesdedeeplearningpourlarecommandationbaséesurNLP
+Danscettepartie,nousexploreronsdifférentesarchitecturesdemodèlesdedeeplearning
+pourlarecommandationbaséesurleNLP.NousaborderonsspécifiquementlesmodèlesCNN
+(Convolutional Neural Networks), LSTM (Long Short-Term Memory), BLSTM(Bidirectional
+LongShort-TermMemory)etGRU(GatedRecurrentUnit)quisontlargementutilisésdansle
+domainedelarecommandation.Nousdétailleronslefonctionnementdechaquemodèle,en
+mettantl’accentsurleurcapacitéàtraiteretàextrairedesinformationsàpartirdedonnées
+textuelles.
+2.3.3.1 ConvolutionalNeuralNetworks(CNN)
+UnConvolutionalNeuralNetworks(CNN),égalementappeléréseaudeneuronesconvo-
+lutifs,estunearchitecturederéseauneuronalutiliséedansledomainedutraitementdulan-
+gage naturel (NLP) pour la compréhension et l’analyse de texte. Les CNN sont initialement
+conçuspourlavisionparordinateur,maisilsontétéadaptésavecsuccèspourletraitementde
+texte.Ilssontcapablesd’apprendredesreprésentationshautementdiscriminantesdesdon-
+néestextuelles[12].L’architecturedumodèleCNNestillustréedanslafigure2.8.
+FIGURE 2.8 –L’architecturedumodèleCNNdansledomaineNLP
+L’architecturedesCNNcomprendplusieurscouchesclésquipermettentd’extrairedesca-
+ractéristiquespertinentesàpartirdesdonnéestextuelles.Voiciunedescriptiondecescouches:
+1.Couche d’entrée : La première couche du CNN reçoit les données textuelles en tant
+que séquences de mots ou de caractères. Chaque mot est généralement représenté
+par un vecteur d’embedding pré-entraîné, qui capture les informations sémantiques
+etcontextuelles.
+2.Couches de convolution : Les couches de convolution sont responsables de la dé-
+tectiondemotifsetdecaractéristiquesdanslesdonnéestextuelles.Ellesutilisentdes
+25
+--- Page 44 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+filtres convolutifs qui se déplacent sur les séquences de mots ou de caractères pour
+extrairedesinformationslocales.Différentsfiltrespeuventêtreutiliséspourcapturer
+différentescaractéristiques,telsquelesn-grammesoulesmotifssyntaxiques.
+3.Couchesdepooling: Lescouchesdepoolingréduisentladimensionnalitédescarac-
+téristiquesextraitesparlescouchesdeconvolution.Lepoolingpeutêtreréaliséenuti-
+lisantdesopérationstellesquelemaxpoolingouleaveragepooling,quiagrègentles
+valeursdescaractéristiquessurdesfenêtresdetaillefixe.
+4.La couche de flatten : est responsable de la transformation des caractéristiques spa-
+tialesmultidimensionnellesenunereprésentationunidimensionnelle.Ellepermetde
+convertirlesinformationsspatialesenuneséquencelinéaire,quipeutensuiteêtreuti-
+liséecommeentréepourlescouchesfully-connected.
+5.Couchesfully-connected: Aprèslescouchesdeconvolutionetdepooling,lescarac-
+téristiquesextraitessontaplatiesetconnectéesàdescouchesfully-connected(entiè-
+rement connectées). Ces couches sont responsables de l’apprentissage des relations
+entrelescaractéristiquesetlagénérationdereprésentationsdenses.
+6.Couchedesortie: LacouchedesortieduCNNeffectuelaclassificationoulaprédic-
+tion finale en utilisant des fonctions d’activation appropriées. Dans le contexte de la
+recommandationdetexte,ellepeutêtreutiliséepourprédirelespréférencesoulesin-
+térêtsdesutilisateursenfonctiondesdonnéestextuelles.
+LaFigure2.9représentecettearchitecturedeCNN:
+FIGURE 2.9 –L’architecturedumodèleCNNdeclassificationdetexte
+26
+--- Page 45 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+EnutilisantcettearchitecturedeCNN,lessystèmesderecommandationdetextepeuvent
+exploiterlesinformationscontextuellesetsémantiquespourgénérerdesrecommandations
+plusprécisesetpertinentes.Cependant,ilestimportantdeprendreencomptelesdéfisspé-
+cifiques liés à la taille des séquences de texte, au déséquilibre des données et au choix des
+hyperparamètrespouroptimiserlesperformancesdumodèle.
+2.3.3.2 LongShort-TermMemory(LSTM)
+LongShort-TermMemory(LSTM),quisignifieMémoireLongueàCourtTermeenfrançais,
+estunearchitecturedeRecurrentNeuralNetwork(RNN)conçuepourrésoudreleslimitations
+desRNNtraditionnelsdanslacaptureetlapréservationdesdépendancesàlongtermedans
+lesdonnéesséquentielles.IlaétéintroduitparHochreiteretSchmidhuberen(1997)[13].Les
+RNN traditionnels sont confrontés au problème de disparition du gradient ( vanishing gra-
+dients),oùlesgradientsdiminuentexponentiellementàmesurequ’ilssepropagentenarrière
+dans le temps, ce qui rend difficile l’apprentissage des dépendances à long terme. La Figure
+2.10expliquecettecaractéristiquedeRNN.
+FIGURE 2.10 –L’architecturedumodèleRNN
+Dans l’algorithme de RNN, une seule fonction d’activation (activation function, AF) est
+utilisée. Cette fonction est la tangente hyperbolique (tanh), elle est exprimée par l’équation
+2.2etdanslaFigure2.11.
+tanh(x)=ex−e−x
+exe−x(Eq.2.2)
+où:
+xt:L’entrée.
+ht−1:Lacouchecachéeprécédente.
+ht:Lacouchecachéecourante.
+LaFigure2.11montrelastructureinternedeRNN:
+27
+--- Page 46 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+FIGURE 2.11 –LastructureinternedeRNN
+LesLSTMrésolventceproblèmeenintroduisantunecelluledemémoirequipermetaux
+informationsdecirculeràtraversleréseausurdelonguespériodesdetempssansêtrediluées
+ouperdues.Lecomposantcléd’uneunitéLSTMestlacelluledemémoire,quiestresponsable
+dustockageetdelamiseàjourdesinformationsdansletemps.Chaquecelluledemémoire
+estcomposéedetroisportesprincipales:
+— Ported’entrée(InputGate):Elledéterminelaquantitéd’informationsnouvellesàajou-
+teràl’étatdelamémoireàlongtermeenfonctiondel’entréeactuelleetdel’étatcaché
+précédent.
+— Ported’oubli(ForgetGate):Ellecontrôlelaquantitéd’informationsquidoitêtresup-
+priméedel’étatdelamémoireàlongterme,permettantainsideconserveruniquement
+lesinformationspertinentes.
+— Portedesortie(OutputGate):Elledéterminelaquantitéd’informationsàextrairede
+l’étatdelamémoireàlongtermepourêtreutiliséeentantquesortiedelacelluleLSTM.
+Donc, la mémoire de LSTM est plus importante que le RNN. Le Figure 2.12 exprime l’ar-
+chitecturedel’algorithmedeLSTM.
+FIGURE 2.12 –L’architecturedeLSTM
+28
+--- Page 47 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+Nous remarquons que LSTM se diffère par rapport à RNN, par le nombre des fonctions
+d’activations.RNNutiliseuneseulefonction,alorsqueLSTMestconstruitparcinqfonctions
+desigmoidettanhafindereformulerlesquatrestatesquisont:
+– Forgategate(f).
+– Inputgate(i).
+– Outputgate(o).
+– Cellstate(c).
+Les réseaux LSTM sont couramment utilisés dans une variété de tâches impliquant des
+donnéesséquentielles,grâceàleurcapacitéàcapturerlesdépendancesàlongterme.
+2.3.3.3 BidirectionalLongShort-TermMemory(BLSTM)
+BidirectionalLongShort-TermMemory(BLSTM)estunevariantedel’architectureLSTM
+(Long Short-Term Memory) qui intègre un traitement bidirectionnel des données séquen-
+tielles. Il combine deux couches LSTM, l’une traitant la séquence dans la direction avant et
+l’autredansladirectionarrière.CelapermetauBLSTMdecaptureràlafoislecontextepassé
+etfutur.
+DansunBLSTM,laséquenced’entréeestalimentéedansdeuxcouchesLSTMdistinctes,
+l’unetraitantlaséquencedansladirectionavant,dedébutàfin,etl’autrelatraitantdansla
+directionarrière,definàdébut.ChaquecoucheLSTMmaintientsespropresétatscachéset
+étatsdecellule.LessortiesdesdeuxcouchesLSTMsontgénéralementconcaténéesoucom-
+binées d’une manière quelconque pour produire la sortie finale du BLSTM. La Figure 2.13
+montrelastructureinternedeBLSTM.
+FIGURE 2.13 –LastructureinternedeBLSTM
+LefonctionnementduBLSTMsediviseendeuxparties:
+1.Propagationavant(forwardpass):L’entréeséquentielleestalimentéedansleLSTMde
+l’ordre direct et génère une séquence d’états cachés (− →h) correspondant à chaque instant de
+29
+--- Page 48 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+temps.Chaqueétatcachéestcalculéenfonctiondel’étatcachéprécédentetd’entréeactuelle.
+2.Propagationarrière(backwardpass):L’entréeséquentielleestalimentéedansleLSTM
+del’ordreinverseetgénèreuneséquenced’étatscachés(← −h)correspondantàchaqueinstant
+detemps.Chaqueétatcachéestcalculéenfonctiondel’étatcachésuivantetd’entréeactuelle.
+2.3.3.4 GatedRecurrentUnit(GRU)
+GatedRecurrentUnit(GRU),estuneautrearchitecturederéseauneuronalrécurrent(RNN)
+quiestsimilaireauLSTM(LongShort-TermMemory).IlaétéproposéparChoetal.en2014
+comme une alternative plus simple et légère au LSTM, tout en conservant une bonne capa-
+citédemodélisationdesdépendancesàlongterme[14].LeGRUsecomposeégalementd’une
+cellule de mémoire, mais il utilise un mécanisme de portes légèrement différent de celui du
+LSTM.ContrairementauLSTM,leGRUn’apasdeported’oubliexplicite.Aulieudecela,com-
+prenddeuxportesprincipalesquirégulentlefluxd’informations:
+— Porte de réinitialisation (Reset Gate) : Contrôle la quantité d’informations provenant
+del’étapeprécédentequidoitêtreoubliéeouignorée.Elleprendencomptel’étatca-
+chéprécédentetl’entréecourantepourdéciderdel’informationàréinitialiserdansla
+celluledemémoire.Cetteportepermetdecapturerlesdépendancesàcourtterme.
+— Ported’activation(UpdateGate):Déterminelaquantitéd’informationsprovenantde
+l’étapeprécédentequidoitêtretransmiseàl’étapeactuelle.Ellecontrôlelamiseàjour
+de l’état de la cellule de mémoire en fonction de l’état caché précédent et de l’entrée
+courante.Cetteportepermetdecapturerlesdépendancesàlongterme.
+LaFigure2.14exprimel’architecturedel’algorithmedeGRU:
+FIGURE 2.14 –L’architecturedeGRU
+30
+--- Page 49 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+Leséquations2.3mathématiquesdécrivantlescalculsduGRU:
+rt=σ(Wr·[ht−1,xt]br)
+zt=σ(Wz·[ht−1,xt]bz)
+Θht=tanh(W·[rt⊙ht−1,xt]b)
+ht=(1−zt)⊙ht−1zt⊙Θht(Eq.2.3)
+Ceséquationsreprésententlesmisesàjourdelaportederéinitialisation(resetgate),de
+laported’activation(updategate),del’étatcandidatetdel’étatcaché(hiddenstate)dansle
+GRU.Lessymboles σreprésententlafonctionsigmoïde, tanhreprésentelafonctiontangente
+hyperbolique, ·représente la multiplication matricielle, ⊙représente la multiplication élé-
+mentparélément, Wr,Wz,Wsontlesmatricesdepoids, br,bz,bsontlesbiais, ht−1etxtsont
+respectivementl’étatcachéprécédentetl’entréeàl’instant t,rtestlaportederéinitialisation,
+ztestlaported’activation, Θhtestl’étatcandidat,et htestl’étatcachémisàjour.
+2.3.4 Protocolesexpérimentauxd’évalueretaméliorerlesperformances
+desmodèles
+Dans cette partie, nous explorons différentes métriques d’évaluation. De plus, nous exa-
+minons en détail le phénomène de l’overfitting et proposons des stratégies efficaces pour le
+combattre.
+2.3.4.1 Métriquesd’évaluation
+Pourmesurerlaperformancedenotresystèmederecommandationproposé,nousavons
+utilisé les protocoles Accuracy, Confusion Matrix, Recall et Precision. Pour faciliter l’explica-
+tiondecesprotocoles,noussupposonsdeuxtypesd’instances:positivesetnégatives,desorte
+qu’unecomparaisonentrelesétiquettesréellesetpréditesdonnequatrecas:
+•TP(TruePositive): LeTPseproduitlorsquenotremodèleidentifiecorrectementune
+instancecommepositivealorsqu’ellel’estenréalitépositive.
+•TN(TrueNegative): LeTNseproduitlorsquenotremodèleidentifiecorrectementune
+instancecommenégativealorsqu’ellel’estenréaliténégative.
+•FP(FalsePositive): LeFPseproduitlorsquenotremodèleidentifieàtortuneinstance
+commepositive,alorsqu’elleestenfaitnégative.
+31
+--- Page 50 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+•FN(FalseNegative): LeFPseproduitlorsquenotremodèleidentifieàtortuneinstance
+commenégative,alorsqu’elleestenfaitpositive.
+Ces mesures d’évaluation sont exprimées respectivement par les équations 2.4-2.5-2.6 et la
+figure2.15:
+—Accuracy : L’accuracy, mesure la proportion de prédictions correctes par rapport au
+nombre total d’échantillons. C’est la métrique globale utilisée pour évaluer la perfor-
+manceglobaledumodèle.L’accuracyestcalculéecommesuit:
+Accuracy =∑TP+TN
+∑TP+FP+FN+TN(Eq.2.4)
+—Recall:Lerecall,mesurelacapacitédumodèleàdétecterlesvraispositifsd’uneclasse
+donnée.Ilreprésenteleratioentrelenombredevraispositifspréditsetlenombretotal
+devraispositifsréels.Lerecallestcalculécommesuit:
+Recall =∑TP
+∑TP+FN(Eq.2.5)
+—Précision :Laprécisionmesurelaproportiondeprédictionspositivescorrectesparmi
+touteslesprédictionspositiveseffectuéesparlemodèle.Ellepermetd’évaluerlaqua-
+litédesprédictionspositivesdumodèle.Laprécisionestcalculéecommesuit:
+Précision =∑TP
+∑TP+FP(Eq.2.6)
+—Matricedeconfusion :Lamatricedeconfusiondanslafigure2.15fournituneévalua-
+tion détaillée des performances du modèle par classe. Elle répertorie les prédictions
+effectuées par le modèle pour chaque classe, en comparaison avec les véritables éti-
+quettes de classe. La matrice de confusion est souvent utilisée pour calculer d’autres
+métriquestellesquelerecalletlaprécision.
+FIGURE 2.15 –lamatricedeconfusion
+32
+--- Page 51 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+2.3.4.2 Overfitting
+L’Overfitting est un problème courant dans le Machine Learning (ML) et Deep Learning
+(DL)oùunmodèleperformeextrêmementbiensurlesdonnéesd’entraînementmaiséchoue
+à généraliser correctement sur de nouvelles données inconnues. Cela se produit lorsque le
+modèle devient trop complexe et commence à mémoriser ou à "surapprendre" le bruit et
+les détails des données d’entraînement, au lieu de capturer les schémas ou relations sous-
+jacentes.DanslesmodèlesdeNLP,certainsmotspeuventêtreraresouspécifiquesaucorpus
+d’entraînement.Silemodèledevienttropspécialisédanscesmotsrares,ilpeutavoirdumal
+àgénéralisercorrectementlorsqu’ilestconfrontéàdenouveauxmotsouàdesmotspeufré-
+quentsdanslesdonnéesdetest.Lafigure2.16lemontreclairement.
+FIGURE 2.16 –OverfittingdansleDeepLearning
+2.3.4.3 Solutionspourprévenirl’overfitting
+L’overfittingestunproblèmecourantdansledeeplearning,maisilexisteplusieurstech-
+niques pour le prévenir et améliorer les performances des modèles. Deux des solutions les
+pluscourammentutiliséessontledropoutetl’earlystopping.
+—Dropout : Le dropout est une technique de régularisation très efficace qui consiste à
+désactiverdemanièrealéatoireuncertainpourcentagedeneuronespendantl’entraî-
+nement.Celaforceleréseauànepastropdépendredecertainsneuronesspécifiques
+etfavoriseunereprésentationplusrobustedesdonnées.Ledropoutpermetderéduire
+l’overfitting en évitant que le réseau ne mémorise trop les exemples d’entraînement
+spécifiques,toutenfavorisantunegénéralisationplussolideauxnouvellesdonnées.
+—Earlystopping :L’earlystoppingestuneautretechniquepopulairepourprévenirl’over-
+fitting.Elleconsisteàarrêterl’entraînementdumodèledèsquelesperformancessur
+un ensemble de validation commencent à se dégrader. L’idée sous-jacente est que le
+33
+--- Page 52 ---
+CHAPITRE2. SYSTÈMEDERECOMMANDATIONNLPPROPOSÉ
+modèle atteint son point optimal lorsque les performances sur les données de vali-
+dation cessent de s’améliorer et commencent à se détériorer. L’early stopping permet
+d’équilibrerlacapacitédegénéralisationetoverfittingauxdonnéesd’entraînement.
+⇒Enutilisantcestechniques,ainsiqued’autresméthodesderégularisationtellesquelaré-
+ductiondelatailledumodèle,lanormalisationdesdonnéesetl’augmentationdesdonnées,
+ilestpossibledeprévenirl’overfittingetd’améliorerlesperformancesdesmodèlesdeDL.
+Conclusion
+Aucoursdecechapitre,nousavonsd’abordfaituneprésentationglobaledusystèmede
+recommandations.Ensuite,nousavonsexpliquélefonctionnementdenotresystèmedere-
+commandation. Enfin, nous avons parlé de l’approche de recommandation basée sur l’ap-
+prentissageprofond.Lechapitresuivantestréservéàlaconceptionetàl’analysedesbesoins.
+34
+--- Page 53 ---
+CHAPITRE3
+CONCEPTIONETARCHITECTUREDU
+PROJET
+35
+--- Page 54 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+Introduction
+Danslechapitreprécédent,nousavonsdiscutédesnotionsclésutiliséesdanslasolution
+que nous proposons. Dans ce chapitre, nous allons entamer la phase d’analyse, de spécifi-
+cation et de conception. Nous commencerons par identifier les acteurs et effectuerons une
+analyseglobalepourspécifierlesbesoinsfonctionnelsetnonfonctionnelsduprojet.Ensuite,
+nous présenterons les diagrammes de cas d’utilisation, les diagrammes de classes, les dia-
+grammesdeséquences.Nousintroduironsensuitelebacklogduproduitquenoussuivrons
+tout au long de notre projet. Enfin, nous présenterons l’architecture de notre application et
+l’environnement de travail. À la fin de cette phase, nous aurons un modèle complet, cohé-
+rentetfiablequireflètelesbesoinsdel’entreprisetoutentenantcomptedesexigencesetdes
+contraintesdelaréalisation.
+3.1 Spécificationdesbesoins
+Laspécificationdesbesoinsimpliqueunecompréhensionapprofondiedesbesoinsetdes
+exigences afin de concevoir le système et d’en fournir une description opérationnelle. Cette
+étape permet de structurer l’ensemble du système et d’identifier les acteurs impliqués. En-
+suite, nous détaillerons les exigences fonctionnelles et non fonctionnelles correspondantes,
+enfournissantunelistedétailléedesfonctionnalitésattenduesdusystèmeainsiquedescontraintes
+etdescritèresdeperformance.
+3.1.1 Identificationdesacteurs
+«Un acteur est l’idéalisation d’un rôle joué par une personne externe, un processus ou une
+chosequiinteragitavecunsystème.»NotrePlatformesecomposed’unseulacteursuivant:
+—Utilisateur :Unepersonnequiutiliselaplateformepouraccéderàsesfonctionnalités
+etservices.
+3.1.2 Besoinsfonctionnels
+Les besoins fonctionnels sont les exigences spécifiques d’un système informatique qui dé-
+criventlesfonctionnalitésetlesactionsqu’ildoitêtrecapabled’effectuerpourrépondreaux
+36
+--- Page 55 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+besoinsdesutilisateurs.
+Lesbesoinsfonctionnelsassociésànotresolutionserontprésentéscommesuit:
+—Inscription :Lesutilisateurss’inscriventenfournissantlesinformationsrequisestelles
+queleurnom,leuradressee-mailetleurmotdepasse.
+—Authentification : Les utilisateurs peuvent se connecter en saisissant leur adresse e-
+mailetleurmotdepassepouraccéderàleurespacepersonnel.
+—Réinitialisation de mot de passe : Les utilisateurs peuvent réinitialiser leur mot de
+passe en fournissant un code de vérification envoyé par e-mail. Une fois le code et
+l’emailvalidés,ilspeuventchangerleurmotdepasse.
+—Gestion de profil : Les utilisateurs peuvent consulter et modifier leurs informations
+personnellessurlaplateforme.
+—Gestion des messages : Les utilisateurs peuvent consulter leurs conversations avec
+d’autresutilisateursetleurenvoyerdesmessages.
+—Gestion des publications : Les utilisateurs peuvent créer des publications, explorer
+lespublicationsexistantes,supprimerleursproprespublications,partagerdespubli-
+cations,réagirauxpublications,ajouterdescommentairesetsupprimerleurspropres
+commentaires.Ilspeuventégalementconsulterlescommentairesd’autresutilisateurs.
+—Recommandation de contenu personnalisé : Les utilisateurs reçoivent des recom-
+mandations de contenu basées sur l’apprentissage approfondi, en fonction de leurs
+préférencesetdeleurhistoriqued’interaction.Celapeutincluredesrecommandations
+depublications,decontenussponsorisésetd’actualités.
+3.1.3 Besoinsnonfonctionnels
+Lesbesoinsnonfonctionnelssontdesexigencesetdescritèresessentielspourassurerla
+qualitéetlaperformanced’unsystème,indépendammentdesesfonctionnalitésspécifiques.
+Notresystèmedoitrespecterlesexigencesnonfonctionnellessuivantes:
+—Convivialité: lesystèmedoitêtrefacileàutiliseretàcomprendrepourlesutilisateurs.
+—Évolutivité: Lesystèmedoitêtrecapabledes’adapterauxbesoinsfutursetdecroître
+avecl’entreprise.
+—Sécurité: Lesystèmedoitgarantirlaconfidentialité,l’intégritéetladisponibilitédes
+données.
+—Maintenabilité et scalabilité : Le code source doit être lisible, compréhensible pour
+37
+--- Page 56 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+assurersonétatévolutifetextensibleauxbesoinsdel’entreprise.
+—Laperformance: Lesystèmedoitexécutersesfonctionnalitésdemanièreefficaceet
+efficiente,entenantcomptedecritèrestelsquelavitesse,letempsderéponse,laca-
+pacitédetraitementetlaconsommationderessources.
+3.2 Étudeanalytique
+CettesectionconcernelaprésentationdesdiagrammesUMLdenotreapplication.
+3.2.1 Diagrammedecasd’utilisationgénéral
+Lesdiagrammesdecasd’utilisationsontdesdiagrammesUMLquipermettentd’avoirune
+vued’ensemblestatiqueducomportementfonctionneld’unsystèmelogiciel.
+Pourclarifierlesexigencesfonctionnellesetéliminertouteambiguïté,nousallonsreprésenter
+visuellementlesattentesdel’utilisateurdusystèmeàl’aided’undiagrammedecasd’utilisa-
+tiongénéral,commeillustrédanslafigure3.1ci-dessous.Cettereprésentationvisuellefacili-
+teralacompréhensionetlacommunicationdesbesoinsentrelespartiesprenantes.
+FIGURE 3.1 –Diagrammedecasd’utilisationgénéral
+38
+--- Page 57 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+3.2.2 Diagrammedeclasseglobal
+Lediagrammedeclassesjoueunrôleessentieldanslamodélisationorientéeobjetenof-
+frantunereprésentationvisuelledelastructureinterned’unsystème.Ilpermetdereprésenter
+de manière abstraite les objets qui interagissent pour accomplir les cas d’utilisation. Le dia-
+gramme de classes fournit une vue globale de l’organisation, de la structure et des relations
+entre les classes, ainsi que de leurs attributs, dans un système logiciel. Dans la figure 3.2 ci-
+dessous,nousprésentonslediagrammedeclasseglobal.
+FIGURE 3.2 –Diagrammedeclasseglobal
+3.3 PilotageduprojetavecScrum
+CettesectionprésenteleBacklogduproduitetlaplanificationdesreleases.
+3.3.1 LeBacklogduproduit
+Le tableau 3.1 représente le Product Backlog, qui est l’élément central de la méthodolo-
+gieScrum,jouantunrôlecrucialdanslagestiondudéveloppementduproduit.Ilreprésente
+l’ensembledesfonctionnalitésessentielles,appelées"userstories",quidécriventendétaille
+produitsouhaité.Dansnotrecontextespécifique,leBacklogproduiteststructuréenutilisant
+leschampssuivants:
+39
+--- Page 58 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+❍ID:Unidentifiantuniqueattribuéàchaqueuserstory,permettantdelesidentifierde
+manièredistincte.
+❍Description(Userstory): Unedescriptiondétailléedutravailàréaliser,spécifiantles
+fonctionnalitésattenduesetlesexigencesassociées.
+❍Priorité: Unparamètredéterminantl’ordredanslequellestâchesdoiventêtreeffec-
+tuées,ensebasantsurleurvaleurrelativepourleproduit.
+TABLEAU 3.1 –Backlogdeproduit
+IDFonctionnalité Description Priorité
+1InscriptionEn tant qu’utilisateur, je souhaite pouvoir
+m’inscriresurlaplateforme.Haute
+2AuthentificationEn tant qu’utilisateur, je souhaite pouvoir
+m’authentifierfacilementsurlaplateforme.Haute
+3.1Réinitialisation de
+mot de passe par
+emailEntantqu’utilisateur,jesouhaiteavoiraccès
+àunformulairederéinitialisationdemotde
+passepourpouvoirsaisirmonadressee-mail
+associéeàmoncompte.Haute
+3.2VérificationdecodeEntantqu’utilisateur,jesouhaitepouvoirsai-
+sir le code de vérification reçu par e-mail et
+vérifier s’il est valide ou non pour récupérer
+moncompte.Moyenne
+3.3Changement de mot
+depasseEn tant qu’utilisateur, je souhaite pouvoir
+changer mon mot de passe une fois le code
+devérificationvalidé.Moyenne
+4.1consultationdeprofilEn tant qu’utilisateur, je souhaite pouvoir
+consultermonprofil.Haute
+4.2ModificationdeprofilEn tant qu’utilisateur, je souhaite pouvoir
+mettreàjourlesinformationsdemonprofil.Moyenne
+5.1consultation des
+conversationsEntantqu’utilisateur,jeveuxpouvoiraccéder
+àmesconversations.Moyenne
+5.2EnvoidemessagesEn tant qu’utilisateur, je veux pouvoir en-
+voyerunmessageàunautreutilisateur.Moyenne
+40
+--- Page 59 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+6.1Creation des publica-
+tionsEn tant qu’utilisateur, je veux pouvoir créer
+despublications.Haute
+6.2Explorer les publica-
+tionsEn tant qu’utilisateur, je veux pouvoir ex-
+plorer les publications publiées sur la plate-
+forme.Haute
+6.3Suppression des pu-
+blicationsEntantqu’utilisateur,jeveuxpouvoirsuppri-
+mermesproprespublications.Moyenne
+6.4Partage des publica-
+tionsEn tant qu’utilisateur, je veux pouvoir parta-
+gerdespublications.Moyenne
+6.5Réaction aux publica-
+tionsEn tant qu’utilisateur, je veux pouvoir réagir
+auxpublications.Moyenne
+6.6Ajout de commen-
+tairesEntantqu’utilisateur,jeveuxpouvoirajouter
+descommentairesauxpublications.Moyenne
+6.7Suppression de com-
+mentairesEntantqu’utilisateur,jeveuxpouvoirsuppri-
+mermesproprescommentaires.Faible
+6.8Consultation des
+commentairesEntantqu’utilisateur,jeveuxpouvoirconsul-
+terlescommentairesdesautresutilisateurs.Faible
+7Recommandation in-
+telligenteEn tant qu’utilisateur, je souhaite bénéficier
+d’une recommandation personnalisée basée
+sur mes préférences et mon historique de
+reaction,améliorantainsimonexpérience.Forte
+LeProductBacklogestunoutildynamique,évoluanttoutaulongduprojet.Ilestconstam-
+mentréviséetadaptéenfonctiondesbesoinschangeantsduproduit,desretoursdesutilisa-
+teursetdesnouvellesdécouvertes.LagestionefficaceduProductBacklogestessentiellepour
+laplanificationetl’exécutionréussiesdesitérationsoudessprintsdanslecadredelamétho-
+dologieScrum.
+3.3.2 Planificationdesreleases
+Pour s’assurer que notre travail est bien organisé, il est essentiel d’organiser une réunion
+deplanificationunefoisqueleBacklogduProduitaétéétabli.Pournotreprojet,nousavons
+41
+--- Page 60 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+décidédelediviserendeuxreleasesdistinctes,commedécritci-dessousdanslafigure3.3.
+FIGURE 3.3 –Planificationdesreleases
+3.4 Architecturedelasolution
+Aprésl’identificationdesbesoinsetlaplanificationduprojetavecScrum,parlerdel’archi-
+tecture de la solution s’impose. Nous commençons par l’architecture logique. Ensuite, nous
+dessinonslediagrammedespaquetagesglobaletnousterminonsavecl’architecturephysique
+denotreapplication.
+3.4.1 DéveloppementFullstack
+NousavonsdécidédedévelopperuneapplicationFullstackaveclestechnologiesReactJS
+etFlask.
+Le développement Full stack fait référence au développement d’une application end-to-
+end,ycomprislapartiefront-endetlapartieback-end.Lefront-endestprésentéparlesin-
+terfacesutilisateursetleback-endsecomposedelalogiquemétieretdesworkflowsdel’ap-
+plication.Lafiguresuivante3.4illustreleDéveloppementFullstack.
+42
+--- Page 61 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+FIGURE 3.4 –DéveloppementFullstack
+3.4.2 Coucheetniveau
+Layersoucouchessontdesséparationslogiquesducode.C’estunemanièred’organiserle
+coded’unefaçonlogiquesuivantleursdifférentesfonctions.
+Del’autrecoté,Tiersouniveauxsontlesemplacementsphysiqueoùlesdifférenteslayers
+sontdéployésets’exécutent.
+3.4.3 Architecturelogiqueduprojet
+Notreprojetsecomposed’unfront-endavecReactJsetd’unback-endavecflask:
+•Flask:EstunframeworkweblégeretflexibleécritenlangagedeprogrammationPy-
+thon, Il est employé pour développer des applications web rapidement, offrant des
+fonctionnalitésfondamentalestellesqueleroutage,lesrequêtesHTTPetlerendudes
+templates.Leback-endestcomposéde3couches.Unecoucheprésentationsuivantle
+modèleMVC(modèle-vue-contrôleur).L’objectifglobalduMVCestdeséparerles
+aspectstraitement,donnéesetprésentation,etdedéfinirlesinteractionsentrecestrois
+aspects.Deuxautrescouchesmétieretaccèsauxdonnéessontregroupéesensemble
+danslacouchelogiquemétier[15].
+•ReactJS:EstunebibliothèqueJavaScriptopen-sourcedéveloppéeparFacebook.Elle
+estprincipalementutiliséepourconstruiredesinterfacesutilisateurinteractivesetré-
+actives.Reactpermetdecréerdescomposantsréutilisablesetmodulairesquisemettent
+àjourdemanièreefficaceetefficacelorsquel’étatdesdonnéeschange[16].
+Lefront-endetleback-endcommuniquentàtraverlesrequêtesetlesréponsesàtravers
+leprotocoleHTTP.
+43
+--- Page 62 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+3.4.4 Diagrammedepaquetagesglobal
+Notresystèmeestcomposéprincipalementdetroispaquetages:leFront-End,leBack-End
+etlesprocédurestockées,commelemontrelafigure3.5.
+FIGURE 3.5 –DiagrammedePackageGlobal
+Nousexpliquonslespaquets:
+1.Front-End :
+— Components: LescomposantssontlesélémentsdebasedeReact.Ilsencapsulent
+lalogiqueetl’interfaceutilisateurd’unepartiespécifiquedel’application.Lescom-
+posantspeuventêtreréutilisablesetmodulaires,cequifacilitelaconstructiond’in-
+terfacesutilisateurinteractives.
+— Pages: DansReact,lespagespeuventêtreconsidéréescommedescomposantsspé-
+cifiques qui représentent des vues spécifiques de l’application. Elles peuvent re-
+grouperplusieurscomposantspourreprésenterunepagecomplète.
+— Services: Dans le contexte de React, les services font référence à des modules ou
+44
+--- Page 63 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+des classes utilisées pour effectuer des opérations spécifiques, telles que l’appel à
+desAPIexternes,lagestiondesdonnées,etc.Lesservicessontgénéralementutilisés
+pourséparerlalogiquemétierdelalogiquedeprésentationdanslescomposants.
+2.Back-End :
+— Modèles(Models): LesmodèlesdansFlaskfontréférenceàlacouchededonnées
+de l’application. Ils représentent la structure des données et la logique de mani-
+pulation des données. Les modèles sont généralement définis à l’aide d’un ORM
+(Object-RelationalMapping)telqueMongoengine.
+— Services(Services): Les services dans le backend Flask sont responsables du trai-
+tement des requêtes HTTP et de la manipulation des données. Ils contiennent la
+logiquemétierdel’application,interagissentaveclesmodèlesetpréparentlesdon-
+néesàrenvoyerenréponse.Lesservicessontgénéralementdesclassesoudesmo-
+dulesregroupantdesfonctionnalitésspécifiques.
+— Contrôleurs(Controllers): Flask suit le modèle de conception MVC (Modèle-Vue-
+Contrôleur),oùlesvuesfontofficedecontrôleurs.LescontrôleursdansFlaskgèrent
+lalogiquedel’applicationencoordonnantlesactionsentrelesmodèlesetlesvues.
+Ils agissent comme une couche intermédiaire entre les modèles et les vues pour
+traiterlesactionsdel’utilisateur.
+3.ProcéduresStockées :MongoDBAtlasestunservicedebasededonnéescloudentiè-
+rementgéréproposéparMongoDB.Ilpermetauxdéveloppeursdedéployer,degérer
+etdescalerfacilementdesclustersMongoDBdanslecloud,sansavoiràsesoucierde
+lagestiondel’infrastructuresous-jacente.
+3.4.5 Architecturephysiqueduprojet
+Danscettepartie,nousprésentonsl’architectureglobaleduprojetafind’expliquerlacom-
+munication entre les différentes parties du système. Notre application adopte une architec-
+ture 3-tiers, avec une couche de présentation basée sur React, une couche métier utilisant
+Flask,etunecouched’accèsauxdonnéesavecMongoDB.LaFigure3.6montrel’architecture
+denotreapplication
+45
+--- Page 64 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+FIGURE 3.6 –Aperçudel’architecturephysiquedelasolution
+3.5 Environnementdetravail
+Danscettesection,nousvousprésentonsnotreenvironnementdetravaillogicieletmaté-
+rieldurantcestage.
+3.5.1 Environnementmatériel
+LeportatifquinousaétédonnéeparPepollscomportelescaractéristiquessuivantes:
+TABLEAU 3.2 –CaractéristiquesduPortatif
+CPU RAM GPU OS
+Intel®Core™i7-4610M
+Processor4MCache,jusqu’à
+3.70GHz16Go AMD Radeon ™
+HD8670MWindows10
+3.5.2 Environnementlogiciel
+Aprèsavoircitélescaractéristiquesdumatériel,nouspassonsmaintenantàl’environne-
+mentlogiciel.
+3.5.2.1 Éditeurdecode
+•Visual Studio Code ( VSCode ) : Éditeur de code source autonome qui s’exécute sur
+Windows,macOSetLinux.Ilconvientauxdéveloppeursavecdesextensionspourprendre
+46
+--- Page 65 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+enchargeàpeuprèsn’importequellangagedeprogrammation.Lafigure3.7montre
+lelogodeVsCode.
+FIGURE 3.7 –LogoVsCode
+•GoogleColab,ouGoogleColaboratory: EstunenvironnementdenotebookJupyter
+hébergéquinenécessiteaucuneconfigurationpourutiliseretfonctionneentièrement
+dans le cloud.Il peut être utilisé pour écrire et exécuter du code, principalement en
+Python, et est largement utilisé pour des travaux liés à l’apprentissage automatique,
+l’analyse de données et l’éducation. Vous pouvez exécuter des scripts, visualiser des
+données, partager vos résultats, et même accéder à des ressources matérielles puis-
+santes(commelesGPUetTPUdeGoogle)gratuitement.Lafigure3.8montrelelogo
+deGoogleColab.
+FIGURE 3.8 –LogoGoogleColab
+3.5.2.2 ClientAPI
+•Thunder Client : Est une extension pour Visual Studio Code qui sert d’outil de test
+d’APIlégeretrapide.FonctionnantcommeunclientAPI,ilfournituneinterfaceconvi-
+vialepourcréeretenvoyerdesrequêtesHTTP/HTTPS.Lafigure3.9montrelelogode
+ThunderClient.
+FIGURE 3.9 –LogoThunderClient
+47
+--- Page 66 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+3.5.2.3 OpenAPI
+•Swagger : Connu sous le nom d’OpenAPI, est un ensemble d’outils de spécification
+pourlaconception,laconstruction,ladocumentationetletestd’APIRESTful.Ilfournit
+unmoyenstandardetlangage-agnostiquepourdécrirelastructured’uneAPI,permet-
+tant à la fois aux humains et aux machines de comprendre les capacités d’un service
+sansaccèsdirectaucodesource.Lafigure3.10montrelelogodeSwagger.
+FIGURE 3.10 –LogoSwagger
+3.5.2.4 FrameworksetTechnologiesdedéveloppement
+•ReactJS: EstunebibliothèqueJavaScriptopen-sourcedéveloppéeparFacebook,uti-
+lisée pour construire des interfaces utilisateur interactives pour les applications web
+mono-page.Lafigure3.11montrelelogodeReactJs.
+FIGURE 3.11 –LogoReactJs
+•Flask:Estunmicro-frameworkwebécritenPython,reconnupoursasimplicitéetsa
+modularité. Il offre les outils de base nécessaires pour créer des applications web. La
+figure3.12montrelelogodeFlask.
+FIGURE 3.12 –LogoFlask
+48
+--- Page 67 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+•Bootstrap : Boîte à outils frontale puissante, extensible et riche en fonctionnalités.
+Créer et personnaliser avec Sass, utiliser un système de grille et des composants pré-
+définis et donner vie aux projets avec de puissants plug-ins JavaScript. La figure 3.13
+montrelelogodeBootstrap.
+FIGURE 3.13 –LogoBootstrap
+•Pusher : Est une technologie de communication en temps réel pour les applications
+Webetmobiles,permettantdesfonctionnalitéstellesquelesnotificationsendirectet
+lesmisesàjourentempsréel.Lafigure3.14montrelelogodePusher.
+FIGURE 3.14 –LogoPusher
+•TensorFlow: Estuneplateformeopen-sourcedédiéeàl’apprentissageprofond(deep
+learning)quipermetdeconstruireetd’entraînerdesréseauxneuronaux.Lafigure3.15
+montrelelogodeTensorFlow.
+FIGURE 3.15 –LogoTensorFlow
+3.5.2.5 Langagesdeprogrammation
+•Python3: EstladernièreversionmajeuredulangagedeprogrammationPython,ca-
+ractérisé par sa syntaxe claire et lisible qui favorise la productivité des développeurs.
+Ilestutilisépourunegrandevariétéd’applications,ycomprisledéveloppementweb,
+49
+--- Page 68 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+l’analyse de données, l’apprentissage automatique, l’automatisation, et bien plus en-
+core.Lafigure3.16montrelelogodePython.
+FIGURE 3.16 –LogoPython
+•JavaScript: Estunlangagedeprogrammationdehautniveau,interprété,etprincipa-
+lementconnucommelelangagedescriptpourlespagesWeb.Ilpermetd’ajouterdes
+fonctionnalitésinteractivesauxsitesWebetestégalementutilisécôtéserveur,notam-
+mentavecNodeJs.Lafigure3.17montrelelogodeJavaScript.
+FIGURE 3.17 –LogoJavaScript
+3.5.2.6 Basededonnée
+•MongoDB: EstunebasededonnéesNoSQLorientéedocumentquistockelesdonnées
+sous forme de documents BSON, une représentation binaire de JSON. La figure 3.18
+montrelelogodeMongoDB.
+FIGURE 3.18 –LogoMongoDB
+50
+--- Page 69 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+3.5.2.7 OutilsDevOps
+•Git:Estunsystèmedecontrôledeversiondistribuégratuitetopensourceconçupour
+tout gérer, des petits aux très grands projets, avec rapidité et efficacité. La figure 3.19
+montrelelogodeGit.
+FIGURE 3.19 –LogoGit
+•Gitlab:EstunrépértoireGITweb-based.Ilpermetdeplanifierdesprojetsetdegérer
+le code source, l’approche DevOps CI/CD, et la sécurité [17]. En plus, il permet aux
+équipesdecollaboreretdedévelopperdemeilleurslogiciels.Lafigure3.20montrele
+logodeGitLab.
+FIGURE 3.20 –LogoGitLab
+•ClickUp: Estuneplateformedegestiondeprojetconçuepouraiderleséquipesàra-
+tionaliserleurfluxdetravailetàaugmenterleurproductivité.Elleproposeunegamme
+defonctionnalitéspourlagestiondestâches,lacollaborationetlesuividesobjectifs.
+Lafigure3.21montrelelogodeClickUp.
+FIGURE 3.21 –LogoClickUp
+3.5.2.8 Outilsdemodélisation
+•Draw.io : Est une application web de création de diagrammes et de schémas, offrant
+des fonctionnalités pour concevoir des organigrammes, des diagrammes de flux, des
+cartesmentalesetbiend’autres.LaFigure3.22montrelelogodeDraw.io.
+51
+--- Page 70 ---
+CHAPITRE3. CONCEPTIONETARCHITECTUREDUPROJET
+FIGURE 3.22 –LogoDraw.io
+Conclusion
+Les grandes lignes de ce chapitre sont l’identification des besoins, la réalisation d’une
+étude analytique, la planification du projet avec Scrum, l’élaboration de l’architecture de la
+solutionetlaprésentationdel’environnementdetravail.NousterminonslechapitredePla-
+nificationetArchitectureetnousdétaillerons,danslesprochainschapitres,nosreleases.
+52
+--- Page 71 ---
+CHAPITRE4
+RELEASE1
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.1 Présentationdel’organismed’accueil . . . . . . . . . . . . . . . . . . . . 4
+1.2 Présentationduprojet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.3 Méthodologieetapprochededéveloppement . . . . . . . . . . . . . . . . 8
+1.4 Langagedemodélisation . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+53
+--- Page 72 ---
+CHAPITRE4. RELEASE1
+Introduction
+Danscechapitre,nousallonsexaminerendétaillestravauxeffectuéslorsdela première
+Release.Cettereleasecorrespondàlaphasededéveloppementdelaplateforme.Cepremière
+releasecomprenddeuxsprints:
+—Sprint1: Authentification,Inscription,Réinitialisationdemotdepasse.
+—Sprint2: Gestiondeprofil,messages,publicationsetcommentaires.
+Le développement de chaque sprint passe par les étapes suivantes : analyse,conception et
+réalisation.
+4.1 Développementdesprint1
+Le premier sprint est planifié sur une période de trois semaines et se compose de trois
+éléments:
+—Authentification
+—Inscription
+—Réinitialisationdemotdepasse
+Letableau4.1illustreleBacklogdupremiersprint.
+TABLEAU 4.1 –Backlogdupremiersprint
+IDFonctionnalité description Priorité
+1InscriptionEn tant qu’utilisateur, je souhaite pouvoir
+m’inscrire.Haute
+2AuthentificationEn tant qu’utilisateur, je souhaite pouvoir
+m’authentifierfacilement.Haute
+3Réinitialisation de
+mot de passe par
+emailEn tant qu’utilisateur, j’ai besoin d’accéder à
+un formulaire de réinitialisation de mot de
+passe afin de pouvoir saisir mon adresse e-
+mail liée à mon compte. Une fois que j’au-
+raireçuuncodedevérificationpare-mail,je
+pourrai le saisir et, après validation, changer
+monmotdepasseentoutesécurité.Haute
+54
+--- Page 73 ---
+CHAPITRE4. RELEASE1
+4.1.1 Analyseetconception
+Nousprésentonslesdifférentsdiagrammesdesprint1.
+4.1.1.1 Diagrammedecasd’utilisationdusprint1
+FIGURE 4.1 –Diagrammedecasd’utilisationdusprint1
+Le diagramme d’utilisation de la figure 4.1 représente les actions qu’un utilisateur peut
+effectuersurlaplateforme.Initialement,l’utilisateuralapossibilitédes’inscrireencréantun
+compte sur la plateforme. Une fois inscrit, l’utilisateur peut se connecter à son compte en
+utilisant ses identifiants de connexion. En cas d’oubli de son mot de passe, l’utilisateur a la
+possibilitéderéinitialisersonmotdepasseensuivantuneprocédurespécifique.
+4.1.1.2 Diagrammesdeséquence
+Danscettepartie,nousaborderonslesdiagrammesdeséquencedupremiersprint.
+Diagrammedeséquenceducasd’utilisation«S’inscrire»
+Le diagramme de séquence représenté dans la Figure 4.2 détaille le processus d’inscrip-
+tiond’unutilisateur.Audébut,l’utilisateuraccèdeàlapage"Inscription"etentresonadresse
+e-mail et son mot de passe. Le système procède ensuite à la vérification de l’existence de
+l’adresse e-mail dans la base de données et à la validation du mot de passe. Si les informa-
+tions fournies sont valides, le système génère un token pour l’utilisateur et crypte le mot de
+passe. Ensuite, l’utilisateur est redirigé vers le formulaire d’inscription 2, où il fournit les in-
+formationssupplémentairesnécessaires.Unefoisquetouteslesinformationssontvalidées,
+55
+--- Page 74 ---
+CHAPITRE4. RELEASE1
+lesystèmeenregistrelesdonnéesdel’utilisateur,leredirigeverslapaged’authentificationet
+afficheunmessagedeconfirmationdesoninscription.
+FIGURE 4.2 –Diagrammedeséquenceducasd’utilisation«S’inscrire»
+Diagrammedeséquenceducasd’utilisation«S’authentifier»
+LediagrammedeséquencereprésentédanslaFigure4.3illustreleprocessusd’authenti-
+fication de l’utilisateur sur la plateforme. L’utilisateur accède à la page d’authentification et
+fournitsonadressee-mailetsonmotdepasse.Lesystèmevérifieensuitelavaliditédecesin-
+formationsenlescomparantaveccellesstockéesdanslabasededonnées.Sil’adressee-mail
+ou le mot de passe fourni n’est pas valide, le système affiche un message d’erreur approprié
+pour informer l’utilisateur. En revanche, si les informations d’authentification sont valides,
+l’utilisateur est redirigé vers la page d’accueil de la plateforme, où il peut accéder aux fonc-
+tionnalitésetauxcontenusréservésauxutilisateursauthentifiés.
+56
+--- Page 75 ---
+CHAPITRE4. RELEASE1
+FIGURE 4.3 –Diagrammedeséquenceducasd’utilisation«S’authentifier»
+Diagrammedeséquenceducasd’utilisation«Réinitialiserdemotdepasse»
+FIGURE 4.4 –Diagrammedeséquenceducasd’utilisation«Réinitialiserdemotdepasse»
+57
+--- Page 76 ---
+CHAPITRE4. RELEASE1
+Lorsduprocessusderéinitialisationdemotdepasse,l’utilisateursaisitsonadressee-mail
+surlapagedédiée,soumetleformulaire,etreçoituncodedevérificationpare-mail.Enen-
+trantlecodedevérification,lesystèmevérifiesavalidité.Sil’adressee-mailn’estpastrouvée
+ousilecodedevérificationestincorrect,unmessaged’erreurs’affiche.Cependant,silecode
+estvalide,l’utilisateurpeutentrerunnouveaumotdepasse.Unefoisquelenouveaumotde
+passe est confirmé, le système l’enregistre avec succès. la Figure 4.4 illustre le processus de
+réinitialisationdumotdepasse.
+4.1.2 Réalisation
+Aprèsavoirterminélaphased’analyseetdeconceptiondecesprint,nouspassonsmain-
+tenantàlaphasederéalisation.
+4.1.2.1 Interfaced’inscription
+Nousprésentonslesinterfacesderegistrationdel’utilisateur:
+FIGURE 4.5 –L’interfaceinitialed’inscription
+FIGURE 4.6 –Ladeuxièmeinterfaced’inscription
+58
+--- Page 77 ---
+CHAPITRE4. RELEASE1
+LaFigure4.5présentel’interfaceinitialedel’enregistrementoùl’utilisateurpeutsaisirson
+adressee-mailetsonmotdepasse.Cetteinterfacepermetàl’utilisateurdecréeruncompteen
+fournissantlesinformationsnécessairespourl’authentificationetl’accèsausystème.Ensuite,
+laFigure4.6présenteladeuxièmeinterfaced’inscription,oùl’utilisateurestobligéd’ajouter
+desinformationscomplémentairesdansleschamps.Cetteinterfacepermetàl’utilisateurde
+fournirdesdétailssupplémentaires,telsquesonnom,prénom,datedenaissance,etc.
+4.1.2.2 Interfacedel’authentification
+LaFigure4.7illustrel’interfaced’authentificationoùl’utilisateursaisitsonadressee-mail
+etsonmotdepassepouraccéderàlaplateforme.
+FIGURE 4.7 –Interfacedel’authentification
+4.1.2.3 Interfacesderéinitialisationdemotsdepasse
+Lesinterfacessuivantessontdestinéesàlaréinitialisationdemotsdepasse.LaFigure4.8
+représentel’interfaceoùl’utilisateurajoutesonadressee-mailpourrécupérerlemotdepasse.
+LaFigure4.9présentel’interfacedevérificationducodeenvoyépare-mail.
+FIGURE 4.8 –Interfacederéinitialisationdemotdepasse
+59
+--- Page 78 ---
+CHAPITRE4. RELEASE1
+FIGURE 4.9 –Interfacedevérificationcode
+4.2 Développementdusprint2
+Le deuxieme sprint s’étale sur une période de trois semaines et se décompose en 3 élé-
+ments:
+—Gestionduprofil.
+—Gestiondesmessages.
+—Gestiondespublicationsetcommentaires.
+Letableau4.2présenteleBacklogdudeuxièmesprint.
+TABLEAU 4.2 –BacklogdudeuxiemeSprint
+IDFonctionnalité Description Priorité
+4.1consultationdeprofilEn tant qu’utilisateur, je souhaite pouvoir
+consultermonprofil.Haute
+4.2ModificationdeprofilEn tant qu’utilisateur, je souhaite pouvoir
+mettreàjourlesinformationsdemonprofil.Moyenne
+5.1consultation des
+conversationsEntantqu’utilisateur,jeveuxpouvoiraccéder
+àmesconversations.Moyenne
+5.2EnvoidemessagesEn tant qu’utilisateur, je veux pouvoir en-
+voyerunmessageàunautreutilisateur.Moyenne
+6.1Creation des publica-
+tionsEn tant qu’utilisateur, je veux pouvoir créer
+despublications.Haute
+60
+--- Page 79 ---
+CHAPITRE4. RELEASE1
+6.2Explorer les publica-
+tionsEn tant qu’utilisateur, je veux pouvoir ex-
+plorer les publications publiées sur la plate-
+forme.Haute
+6.3Suppression des pu-
+blicationsEntantqu’utilisateur,jeveuxpouvoirsuppri-
+mermesproprespublications.Moyenne
+6.4Partage des publica-
+tionsEn tant qu’utilisateur, je veux pouvoir parta-
+gerdespublications.Moyenne
+6.5Réaction aux publica-
+tionsEn tant qu’utilisateur, je veux pouvoir réagir
+auxpublications.Moyenne
+6.6Ajout de commen-
+tairesEntantqu’utilisateur,jeveuxpouvoirajouter
+descommentairesauxpublications.Moyenne
+6.7Suppression de com-
+mentairesEntantqu’utilisateur,jeveuxpouvoirsuppri-
+mermesproprescommentaires.Faible
+6.8Consultation des
+commentairesEntantqu’utilisateur,jeveuxpouvoirconsul-
+terlescommentairesdesautresutilisateurs.Faible
+4.2.1 Analyseetconception
+Danscettepartie,nousallonsprésenterl’analyseetlaconceptiondudeuxièmesprint.
+4.2.1.1 Diagrammesdecasd’utilisationdusprint2
+FIGURE 4.10 –Diagrammedecasd’utilisationduGestionprofiletmessages
+61
+--- Page 80 ---
+CHAPITRE4. RELEASE1
+Lediagrammedecasd’utilisationdegestiondeprofiletdemessageriedanslaFigure4.10
+représentelesfonctionnalitésdisponiblespourl’utilisateurenregistré.Illuipermetdeconsul-
+teretmettreàjoursonprofilenaccédantauxinformationsquiysontassociées,tellesqueson
+nom,sonadressee-mailousaphotodeprofil.Deplus,l’utilisateurenregistrépeutaccéderà
+sesconversationspourconsulterlesmessageséchangésavecd’autresutilisateursetenvoyer
+des messages à ces derniers. Ainsi, la plateforme facilite la communication et l’interaction
+entrelesutilisateursgrâceàlafonctionnalitédemessagerieintégrée.
+FIGURE 4.11 –Diagrammedecasd’utilisationduGestionpublicationsetcommentaires
+Lediagrammedecasd’utilisationdegestiondespublicationsetdescommentairesdans
+laFigure4.11offreplusieursfonctionnalitésàl’utilisateurenregistré.Toutd’abord,ilpermetà
+l’utilisateurdecréerdespublications,luidonnantainsilapossibilitédepartagerducontenu
+sur la plateforme. Ensuite, l’utilisateur peut explorer les publications publiées par d’autres
+utilisateurs, lui permettant ainsi de découvrir et d’interagir avec différents contenus. L’utili-
+sateur a également la possibilité de supprimer ses propres publications, offrant un contrôle
+surlecontenupartagé.Deplus,l’utilisateurpeutpartagerdespublications,permettantainsi
+delesdiffuseràunpluslargepublic.Encequiconcernelesréactions,l’utilisateurpeutréagir
+aux publications en exprimant son appréciation, son soutien ou son désaccord. De plus, il
+peutajouterdescommentairesauxpublications,permettantainsid’engagerdesdiscussions
+et d’interagir avec d’autres utilisateurs. L’utilisateur peut également supprimer ses propres
+commentaires et consulter les commentaires des autres utilisateurs, favorisant ainsi l’inter-
+actionetl’échangeauseindelaplateforme.
+62
+--- Page 81 ---
+CHAPITRE4. RELEASE1
+4.2.1.2 Diagrammesdeséquence
+Danscettepartie,nousallonsprésenterlesdiagrammesdeséquencedudeuxièmesprint.
+Diagrammedeséquencedelaconsultationdeprofil
+Danslediagrammedeséquence4.12lorsquel’utilisateurcliquesurlebouton"EditProfil",
+lesystèmeenvoieunerequêtepourafficherlesdonnéesutilisateur.Lesystèmerépondavec
+uncodedesuccèsetrécupèrelesinformationsduprofildel’utilisateur.Enconséquence,l’in-
+terfacedeprofildel’utilisateurestaffichée,permettantàl’utilisateurdeconsulterfacilement
+sesinformationspersonnelles.
+FIGURE 4.12 –Diagrammedeséquenceducasd’utilisation«ConsulterProfil»
+Diagrammedeséquencedelamodificationdeprofil
+Lediagrammedeséquence4.13représenteleprocessusdemodificationduprofildel’uti-
+lisateur. Lorsque l’utilisateur accède à la page de modification de profil, le système affiche
+le formulaire avec les champs pré-remplis contenant les informations actuelles de l’utilisa-
+teur.Ensuite,l’utilisateurmodifielesinformationsqu’ilsouhaitechangerdansleformulaire.
+Aprèsavoireffectuélesmodifications,l’utilisateurvalideleschangements.Lesystèmeenre-
+gistrealorslesmodificationsapportéesauprofildel’utilisateur.Enfin,lesystèmeafficheun
+messagedeconfirmationindiquantquelamodificationduprofilaétéeffectuéeavecsuccès.
+63
+--- Page 82 ---
+CHAPITRE4. RELEASE1
+FIGURE 4.13 –Diagrammedeséquenceducasd’utilisation«ModifierProfil»
+Diagrammedeséquencedelagestiondesmessages
+FIGURE 4.14 –Diagrammedeséquenceducasd’utilisation«Gérermessages»
+64
+--- Page 83 ---
+CHAPITRE4. RELEASE1
+Le diagramme de séquence représenté dans la Figure 4.14 décrit le processus de gestion
+desmessages.L’utilisateuraccèded’abordàlamessageriedelaplateforme,oùilpeutconsul-
+terlesconversationsexistantes.Encliquantsurl’imagedudestinataire,l’utilisateurouvrela
+conversationcorrespondante.Ilpeutensuitesaisirsonmessagedanslazonedetexteprévueà
+ceteffet.Unefoislemessagerédigé,l’utilisateurcliquesurlebouton"send"pourl’envoyer.Pa-
+rallèlement,lesystèmepermetégalementàl’utilisateurderecevoirlesmessagesenenvoyant
+unerequêted’affichage.
+Diagrammedeséquencedelacréationdepublication
+Le diagramme de séquence représenté dans la Figure 4.15 décrit le processus de la créa-
+tiondepublication.L’utilisateursaisitlesinformationsdelapublicationtellesquelesujet,le
+texteetéventuellementuneimage.Unefoisquetouteslesinformationsnécessairessontfour-
+nies,l’utilisateurvalidelacréationdelapublication.Lesystèmeenregistrealorslapublication
+danslabasededonnéesetafficheunmessagedeconfirmationàl’utilisateur.Danslescénario
+alternatif,sil’utilisateurometderemplircertainschampsobligatoires,lesystèmeafficheun
+messaged’erreurindiquantleschampsmanquants.
+FIGURE 4.15 –Diagrammedeséquenceducasd’utilisation«Créerpublication»
+Diagrammedeséquencedel’explorationdepublications
+Lediagrammedeséquencedel’explorationdepublicationsdanslaFigure4.16illustrele
+processusparlequellesystèmeaffichelalistedespublicationsdisponibles.Initialement,l’uti-
+lisateuraccèdeàlapaged’explorationdepublicationsetenvoieunerequêtepourrécupérer
+65
+--- Page 84 ---
+CHAPITRE4. RELEASE1
+lespublications.Lesystèmerépondenextrayantlespublicationsdelabasededonnéesetles
+afficheàl’utilisateur.L’utilisateurpeutensuiteparcourirlalistedespublicationsetvisualiser
+lesdétailsdechaquepublication.
+FIGURE 4.16 –Diagrammedeséquenceducasd’utilisation«Explorerpublication»
+Diagrammedeséquencedupartagedepublication
+Lediagrammedeséquencedupartagedepublicationreprésenteleprocessusparlequel
+un utilisateur sélectionne une publication à partager sur la plateforme. Initialement, l’utili-
+sateur accède à la publication qu’il souhaite partager et envoie une requête de partage au
+système.Lesystèmevérifielesautorisationsdepartagedel’utilisateuretafficheunmessage
+de confirmation indiquant que la publication a été partagée avec succès. Ce diagramme de
+séquencedanslafigure4.17metenévidencelesétapesclésduprocessusdepartagedepu-
+blication,permettantàl’utilisateurdediffuserducontenuauprèsd’autresutilisateurssurla
+plateforme.
+FIGURE 4.17 –Diagrammedeséquenceducasd’utilisation«Partagerpublication»
+Diagrammedeséquencedelagestiondescommentaires
+Le diagramme de séquence de la gestion des commentaires dans la figure 4.18 illustre le
+processusparlequelunutilisateurpeutajouteretsupprimerdescommentaires.Initialement,
+66
+--- Page 85 ---
+CHAPITRE4. RELEASE1
+l’utilisateur accède à la page des commentaires et soumet son commentaire en cliquant sur
+lebouton"addcomment".Lesystèmevérifielecommentaireetl’ajouteàlapageouàl’élé-
+mentcorrespondant,renvoyantunmessagedeconfirmationavecunstatut200OK(uncode
+deréponseHTTPquiindiquequelarequêteduclientaététraitéeavecsuccèsparleserveur.)
+Poursupprimeruncommentaire,l’utilisateuraccèdeàlapagedescommentaires,localiseson
+commentaireetcliquesurlebouton"x"pourlesupprimer.Lesystèmesupprimelecommen-
+tairedelapageoudel’élémentassocié,renvoyantunmessagedeconfirmationavecuncode
+desuccèsparleserveur.Encasd’erreurlorsdel’ajoutoudelasuppressionducommentaire,
+le système renvoie un message d’erreur avec un statut 500(un code de réponse HTTP) pour
+indiquerunproblèmedetraitementdelarequête.
+FIGURE 4.18 –Diagrammedeséquenceducasd’utilisation«Gérercommentaires»
+Diagrammedeséquencepourl’action"Réagiràunepublication"
+Lorsqu’unutilisateurinteragitavecunepublicationsurnotreplatformeensélectionnant
+une réaction (like, dislike, trend), une requête est envoyée au serveur. Le serveur enregistre
+alors la réaction dans la base de données et renvoie une réponse de succès pour confirmer
+l’enregistrement.Lecompteurderéactionscorrespondantàlapublicationestmisàjour,aug-
+mentantde1pourlaréactionsélectionnée.L’utilisateuralapossibilitéd’annulersaréaction
+67
+--- Page 86 ---
+CHAPITRE4. RELEASE1
+ou de la modifier ultérieurement. En cas d’annulation, le serveur supprime la réaction de la
+basededonnéesetajustelecompteurderéactionsenconséquence.Sil’utilisateursouhaite
+modifier sa réaction, le serveur met à jour la réaction dans la base de données et ajuste les
+compteurs de réactions précédentes et actuelles. Ainsi, l’utilisateur peut réagir, annuler ou
+modifiersaréactionsurunepublication.Cediagrammedeséquencedanslafigure4.19met
+enévidencelesétapesclésduprocessusderéactionàunepublication.
+FIGURE 4.19 –Diagrammedeséquenceducasd’utilisation«Réagirsurpublication»
+4.2.2 Réalisation
+Nousentamonsmaintenantlaphasederéalisationaprèsavoirachevél’analyseetlaconcep-
+tiondecesprint.
+4.2.2.1 Interfaced’éditiondeprofil
+L’interfacedemodificationduprofildel’utilisateurestillustréedanslaFigure4.20.Cette
+interfacepermetàl’utilisateurdemettreàjoursesinformationspersonnelles,tellesqueson
+nom,sonprénom,etc.Elleoffreuneinterfaceconvivialepourquel’utilisateurpuissefacile-
+menteffectuerdesmodificationssursonprofil.
+68
+--- Page 87 ---
+CHAPITRE4. RELEASE1
+FIGURE 4.20 –Interfaced’éditiondeprofil
+4.2.2.2 Interfacedemessagerie"Talk"
+La Figure 4.21 présente l’interface de messagerie de l’onglet "Talk" de notre réseau so-
+cial.Cetteinterfacepermetauxutilisateursdecommuniquerentreeuxenenvoyantdesmes-
+sagesentempsréel.Elleoffreauxutilisateursuneexpériencepratiqueetconvivialepourrester
+connectésetéchangerfacilementauseindenotreréseausocial.
+FIGURE 4.21 –Interfaced’éditiondeprofil
+4.2.2.3 Interfacesd’ajoutdepublication
+LaFigure4.22présentel’interfaced’ajoutdepublicationsurPepolls.Cetteinterfaceper-
+metauxutilisateursdepartagerleursidéesencréantunpost.Ilspeuventinclureuneimage,
+unelégendeetchoisirunsujetpourleurpublication.Deplus,lesutilisateursontlapossibilité
+d’annulercetteactions’ilsdécidentdenepaspublierleurcontenu.
+69
+--- Page 88 ---
+CHAPITRE4. RELEASE1
+FIGURE 4.22 –Interfaced’ajoutdepublication
+Unefoislapublicationajoutée,onpeutobserversaformesurlaplateformeàlafigure4.23.
+Ellecomprendlenomdel’utilisateuretdesboutonsd’interactiontelsque"Like","Dislike",
+"Trend",ainsiquedesboutonspourcommenteretpartagerlapublication.
+FIGURE 4.23 –Interfaced’ajoutdepublication
+4.2.2.4 Interfaced’ajoutdecommentaire
+LaFigure4.24présentel’interfacequipermetauxutilisateursd’ajouterdescommentaires
+àunepublicationetderépondreàdescommentairesexistants.
+70
+--- Page 89 ---
+CHAPITRE4. RELEASE1
+FIGURE 4.24 –Interfaced’ajoutdecommentaire
+4.2.2.5 Interfacedesuppressiondepublication
+L’interfacedesuppressiondepublication,illustréedanslaFigure4.25,permetauxutilisa-
+teursdesupprimerleursproprespublicationssurPepolls.
+FIGURE 4.25 –Interfacedesuppressiondepublication
+4.2.2.6 Interfacesdufluxd’actualités
+Lesfigures4.26et4.27présententl’interfacedufluxd’actualitésdenotreplateforme.Ces
+interfacespermettentauxutilisateursdevisualiserlespublications,lesarticlesetlesactivités
+récentespartagésparlesautresutilisateursetlespublicités.Lefluxd’actualitésoffreunevue
+globaleducontenugénéréparlacommunauté.
+71
+--- Page 90 ---
+CHAPITRE4. RELEASE1
+FIGURE 4.26 –Interfacesdufluxd’actualités
+FIGURE 4.27 –Interfacesdufluxd’actualités
+4.2.2.7 Interfacedepartagedepublication
+FIGURE 4.28 –Interfacedepartagedepublication
+72
+--- Page 91 ---
+CHAPITRE4. RELEASE1
+La Figure 4.28 présente l’interface d’une publication partagée. Cette interface facilite la
+découverteetl’engagementaveclecontenupartagépard’autresutilisateurssurnotreplate-
+forme.
+Conclusion
+Cette plateforme offre de nombreuses fonctionnalités qui permettent aux utilisateurs de
+vivreuneexpériencesimilaireàcelled’unréseausocial.Ilspeuventinteragirlesunsavecles
+autres tout en garantissant la sécurité de la collecte des informations des utilisateurs dans
+notrebasededonnées.Danscechapitre,nousavonsexaminétouteslesétapesdecréationde
+cetterelease,del’analyseetlaconceptiondessprintsàlaréalisation.Danslechapitresuivant,
+nousdétailleronslamiseenplacedenotresystèmederecommandationNLPpournotrepartie
+d’intelligenceartificielle.
+73
+--- Page 92 ---
+CHAPITRE5
+RELEASE2
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+2.1 Lesnotionsdebasesurlessystèmesderecommandation . . . . . . . . . 14
+2.2 LefonctionnementdusystèmederecommandationNLPproposé . . . . 19
+2.3 SystèmederecommandationbaséesurDeepLearning . . . . . . . . . . 20
+Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+74
+--- Page 93 ---
+CHAPITRE5. RELEASE2
+Introduction
+Danscechapitre,nousnousconcentreronssurladescriptiondétailléedelaméthodologie
+appliquéeetdutravailaccompliaucoursdeladeuxièmerelease.Cettepartieseraspécifique-
+mentdédiéeàl’analysedeladeuxièmephasederéalisation,quicorrespondàlamiseenplace
+dusystèmederecommandationbasésurletraitementdulangagenaturel(NLP),levoletin-
+telligenceartificielleduprojet.
+5.1 Choixméthodologique
+Danscettesection,nousexposonslaméthodologiemiseenplacelorsdenotredeuxième
+release.NousavonsoptépourlaméthodologieCross-IndustryStandardProcessforDataMi-
+ning (CRISP-DM). Le choix de cette approche est motivé par sa pertinence et son efficacité
+pourlesprojetsdeDataScience(DS).EneffetCRISP-DM,offreuncadrerobustepourlages-
+tion des données et l’application des techniques de NLP. La Figure 5.1 illustre les différentes
+phasesdecetteméthodologieCRISP[18].
+FIGURE 5.1 –SchémadelaméthodologieCRISP
+5.1.1 CompréhensionduBusiness
+Cetteétapededémarrageimpliquedecomprendreenprofondeurleproblèmemétierque
+vousessayezderésoudre.Celaimplique:
+•Identificationdesobjectifsetdescritèresderéussiteduprojet.
+75
+--- Page 94 ---
+CHAPITRE5. RELEASE2
+•Évaluationdelasituationactuelle,ycomprislesressourcesdisponibles,lescontraintes
+etleshypothèses.
+•Développementd’unplandeprojetpouratteindrelesobjectifs.
+5.1.2 CompréhensiondesDonnées
+Cettephaseconsisteàcomprendrelesdonnéesquevousallezutiliser.Celacomprend:
+•Collectededonnéesinitiales.
+•Explorationdesdonnéespouridentifierlestendances,lesvaleursaberrantesetlesre-
+lationsentrelesvariables.
+•Vérification de la qualité des données pour identifier les problèmes potentiels liés à
+l’exactitude,lacomplétudeoulapertinencedesdonnées.
+5.1.3 PréparationdesDonnées
+Cettephaseimpliquetouslestravauxnécessairespourconstruirelejeudedonnéesfinal
+àpartirdesdonnéesbrutes.Celapeutimpliquer:
+•Nettoyage des données pour corriger ou éliminer les données incorrectes ou incom-
+plètes.
+•Intégrationdesdonnéesenfusionnantlesdonnéesdedifférentessources.
+•Transformationdesdonnéespourlesadapterauxoutilsdemodélisation.
+•Réduction des données en sélectionnant les variables pertinentes ou en réduisant la
+tailledel’échantillon.
+5.1.4 Modélisation
+Danscettephase,voussélectionnezetappliquezdiversestechniquesdemodélisationpour
+lesdonnées.Lesétapespeuventcomprendre:
+•Sélectiondelatechniquedemodélisationquicorrespondlemieuxàl’objectif.
+•Constructiondumodèleenutilisantlesdonnéesdeformationetleshyperparamètres.
+•Évaluationdumodèlepourvérifiers’ilrépondauxobjectifsduprojet.
+5.1.5 Évaluation
+Lorsdecettephase,vousévaluezlemodèledemanièreapprofondieetvérifiezs’ilrépond
+auxobjectifsmétier.Celapeutcomprendre:
+76
+--- Page 95 ---
+CHAPITRE5. RELEASE2
+•Évaluationdesrésultatspourdéterminersilemodèlerépondauxcritèresderéussite
+duprojet.
+•Révisionduprocessuspouridentifierlesdomainesàaméliorer.
+•Détermination de la prochaine étape, qu’il s’agisse du déploiement du modèle ou de
+l’itérationduprocessuspouraméliorerlemodèle.
+5.1.6 Déploiement
+Lorsdecettephasefinale,vousmettezlemodèleenproductionetsuivezdeprèssonren-
+dementpourvousassurerqu’ilproduitlesrésultatssouhaités.Celapeutcomprendre:
+•Planificationdudéploiement,ycomprislestâchesnécessairespourintégrerlemodèle
+danslessystèmesexistants.
+•Surveillance du modèle pour vérifier qu’il fonctionne comme prévu et pour détecter
+leschangementsquipourraientaffectersonrendement.
+•Maintenancedumodèlepourgarantirqu’ilcontinueàproduiredesrésultatspréciset
+pertinentsaufildutemps.
+5.2 Élaborationdusprint3
+Letroisièmesprintestplanifiésurunepériodedequatresemainesetsecomposedetrois
+éléments:
+—Businesscomprendre
+—CompréhensiondesDonnées
+—PréparationdesDonnées
+5.2.1 Businesscomprendre
+➢Définitiondesobjectifsetdescritèresderéussiteduprojet: Notreprincipalobjectif
+estlamiseenplaced’unsystèmederecommandationalimentéparl’intelligenceartifi-
+cielleenutilisantdesmodèlesNLP.Cesystèmealepotentield’améliorersignificative-
+mentl’expériencedesutilisateursetdestimulerleurengagementsurlesplateformes
+de médias sociaux, tout en fournissant aux annonceurs des outils plus efficaces pour
+atteindreleuraudiencecible.
+77
+--- Page 96 ---
+CHAPITRE5. RELEASE2
+➢Évaluation de l’état actuel incluant les ressources disponibles, les contraintes et
+lessuppositions: Notreplateformeactuelleutiliseunfild’actualitéstatique.Lesres-
+sourcesdontnousdisposonssontassezbasiquesetlimitées.Noscontraintesmajeures
+sontlemanquederessourcesetdedonnées.
+➢Élaboration d’un plan de projet pour atteindre les objectifs : Notre plan d’action
+comprend la collecte de données par le biais du scraping, le développement du sys-
+tèmederecommandationet,enfin,sonintégrationànotreplateformeexistante.Pour
+garantirlesuccèsduprojet,nousnousengageonsàatteindreuneprécisionélevéedans
+les recommandations générées par le système. Cela se traduira par une amélioration
+del’expériencedel’utilisateuretd’augmenterl’interactionsurnotreplateforme.
+5.2.2 CompréhensiondesDonnées
+Danscettephase,nousnousconcentronssurlacompréhensiondesdonnées.
+5.2.2.1 Analysedesdonnéesréellesdel’applicationPepolls
+Pourcommencer,nousavonseffectuédesanalysessurlesdonnéesréellesdel’application
+demédiassociauxPepollspourmieuxcomprendreletypededonnéesàrécupéreretnosbe-
+soinsspécifiques.Commenousleconstatonsdanslesdiagrammesetgraphiquesdelafigure
+5.3, des sujets importants apparaissent dans le domaine de la technologie, notamment les
+startups,ainsiquedanslesdomainesdesrelationsetdelafamille.Deplus,desthèmespopu-
+lairestelsquelesfilms,l’animeetleslivres(relevantdustyledevie)sontégalementprésents
+avec une forte prévalence chez les hommes et un vote majoritairement en faveur du "oui".
+Enoutre,unvolumeconsidérablededonnéesdetypetextuelaégalementétéobservédansla
+figure5.2,justifiantainsinotrechoixdenousconcentrersurletraitementdulangagenaturel
+(NLP)pourceprojet.
+FIGURE 5.2 –Graphiquedepollspartyped’activités
+78
+--- Page 97 ---
+CHAPITRE5. RELEASE2
+FIGURE 5.3 –Graphiquedepollspartopics
+5.2.2.2 Extractiondedonnées(Scraping)
+NousavonsdécidédecollecternosdonnéesàpartirdeReddit,commelemontrelaFigure
+5.4,uneplateformedepartagedecontenuconnuepoursonorganisationensous-forums,ap-
+pelés"subreddits",quitraitentdesujetsspécifiques.EnexploitantsonAPIopensource,nous
+avonsréussiàcollecter25180entréesdedonnéesdetypeComma-SeparatedValues(CSV).
+FIGURE 5.4 –ScrapingdataàpartirdeReddit
+Notreensemblededonnéesestcomposéde4colonnesetde25180lignes,commeillustré
+danslafigure5.5ci-dessous.
+79
+--- Page 98 ---
+CHAPITRE5. RELEASE2
+FIGURE 5.5 –Lesdonnéesextraites
+Letableau5.1suivantprésenteunevuedétailléedenoscolonnesdedonnées:
+TABLEAU 5.1 –Descriptiondescolonnesdenosdonnées
+Colonne Description
+Index unidentifiantuniqueattribuéàchaquelignedenotreensemblededonnées.
+TitleLacolonne"title"contientletitreassociéàchaqueenregistrementdenotreen-
+semblededonnées.Cetitrepeutreprésenterlesujet,lecontenuoulanaturede
+l’élémentspécifiqueauquelilestassocié.
+PosttextLa colonne "Post text" contient le texte complet associé à chaque enregistre-
+mentdenotreensemblededonnées.Elleoffreuneperspectiveplusapprofon-
+diesurlecontenuetlesinformationspartagéesdanschaqueposte.
+SubredditLa colonne "subreddit" indique le sous-forum (ou subreddit) auquel chaque
+enregistrementdenotreensemblededonnéesestassocié.Lessubredditssont
+descatégoriesthématiquesspécifiquessurRedditoùlesutilisateurspartagent
+ducontenuliéàunsujetparticulier.
+5.2.2.3 Explorationdesdonnées
+L’histogrammedanslafigure5.6présenteunevisualisationdessubredditsdansnotreen-
+semble de données, avec le pourcentage et le nombre de chaque topic. Parmi tous les su-
+breddits,nousavonschoisidenousconcentrersurcinqsujetsprincipaux:"family","anime",
+80
+--- Page 99 ---
+CHAPITRE5. RELEASE2
+"startup", "books" et "announcement". Il est intéressant de noter que les sujets "family" et
+"startup"sontlesplusreprésentésdansnotreensemblededonnées,cequisouligneleurim-
+portanceetleurpertinencedansnotreanalyse.
+FIGURE 5.6 –Histogrammedesubreddit
+Le diagramme circulaire présenté dans la figure 5.7 suivante offre une vue plus claire du
+pourcentagedechaquesujet"subreddit"dansnotreensemblededonnéesextrait.Celanous
+permet de visualiser facilement la répartition des sujets et de comprendre leur importance
+relativedansnotreanalyse.Lesujet"family"représentelepourcentageleplusélevédansnos
+données,avecunevaleurde39%.
+FIGURE 5.7 –Diagrammecirculairedupourcentagedesubreddit
+Nous avons utilisé une visualisation en treemap pour représenter la répartition propor-
+tionnelle de chaque sujet dans notre ensemble de données. Cette représentation graphique
+nous permet d’observer visuellement les différences de taille entre les sujets en fonction de
+leurfréquencerespective.Deplus,nousavonsutiliséunheatmappourafficherlacorrélation
+81
+--- Page 100 ---
+CHAPITRE5. RELEASE2
+entrelestitresetlessujetscorrespondants,cequinouspermetd’identifierlestendancesetles
+relations entre les sujets et les contenus publiés.Ces analyses sont présentées dans la Figure
+5.8.
+FIGURE 5.8 –UnevisualisationenTreemapetHeatmap
+Nous avons utilisé un scatterplot pour visualiser la fréquence des sujets de subreddit en
+fonctiondeleurindexdanslafigure5.9.Cettereprésentationgraphiquenouspermetdevoir
+la répartition des sujets et d’identifier les sujets les plus fréquents dans notre ensemble de
+donnéesextraites
+FIGURE 5.9 –Unscatterplotpourlafréquencedesubreddit
+Àlafindecettephase,nousvisualisonslesinformationscontenuesdansnotreensemble
+dedonnées.Nousexaminonslestypesdedonnéespourchaquecolonne,ainsiquelenombre
+de valeurs manquantes. Nous constatons que toutes les colonnes sont de type "objet". En
+outre,nousfournissonsunedescriptiondétailléedechaquecolonne,enmettantenévidence
+lavaleurlaplusfréquente("top")etsafréquencecorrespondante.Cesanalysessontprésen-
+téesdanslaFigure5.10.
+82
+--- Page 101 ---
+CHAPITRE5. RELEASE2
+FIGURE 5.10 –Informationssurnotredonnées
+Enconclusion,notreensemblededonnéesextraitesestdebonnequalité,maisnécessite
+unnettoyagepréalablepourlaprocédureNLP.Nousnotonsunlégerdéséquilibredansladis-
+tributiondessujets,cequiestcompréhensiblepuisqu’ils’agitdedonnéesréelles.
+5.2.3 PréparationdesDonnées
+Dans cette étape de préparation des données, nous allons procéder à diverses manipu-
+lations et transformations afin de rendre les données prêtes pour l’analyse et le traitement
+ultérieur.
+5.2.3.1 Nettoyagedetexte
+Dans la phase de nettoyage de texte, nous avons effectué plusieurs opérations pour pré-
+parerletexte.Toutd’abord,nousavonsconvertiletexteenminusculespourassureruneco-
+hérence.Ensuite,nousavonséliminélaponctuationpourseconcentreruniquementsurles
+mots.Nousavonségalementvérifiéquetouslescaractèresrestantssontalphabétiques,enéli-
+minantainsilescaractèresspéciauxetleschiffres.Enfin,nousavonssupprimélesmotsnon
+pertinentsenutilisantunelisteprédéfiniedemotsvides(stopwords)enanglais.LaFigure5.11
+illustrecetteétapeenmontrantlefluxdenettoyagedetexte,oùlesdifférentesopérationssont
+appliquéespourobteniruntextenettoyéetprêtpourl’analyse.
+83
+--- Page 102 ---
+CHAPITRE5. RELEASE2
+FIGURE 5.11 –Nettoyagedetexte,(a)avantnettoyage,(b)aprésnettoyage
+5.2.3.2 L’éliminationdesvaleursmanquantesetindéfinies
+Danscetteétape,nousavonségalementeffectuél’éliminationdesvaleursmanquanteset
+indéfinies dans notre jeu de données, comme indiqué dans la Figure 5.12. Cela garantit que
+noustravaillonsuniquementavecdesdonnéescomplètesetvalides,cequiestessentielpour
+uneanalyseprécise.
+FIGURE 5.12 –l’éliminationdesvaleursmanquantesetindéfinies
+5.2.3.3 Dévisiondesdonnées
+Ladivisiondesdonnéesenensemblesd’entraînementetdetestestessentiellepouréva-
+luerlesperformancesdumodèlesurdesdonnéesinconnuesetéviterlesurajustement.Une
+répartition courante est de 80 % pour l’entraînement et 20 % pour les tests. La Figure 5.13
+illustrecettedivisiondesdonnées.
+84
+--- Page 103 ---
+CHAPITRE5. RELEASE2
+FIGURE 5.13 –Taillededonnéesdetrainetdetest
+5.2.3.4 Lemmatisation
+L’étape de lemmatisation est une autre étape essentielle de la préparation des données.
+Elle consiste à réduire les mots à leur forme de base, appelée lemmes, afin de normaliser le
+texte.Cetteétapepermetderegrouperlesdifférentesformesd’unmêmemotetderéduirela
+complexitéduvocabulaire[19].LaFigure5.14présentecetteétapedelemmatisation.
+FIGURE 5.14 –Lemmatisation
+5.2.3.5 ID2Word,TokenizationetPaddingdesséquences
+Cetteétapedepréparationdesdonnéescomprenddessous-étapesimportantes:ID2Word,
+TokenizationetPadSequence.Cestechniquesontétédéfiniesauchapitre2durapport.Lafi-
+gure5.15suivanteprésentel’utilisationdecestechniquesdansnotreprojet.
+FIGURE 5.15 –ID2Word,TokenizationetPaddingdesséquences
+85
+--- Page 104 ---
+CHAPITRE5. RELEASE2
+5.2.3.6 VisualisationavecWordCloud
+nous avons utilisé un WordCloud pour visualiser les mots les plus fréquemment utilisés
+dansnotrejeudedonnées.LaFigure5.16présenteleWordCloudrésultantdenotreanalyse.
+FIGURE 5.16 –lesmotslesplusfréquemmentutilisésdansnotreData
+LaFigure5.17présentelesWordCloudsquianalysentlesmotslesplusfréquemmentuti-
+lisésdanschaquesujet.
+FIGURE 5.17 –lesmotslesplusfréquemmentutilisésdanschaquesujet
+86
+--- Page 105 ---
+CHAPITRE5. RELEASE2
+5.3 Élaborationdusprint4
+Lequatrièmesprintestplanifiésurunepériodedequatresemainesetsecomposedetrois
+éléments:
+—Modélisation
+—Évaluation
+—Déploiementdusystémederecommandation
+5.3.1 Modélisation
+Dans la phase de modélisation, nous avons utilisé six types de modèles pour construire
+notremodèledetraitementdulangagenaturel(NLP).Nousavonscommencépardeuxmo-
+dèlesd’apprentissageautomatique,LatentDirichletAllocation(LDA),connuspourleurcapa-
+citéderéductiondedimensionetdemodélisationdessujets.Danslafigure5.18,nouspou-
+vons observer la réduction de dimension de nos données sur les axes de composants 1 et 2.
+Aprèsvisualisation,nousremarquonsquelestâchesdecouleurrougesontlesplusgrandes,
+représentantletopic"family".Deplus,nousconstatonsquecertainestâchesdecouleurverte
+sontinclusesdanslestâchesdecouleurbleuclair,cequiindiqueunecertaineproximitéentre
+lestopics"books"et"anime"danscertainsmots.
+FIGURE 5.18 –RéductiondedimensionsavecLDA
+87
+--- Page 106 ---
+CHAPITRE5. RELEASE2
+Ensuite, nous avons utilisé DecisionTree avec une profondeur maximale de 7, ce choix
+étantmotivéparsacapacitéàentraînerplusieursarbresenparallèle.
+Puis,nousavonsexpérimentélesmodèlesd’apprentissageprofond,telsqueCNN(Convo-
+lutionalNeuralNetwork)avecunecouched’embeddingspécifiqueauNLP,utilisantl’optimi-
+seur Adam, la rétropropagation par le biais de l’entropie croisée comme fonction de perte,
+avec50époquesd’entraînement.NousavonségalementutilisélesmodèlesLSTM(LongShort-
+Term Memory), BLSTM (Bidirectional LSTM) et GRU (Gated Recurrent Unit). Le chapitre 2
+détaillel’utilitédechaquemodèle.
+FIGURE 5.19 –Unaperçudesparamètresutilisésdanschaquemodèle
+Deplus,commeillustrédanslafigure5.19,nousavonsajoutéunecouchededropoutpour
+éviterl’overfittingdumodèleavecunpourcentagede20%.
+Aussi,onachoisid’utiliserAdametlacross-entropyenraisondeleurperformanceélevée
+danslestâchesdeclassification.Adamoffreuntauxd’apprentissageadaptatifquifavoriseune
+convergencerapidedumodèle,tandisquelacross-entropyestunefonctiondeperteadaptée
+à la mesure de la différence entre les prédictions et les étiquettes de classe réelles. Leur effi-
+cacitéetleurapplicabilitéétendueenfontdeschoixpopulairespourrésoudredenombreux
+problèmesdeclassification.
+Nousavonschoisilafonctiond’activationSoftmaxpournotremodèlecarelleestcouram-
+ment utilisée pour la classification multiclasse. Softmax attribue des probabilités à chaque
+classe, permettant ainsi de sélectionner la classe la plus probable pour chaque exemple. De
+plus,nousavonsutiliséunbatchsizede64pourl’entraînementdenotremodèle.Cettevaleur
+88
+--- Page 107 ---
+CHAPITRE5. RELEASE2
+est un compromis entre l’efficacité du calcul et la capacité à généraliser sur l’ensemble des
+données.
+Pour la réalisation de ces modèles, plusieurs bibliothèques ont été utilisées, notamment
+TensorFlow, Keras, spaCy, NumPy, Matplotlib, Pandas, Pickle, scikit-learn, os, NLTK, glob et
+Seaborn,ainsiqued’autresbibliothèques.
+5.3.2 Évaluation
+Danscettepartied’évaluation,nousanalyseronslesrésultatsdenosmodèlesafindedéter-
+minersinousavonsatteintnoscritèresderéussiteentermesdeperformancecommerciale.
+Nous évaluerons les différentes mesures de performance de nos modèles, telles que l’accu-
+racy,laprécision,lerappel,laF-mesureetmatricedeconfusion.Danslechapitre2,nousavons
+détaillélesmesuresd’évaluation.
+5.3.2.1 ScoredecohérenceetperplexitédemodéleLDA
+Nous avons utilisé le modèle LDA pour réduire la dimension de notre ensemble de don-
+nées.Lescoredecohérencede0,4368indiquequelesthèmesgénéréssontrelativementcohé-
+rentsetsignificatifs,cequipermetuneinterprétationmodéréedesrésultats.Deplus,lescore
+deperplexiténégatifde-7,2704suggèreuneperformanceprédictiveraisonnabledumodèle.
+Cesrésultatstémoignentdel’efficacitédumodèleLDAdanslaréductiondeladimensionde
+notreensemblededonnéestoutenconservantunecertainecohérenceetunecapacitépré-
+dictivesatisfaisante.Commeillustrédanslafigure5.20.
+FIGURE 5.20 –ScoredecohérenceetperplexitédemodéleLDA
+89
+--- Page 108 ---
+CHAPITRE5. RELEASE2
+5.3.2.2 Étudecomparativedesrésultatsdeclassificationdessujets
+Ce tableau 5.2 présente les résultats d’évaluation de l’exactitude (accuracy) de nos cinq
+modèles.
+TABLEAU 5.2 –Comparaisondel’exactitude(accuracy)des5modèles
+Modèle Accuracy
+GRU 0.99
+LSTM 0.97
+BLSTM 0.98
+CNN 0.95
+DecisionTree 0.65
+Lesmodèlesdedeeplearning,telsqueGRU,LSTM,BLSTMetCNN,ontobtenudesper-
+formancesglobalementélevéesdansl’analysedesrésultats.GRUdonnelemeilleurscorede
+0.99,cequiindiquesonefficacitéparticulièredansletraitementdulangagenaturelcomplexe
+grâce à ses fonctionnalités sophistiquées.Suivi par BLSTM avec 0.98, LSTM avec 0.97.Même
+siCNN(ConvolutionalNeuralNetwork)estinitialementconçupourletraitementd’images,
+ilaobtenuunscorede0.95,démontrantainsisacapacitéàêtreutiliséefficacementdansdes
+tâchesdeNLPgrâceàl’utilisationdecouchesd’embedding.Cesrésultatsmettentenévidence
+l’efficacitédesmodèlesdedeeplearningdansletraitementdulangagenaturelcomplexe.En
+revanche,lemodèleDecisionTreeadonnédesrésultatsmoinssatisfaisantsavecunscorede
+0.65,probablementenraisondesoninadaptationauxproblèmescomplexesdeNLP.
+Danslapoursuitedel’évaluation,nousavonscomparélesmodèlesGRUetDecisionTree
+(Figure 5.21). Nous avons constaté que le modèle GRU affiche une précision, un rappel et
+unF1-scoreparfaitsavecunevaleurde1,cequisignifiequetoutessesprédictionspositives
+sont correctes et qu’il identifie tous les exemples positifs. En revanche, le modèle Decision
+Tree présente des valeurs plus faibles de précision, de rappel et de F1-score, indiquant des
+performancesmoinssatisfaisantes.
+90
+--- Page 109 ---
+CHAPITRE5. RELEASE2
+FIGURE 5.21 –Comparaisondelaprécision,durappeletduf1sccoreentreGRUetDescionTree
+Danslafigure5.22,nousmontronslesrésultatsdeclassificationenfonctiondelamatrice
+de confusion. Lors de la comparaison de la matrice de confusion entre les modèles GRU et
+DecisionTree,nousavonsobservédesdifférencessignificatives.Lamatricedeconfusiondu
+modèleGRUprésenteunerépartitionprécisedesprédictions,avecunnombreélevédevrais
+positifsetdevraisnégatifs.Enrevanche,lamatricedeconfusiondumodèleDecisionTreeré-
+vèledeserreursplusfréquentes,avecunnombreplusélevédefauxpositifsetdefauxnégatifs.
+FIGURE 5.22 –ComparaisondelamatricedeconfusionentreGRUetDescionTree
+91
+--- Page 110 ---
+CHAPITRE5. RELEASE2
+5.3.2.3 Analysedesdomainesàamélioreretidentificationdesprochainesétapes
+Suiteàuneévaluationdétailléedenotreprojet,nousavonsréaliséuntestderecomman-
+dation après avoir sauvegardé le modèle. Les résultats obtenus étaient précis et corrects, ce
+quirépondànosbesoinscommerciaux.Lafigure5.23suivanteillustreletesteffectué:
+FIGURE 5.23 –Testdemodéle
+Surlabasedecesrésultatsconcluants,nousavonsdécidédepasseràl’étapededéploie-
+mentdumodèle.
+5.3.3 Déploiementdusystémederecommandation
+Danscettepartie,nousaborderonsledéploiementdenotresystèmederecommandation
+auseindelaplateformequenousavonsdéveloppée.
+5.3.3.1 Analyseetconception
+Avant de procéder au déploiement de notre système de recommandation NLP basé sur
+le contenu, il est important de présenter le diagramme du cas d’utilisation, tel qu’illustré à
+lafigure5.24.Cediagrammedétaillelefonctionnementdenotresystème,quicommencepar
+l’identificationdespublicationspréféréesdesutilisateurs.Ensuite,nousanalysonslecontenu
+decespublicationspourenextrairelesujetprincipaletsuggéreruncontenusimilairesuscep-
+tibled’intéresserlesutilisateurs.
+92
+--- Page 111 ---
+CHAPITRE5. RELEASE2
+FIGURE 5.24 –Diagrammedecasd’utilisationderecommandation
+5.3.3.2 Processusderecommandationenback-end
+FIGURE 5.25 –Processusderecommandationenback-end
+Leprocessusderecommandationenback-endcomprendcinqétapesessentielles,comme
+lemontrelafigure5.25ci-dessus:
+1. L’APIuser_data récupère les informations sur les interactions d’un utilisateur spéci-
+fique.Enanalysanttouteslespublicationsdelacollection PUBetenutilisantuneboucle,
+lesinformationssontenregistréesdansunjeton( token).
+93
+--- Page 112 ---
+CHAPITRE5. RELEASE2
+2. L’APIrecommandation prendcejeton,ledéchiffreetlepasseaumodèled’intelligence
+artificielle pour prédire les sujets d’intérêt de l’utilisateur. La Figure 5.26 présente le
+fonctionnementdel’APIderecommandation.
+3. Lessujetsd’intérêtsontensuiteenregistrésdanslacollection user_interest delabase
+dedonnées.
+4. L’APIget_recommandation vérifielesintérêtsdel’utilisateurdanslabasededonnées,
+puis recherche des publications similaires à ses intérêts et qui n’ont pas été publiées
+parcetutilisateur.
+5. Enfin,l’API get_adsrecherchedespublicitésdansunfichierJavaScriptObjectNotation
+(JSON)qui sontsimilaires auxintérêts del’utilisateur. Deplus, uneAPI spécifiqueau
+magazine New York Times peut recommander des articles similaires aux intérêts de
+l’utilisateur.
+Cesétapespermettentdemettreenplaceunprocessuscompletderecommandationen
+back-end,fournissantainsidessuggestionspersonnaliséesenfonctiondesintérêtsdechaque
+utilisateur.
+FIGURE 5.26 –APIRecommandation
+5.3.3.3 Processusderecommandationenfront-end
+Lorsquel’utilisateurestenregistrésurlaplateformedemédiassociaux,ilnavigueàtravers
+sonfild’actualité.Aumomentoùilinteragitavecun"Poll"enyréagissant,notresystèmede
+recommandationestdéclenchéaprèsuncertainnombredeclicsprédéterminé.Lefluxd’ac-
+tualités est ensuite mis à jour avec les publications recommandées par notre système, et les
+APId’annoncesetd’articlessontégalementlancéespoureffectuerunemiseàjourtoutesles
+minutes(lafréquencedemiseàjourdespublicitésetdesarticlesestégalementcontrôlée).La
+Figure5.27présenteledéploiementdenotresystèmederecommandation.
+94
+--- Page 113 ---
+CHAPITRE5. RELEASE2
+FIGURE 5.27 –Déploiementdusystémederecommandation
+Conclusion
+Danscedernierchapitre,nousavonsdiscutédelaréalisationdenotresystèmederecom-
+mandation en utilisant la méthodologie CRISP. Nous avons réussi à développer une version
+incrémentalequirépondauxexigencesduclientetquipeutêtreutiliséedansunenvironne-
+mentdeproduction.
+95
+--- Page 114 ---
+CONCLUSIONGÉNÉRALE
+Leprojetdedéveloppementd’uneplateformederecommandationintelligenteaétéinitié
+par Pepolls dans le but d’améliorer son réseau social, et a été réalisé au sein de l’équipe IA.
+Iloffreunesolutiondefluxd’actualitésdynamiquevisantàproposerdespublicationsetdes
+publicitéspersonnaliséesàchaqueutilisateur.Cerapportdétaillelesdifférentesétapesdela
+miseenplacedecetteplateforme.Dansunpremiertemps,nousprésentonslecontextegéné-
+ralduprojet,puisnousdécrivonslessystèmesderecommandation.Nousplanifionsensuite
+leprojetetledévelopponsenplusieursphases.
+Nous avons assumé la responsabilité complète du développement de l’application web,
+de l’architecture à la conception, jusqu’à l’implémentation et le déploiement. Pour garantir
+unegestionefficaceduprojet,nousavonsadoptélesméthodologiesagilesScrumetCRISP-
+DM. Le projet a été divisé en deux releases, comprenant chacune deux sprints, en fonction
+desprioritésdéfiniesparleclient.
+Bien que notre projet de développement d’une plateforme de recommandation intelli-
+genteaitréussiàtransformerunfild’actualitéstatiqueenunfild’actualitédynamique,ilreste
+encoredesdéfisàreleverpourexploiterpleinementlepotentieldel’IA.L’undecesdéfisma-
+jeursestledéveloppementd’unmodèlededétectiondescontenusinappropriésafindemain-
+tenirunenvironnementsûretconformeànosvaleurs.Enoutre,nousavonsidentifiéplusieurs
+opportunitésd’améliorationetdedéveloppementfuturpournotreplateforme.Parexemple,
+nousenvisageonsd’intégrerunsystèmederecommandationspécifiqueauximagesetauxvi-
+déos,ainsiqued’améliorerlesfonctionnalitésdenotificationetdemessageriedeTalk.Nous
+sommesconfiantsquecesévolutionscontribuerontàlacroissancecontinueetausuccèsde
+notreréseausocialintelligent.
+96
+--- Page 115 ---
+RÉFÉRENCES
+[1] Sitewebpepolls. https://www.pepolls.com/ ,2023. [Accèsle1-mars-2023].
+[2] Scrum. https://www.scrum.org/ . [Accèsle05-mars-2023].
+[3] Uml. https://www.lucidchart.com/pages/fr/langage-uml ,2023.[Accèsle20-mars-
+2023].
+[4] TuzhilinAdomavicius,G.Towardthenextgenerationofrecommendersystems:Asurvey
+ofthestate-of-the-artandpossibleextensions.ieeetransactionsonknowledgeanddata
+engineering,2005. 17(6),734-749.
+[5] Martin J. H. Jurafsky, D. Speech and language processing. pearson education limited.,
+2020.
+[6] Idir Benouaret. Un système de recommandation contextuel et composite. https://
+theses.hal.science/tel-01767997/ ,2017. [Accèsle04-mai-2023].
+[7] Charu C. Aggarwal. Recommender systems. http://pzs.dstu.dp.ua/DataMining/
+recom/bibl/1aggarwal_c_c_recommender_systems_the_textbook.pdf ,2016.[Accès
+le08-mai-2023].
+[8] A.H.F.LaenderR.B.PinheiroandW.B.daSilva. Naturallanguageprocessinginrecom-
+mendersystems:Asystematicreview,2019.
+[9] SchützeHManning,C.D. Foundationsofstatisticalnaturallanguageprocessing. The
+MITPressSeriesinArtificialIntelligence,1999.
+[10] FrançoisChollet. Deeplearningwithpython. ManningPublications,2018.
+[11] T.Mikolovetal. Efficientvectorizationofwordsforlarge-scaleword2vec,2016.
+97
+--- Page 116 ---
+RÉFÉRENCES
+[12] Y Kim. Convolutional neural networks for sentence classification. proceedings of the
+2014conferenceonempiricalmethodsinnaturallanguageprocessing,2014.1746–1751.
+[13] Schmidhuber J Hochreiter, S. Long short-term memory. neural computation. Neural
+Computation,1997. 9(8),1735-1780.
+[14] tensorflow. tf.keras.layers.gru. www.tensorflow.org/ ,2023. [Accèsle1-avril-2023].
+[15] ShalabhAggarwal.Flaskframeworkcookbook.PublishedbyPacktPublishingLtd.Livery
+Place.35LiveryStreet.Birmingham.B32PB,UK,2019.
+[16] AlexBanksandEvePorcello. Learningreactmodernpatternsfordevelopingreactapps.
+Published by O’Reilly Media, Inc., 1005 Gravenstein Highway North, Sebastopol, CA
+95472,2020.
+[17] gitlabdevops,. https://about.gitlab.com/fr-fr/ . [Accèsle10-avril-2023].
+[18] SPSS. Crisp-dmconsortium.crisp-dm1.0:Step-by-stepdataminingguide.,2000.
+[19] Nltk. https://www.nltk.org/ ,2023. [Accèsle6-avril-2023].
+[20] IncSCRUMstudy ™,abrandofVMEdu.Aguidetothescrumbodyofknowledge(sbok ™
+guide)–thirdedition,2017.
+[21] React.dev. https://react.dev/learn ,2023. [Accèsle12-avril-2023].
+[22] Flask. https://flask.palletsprojects.com/en/2.3.x/ . [Accèsle15-avril-2023].
+[23] Nodejs.Aproposdenode.js. https://nodejs.org/fr/about/ .[Accèsle20-avril-2023].
+[24] Keras. https://keras.io/ . [Accèsle25-avril-2023].
+[25] Research paper classification systems based on tf-idf. https://hcis-journal.
+springeropen.com/articles/10.1186/s13673-019-0192-7 . [Accèsle28-avril-2023].
+[26] JackStoufferDanielGaspar.Masteringflaskwebdevelopmentsecondedition.Published
+byPacktPublishingLtd.LiveryPlace.35LiveryStreet.Birmingham,2018.
+[27] BenAuffarth.Artificialintelligencewithpythoncookbook.PublishedbyPacktPublishing
+Ltd.LiveryPlace.35LiveryStreet.Birmingham.B32PB,UK,2020.
+[28] Bootstrap Community. https://getbootstrap.com/docs/4.1/getting-started/
+introduction/ ,[Accèsle02-mai-2023].
+[29] ShalabhAggarwal. Flaskframeworkcookbook. PublishedbyPacktPublishingLtd.Livery
+Place.35LiveryStreet.Birmingham.B32PB,UK,2019.
+[30] Idir Benouaret. Applied machine learning at facebook. https://abelay.github.io/
+6828seminar/papers/hazelwood:ml.pdf ,2017. [Accèsle06-mai-2023].
+98
+--- Page 117 - No extractable text ---

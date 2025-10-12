@@ -1,0 +1,1158 @@
+
+--- Page 1 ---
+REPUBLIC OF TUNISIA 
+Ministry of Higher Education
+and Scientific Research     
+PRIVATE HIGHER SCHOOL
+OF TECHNOLOGIES & ENGINEERING
+ Training Cycle for Computer Engineers/ Data Science Engineers
+ 
+Final Year Project Report
+Undesirable events in Oil and Gas wells
+detection system
+Prepared by
+SFAXI Nassim
+Supervised by
+Mrs Khaoula Tbarki
+Mr bacem Ben hamed
+ 
+ 
+In collaboration with
+Année Universitaire : 2022/2023 
+--- Page 2 ---
+.
+--- Page 3 ---
+I authorize the student to submit her internship report for presentation.
+Professional supervisor, Mr Bacem Ben Hamed
+Signature and stamp
+I authorize the student to submit her internship report for the purpose of a defense.
+Academic supervisor, Mrs Khaoula Tbarki
+Signature
+--- Page 4 ---
+Acknowledgements
+I would like to express my gratitude and heartfelt thanks to all individuals
+who have contributed, directly or indirectly, to the completion of this modest
+work.
+I dedicate this project:
+To my dear parents, for all their sacrifices, love, affection, support, and
+prayers throughout my studies, Mr. Nadhir Sfaxi andMrs. Nabiha Sfaxi
+To my dear sister Nesrine Sfaxi , for her support and encouragement,
+To all my friends for their support throughout my academic journey,
+May this work be the fulfillment of your heartfelt wishes and the result of your
+unwavering support,
+Thank you for always being there for me.
+Nassim Sfaxi
+ii
+--- Page 5 ---
+Thanks:
+This end-of-studies project was proposed by the Neurodata team. At the
+completion of this project, I would like to express my heartfelt gratitude to
+Ms. Khaoula Tbarki for providing me with valuable guidance, patience, and
+trust throughout the realization of this project.
+I would also like to extend my sincere thanks to Mr. Bacem Ben Hamed for
+his unwavering support during my internship. His quality supervision within
+the company, his attentive listening, and his advice allowed me to focus on my
+internship objectives, which were in perfect alignment with my expectations.
+I would also like to express my gratitude to the entire teaching team at
+TEK-UP for the quality of the education they provided throughout my years of
+study.
+Finally, I would like to extend my acknowledgments to those who supported
+me during difficult times and stood by my side to encourage me to complete
+this work despite its challenges.
+iii
+--- Page 6 ---
+Résumé
+Ce rapport est un résumé de notre travail effectué au sein de l’entreprise Neurodata dans le cadre
+de notre projet de fin d’études. L’objectif principal de ce projet était de développer un système de
+prédiction d’événements indésirables dans les puits de pétrole et de gaz en utilisant des techniques
+d’apprentissage automatique. Ce système vise à analyser différentes caractéristiques, telles que les
+valeurs de température et de pression des puits, afin de prédire avec précision leur état et de prendre
+des mesures préventives avant que des événements indésirables ne se produisent. En exploitant
+la puissance des algorithmes d’apprentissage automatique, le système peut apprendre à partir des
+données historiques et des schémas pour améliorer la précision de ses prédictions au fil du temps.
+Les caractéristiques des puits, telles que les valeurs de température et de pression, seront surveillées
+en continu et alimentées dans le système pour une analyse en temps réel, permettant de prendre des
+mesures immédiates en cas de détection d’anomalies. Dans l’ensemble, cette solution a le potentiel
+de réduire considérablement les risques de pertes de production de pétrole et de gaz, d’améliorer
+l’efficacité opérationnelle et, en fin de compte, de réduire les coûts pour l’entreprise.
+Ce rapport est divisé en trois chapitres qui illustrent l’approche de notre travail. Le premier
+chapitre présente l’organisation d’accueil, le cadre général du projet, le système existant, afin de
+mieux comprendre les besoins et de définir la solution proposée, ainsi que la méthodologie adoptée
+pour la réalisation de notre projet. Le deuxième chapitre décrit en détail notre solution proposée. Le
+troisième chapitre présente les résultats des algorithmes modélisés, leur évaluation et le déploiement
+de notre système.
+Mots clés : Apprentissage automatique, Puits de pétrole et de gaz, Prédiction
+d’événements indésirables, Analyse en temps réel.
+iv
+--- Page 7 ---
+Abstract
+This report is a summary of our work conducted at Neurodata as part of our final year project.
+The main objective of this project was to develop an automated system for recognizing brands using
+machine learning and deep learning techniques. This system aims to replace human intervention in
+the analysis and processing of a large volume of data. The solution we implemented perfectly meets
+the client’s needs by processing the data and implementing the appropriate algorithms for brand
+recognition, which have shown impressive results.
+Furthermore, our proposed system consists of two main phases: model creation and model
+application. The modeling phase involves extracting features and classifying the brands by creating
+an interface for the user to build the model. The second phase is the application of the model, where
+we develop interfaces that allow users to input data and obtain results. After carrying out these two
+phases, we conducted an analysis of the prediction results in relation to sales figures to study the
+cosmetics market. In this report, we demonstrated that Fully Connected Neural Network (FCNN)
+is the best algorithm for brand recognition in terms of computational complexity (execution time).
+Keywords: Machine Learning, Deep Learning, Oil and Gas Wells, Undesirable
+Event Prediction.
+v
+--- Page 8 ---
+Table of contents
+General introduction 1
+Chapter 1: General framework of the project 2
+1.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2 Presentation of the host organization . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2.1 General presentation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2.2 Domaines d’expertises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2.3 partners . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.3 General presentation of the project . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.3.1 The challenge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.3.2 Proposed solution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.4 Work methodology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+1.4.1 Business understanding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.4.2 Understanding the data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.4.3 Data preparation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.4.4 The Modeling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+1.4.5 The Evaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+1.4.6 The Deployment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+1.5 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Chapter 2: Undesirable events in Oil and Gas wells detection system 10
+2.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.2 The main concepts used in our project . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.2.1 Dataset’s Structure: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.3 Our Proposed Solution Architecture . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+2.3.1 Data Collection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+2.3.2 Pre-processing of the dataset . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+2.3.3 Model building . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+2.3.4 Model evaluating . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+2.4 Deployment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.4.1 Deploy with AWS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+vi
+--- Page 9 ---
+2.5 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+Chapter 3: Realisation of the undesirable event in oil and gas wells detection
+system 23
+3.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.2 Work environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.2.1 Material environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.2.2 Software environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.3 Experimental protocols . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+3.4 Form and size of used data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+3.5 Results and discussion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+3.5.1 Preparing the Dataset . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+3.5.2 Pre-processing of the dataset . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+3.5.3 Classification and results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+3.6 Deployment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+3.6.1 Docker image creation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+3.6.2 Deployment with AWS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+3.6.3 Undesirable Events Detection . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+3.7 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+General conclusion 44
+Bibliography 45
+vii
+--- Page 10 ---
+List of Figures
+Figure 1.1 organizational chart . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Figure 1.2 partners of Neurodata. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Figure 1.3 The Crisp methodology. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Figure 2.1 the Data structure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Figure 2.2 Flowchart of the model creation. . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Figure 2.3 Kaggle’s Interface . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Figure 2.4 Differences between supervised and unsupervised algorithms . . . . . . . . . . 17
+Figure 2.5 separation between two classes using SVM . . . . . . . . . . . . . . . . . . . . 18
+Figure 2.6 Deployment Model Organizational Chart. . . . . . . . . . . . . . . . . . . . . 20
+Figure 3.1 Logo of pyhon. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+Figure 3.2 Logo of Power BI. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Figure 3.3 Logo dof Scikit-learn. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Figure 3.4 Logo of pandas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Figure 3.5 Logo of Anaconda. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Figure 3.6 Logo of JupyterLab. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Figure 3.7 Logo Docker . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Figure 3.8 AWS logo . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+Figure 3.9 How the labels are represented. . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+Figure 3.10 Exemple of the class five’s observations that contains wrong labels . . . . . . 30
+Figure 3.11 the labeling result . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Figure 3.12 the labeling confirmation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Figure 3.13 The BI Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+Figure 3.14 Data before normalization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Figure 3.15 Data before normalization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+Figure 3.16 Modeling steps. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Figure 3.17 Docker diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+Figure 3.18 The detailed Dockerfile . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+Figure 3.19 Build command . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+viii
+--- Page 11 ---
+Figure 3.20 run command . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Figure 3.21 creation of an EC2 instance . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Figure 3.22 Prediction of the class 0 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+Figure 3.23 Prediction of the class 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+ix
+--- Page 12 ---
+List of Tables
+Table 3.1 Characteristics of the computer used . . . . . . . . . . . . . . . . . . . . . . . 24
+Table 3.2 Folder statistics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+Table 3.3 Performance Evaluation of summed Trained Model on Train-test-split Data . . 36
+Table 3.4 Performance Evaluation of Convenience Trained Model on Train-test-split Data 37
+Table 3.5 Performance Evaluation of Real-Data Trained Model on Train-test-split Data . 37
+Table 3.6 Performance Evaluation of summed Trained Model on Real-World Data . . . . 38
+Table 3.7 Performance Evaluation of Convenience Trained Model on Real-World Data . 38
+Table 3.8 Performance Evaluation of Real-Data Trained Model on Real-World Data . . . 38
+x
+--- Page 13 ---
+Abbreviations
+•AI=ArtificialIntelligence
+•BI=BusinessIntelligence
+•DL=DeepLearning
+•FCNN=FullyConnectedNeuralNetwork
+•ML=MachineLearning
+•NLP=NaturalLanguageProcessing
+•SI=SystemInformation
+•SVM=SupportVectorMachine
+xi
+--- Page 14 ---
+General introduction
+The digital revolution represents a third industrial revolution and is currently taking place
+before our very eyes. Data has become a true wealth and is plentiful, to the point that a new science
+has emerged: the science of data. The entire world is facing an abundance of data which represents
+a valuable asset, provided that it is collected, organized, sorted and effectively utilized. These four
+tasks pose a challenge to solve, but the outcome can determine the success or failure of scientific
+experiments and help to mitigate any risks that may arise. One of the key concepts of Artificial
+Intelligence (AI) is multiple and binary classification through machine learning and deep learning
+algorithms, which are capable of determining information. These algorithms are themselves fed by a
+large amount of data. Confronted with numerous situations, the algorithm learns what decision to
+make and creates a model that leads to the automation of tasks based on situations in all domains.
+In this context, Neurodata proposed for me to create a solution that leverages the benefits
+of AI and ensures the accurate classification of the state of oil and gas wells before any undesirable
+events occur. for this reason we propose to conceptualize and implement a novel undesirable
+events prediction system based on machine learning. These events can occur in oil and gas wells.
+This system will analyze various features, such as temperature and pressure values of the well, to
+accurately predict the state of the well and take preventive actions before any undesirable events
+occur. By leveraging the power of machine learning algorithms, the system can learn from historical
+data and patterns to improve the accuracy of its predictions over time. The tags or features,
+such as temperature and pressure values, will be continuously monitored and fed into the system
+for real-time analysis, allowing for immediate actions to be taken if any anomalies are detected.
+Overall, this solution has the potential to significantly reduce the risk of oil and gas production
+losses, improve operational efficiency, and ultimately, save costs for the company. This report is
+divided into three chapters illustrating the approach of our work. The first chapter presents the host
+organization, the general framework of the project, the existing system, to better understand the
+need in order to define the proposed solution and the methodology adopted for the realization of
+our project. The second chapter describes the details of our proposed solution. The third chapter
+details the results of the modeled algorithms, their evaluations and the deployment of our system.
+1
+--- Page 15 ---
+Chapter 1
+General framework of the project
+--- Page 16 ---
+Chapter 1. General framework of the project
+1.1 Introduction
+I have worked on a project at Neurodata that focuses on developing AI solutions for the termination
+of education. My specific objective is to propose an AI-based classification system to identify and
+categorize undesirable events that may occur in oil and gas wells.
+Thischapteriscomposedofthreemainsections. Inthefirstone,wewillpresentthehostorganization,
+its areas of expertise, its partners and its clients. In the second section, we will detail the general
+presentation of the project, the challenge, the existing system and the proposed solution. In the third
+part, we will present the applied methodology during the conduct of this data science internship.
+1.2 Presentation of the host organization
+In this section, we will introduce the enterprise Neurodata and its principal domains of expertise,
+We will also discuss Neurodata’s worldwide presence and values. Following that, we will provide a
+description of the 3W Dataset, which is a dataset on undesirable events that occur in oil wells. This
+dataset was the focus of the challenge for which I carried out my tasks during this internship.
+1.2.1 General presentation
+NEURODATA is a Tunisian-Canadian startup founded in 2020 that provides AI-focused models to
+businesses. It offers an AI engagement platform for multinational companies in various sectors, such
+as insurance, banking, and healthcare. NEURODATA has a wide range of expertise and services
+that aim to develop and implement robust AI solutions, including computer vision, machine learning
+(ML), and natural language processing (NLP).
+Figure1.1illustratestheorganizationalstructureofNEURODATA.Thetechnicaldepartment
+playsavitalroleinthecompany,consistingoftwodirections: thedirectionofAIsolutiondevelopment
+and another direction for software engineering.
+The internship is located within the technical department, specifically in the direction of AI
+solution development. [1].
+1.2.2 Domaines d’expertises
+NEURODATA offers a wide range of services and expertise in the field of artificial intelligence,
+such as computer vision, natural language processing (NLP), and machine learning (ML). With
+3
+--- Page 17 ---
+Chapter 1. General framework of the project
+its advanced technologies and solutions, NEURODATA provides innovative approaches to help
+businesses across various sectors, including finance, healthcare, and insurance, to overcome complex
+challenges and achieve their goals. Its data-driven solutions can optimize business processes, improve
+customer experience, and enhance decision-making capabilities. Moreover, NEURODATA leverages
+cutting-edgetechnologies, suchasdeeplearning, neuralnetworks, andpredictiveanalytics, toprovide
+accurate and reliable insights that enable businesses to gain a competitive edge in today’s dynamic
+and fast-paced market.
+•Marketing Design:
+NEURODATA accompanies businesses globally, helping them improve their performance and
+seize digital opportunities by constantly evolving their methods inspired by the greatest digital
+actors. Our teams of experts mobilize their skills and knowledge to create AI solutions for
+businesses across the world, including Canada, the UK, Tunisia, and Algeria. Our global
+vision of enterprise challenges allows us to provide tailor-made solutions that meet the needs
+of diverse industries, including banking, insurance, and healthcare, among others.
+•DataAnalytics: Dataisavaluableresource, andNEURODATAunderstandstheimportance
+ofcollecting,processing,andleveragingit. NEURODATAoffersexpertservicesandtechnologies
+ateverystageofdatatransformationtohelpbusinessesmakeinformeddecisions. Theirteamof
+dedicated data processing consultants covers a wide range of skills, from data capture solutions
+to cutting-edge Data Science techniques.
+•BusinessProcess: NEURODATA’scorebusinessistoprovideAI-focusedmodelstobusinesses
+and help them implement robust AI solutions. Its platform offers a wide range of expertise and
+services in computer vision, machine learning (ML), and natural language processing (NLP)
+to multinational companies in various sectors, such as insurance, banking, and healthcare.
+NEURODATA’s team of experts is dedicated to developing and delivering innovative AI
+solutions to help businesses improve their performance and seize digital opportunities, tailored
+to their specific needs. By combining cutting-edge technologies and a global vision of business
+challenges,NEURODATAsupportsitsclientsintransformingtheirprocessesandimplementing
+the best AI solutions available on the market.
+•Corporate Functions: As true experts in their field, Neurodata’s support functions work
+closely with various departments to assist both daily operations and the company’s overall
+4
+--- Page 18 ---
+Chapter 1. General framework of the project
+growth..
+The figure 1.1 represents the organizational chart and the various areas of expertise of the host
+institution.
+Figure 1.1: organizational chart
+•Agility: Neurodata also strives to be an agile company by promoting flexibility and adapting
+its working methods to the needs of its clients. This allows the company to quickly adapt to
+market changes and effectively address its client’s challenges.
+•Commitment: Neurodata is committed to providing its clients with a high level of expertise
+and addressing their most pressing challenges.
+•Innovation: Neurodata also places innovation at the heart of its strategy by investing in
+research and development to provide its clients with cutting-edge AI solutions. The startup
+is committed to offering a high level of expertise and addressing its clients’ challenges by
+providing tailored services and technologies.
+1.2.3 partners
+Neurodata has established partnerships with leading technology providers to offer its clients the
+best solutions and tools available on the market. This enables the startup to deliver cutting-edge
+AI solutions and services to its clients, helping them achieve their business objectives. The figure
+1.2 represents the current partners of the hosting institution.
+5
+--- Page 19 ---
+Chapter 1. General framework of the project
+Figure 1.2: partners of Neurodata.
+1.3 General presentation of the project
+Inthispartwewilldescribetheproblematic, thestudyoftheexistinganditscriticism, theobjectives
+and we will finish by the methodology that we will use
+1.3.1 The challenge
+The production of Oil and Gas from underground reservoirs involves chemical and mechanical
+processes that affect well drilling and operation. Many of these processes may eventually cause a
+problem with the well, resulting in a decrease in production or in equipment failure. The majority of
+seriousproblemscanbeavoidedorpostponedbypreventivemaintenancetechniques, orrecognizedat
+an early stage by means of regular analysis of production rates, fluids, and the mechanical condition
+of the well. Such practices can prevent expensive work-overs that may be necessary to restore well
+production and can also prevent total well losses.
+•Existing system
+The domain of detecting and predicting rare undesirable events is faced with significant challenges
+due to the lack of real data and the limitations of traditional algorithms. Many industries suffer
+from a shortage of comprehensive and accurate data that adequately represents these events. This
+scarcity hampers the development and training of robust models capable of detecting and classifying
+such occurrences effectively. Moreover, conventional algorithms often fall short in their ability to
+capture the complex patterns and dynamics associated with rare undesirable events. Their limited
+capabilities result in delayed or inaccurate detection, leading to potential risks and compromised
+operational performance.
+1.3.2 Proposed solution
+Recognizing these deficiencies, our proposed solution aims to overcome these obstacles by leveraging
+advanced techniques and methodologies to enhance the accuracy and timeliness of event detection
+and classification. Our proposed solution addresses the challenges in detecting and predicting
+6
+--- Page 20 ---
+Chapter 1. General framework of the project
+undesirableeventsinoilwellsthroughtheutilizationofmachinelearninganddeeplearningtechniques.
+We employed the "3W Dataset - Undesirable events in oil wells", collected from Petrobras, to
+train and evaluate our algorithms. This dataset provides valuable insights into real-world scenarios,
+allowing us to develop robust models for improved performance. By leveraging the power of machine
+learning and deep learning, we have enhanced the existing Alarm and Event Management (AEM)
+system in oil and gas wells, enabling accurate detection and classification of undesirable events. Our
+approach offers a more efficient and effective solution compared to traditional methods, which often
+rely on outdated algorithms and limited real data.
+1.4 Work methodology
+ThemethodologyusedduringthisprojectistheCRISP-DMmethodologywhichstandsforCross-Industry
+Standard Process for Data Mining. This is a proven method for data science projects and today
+it is the only method that can be used effectively for all data science projects. As a methodology,
+CRISP-DM includes descriptions of the typical phases of a project and the tasks included in each
+phase, and an explanation of the relationships between these tasks. As a process model, CRISP-DM
+offers insight into the data mining life cycle. Composed of six steps. After a phase of understanding
+the business and then the data, the data is then prepared for a modeling phase. The model is finally
+evaluated before it can be automated. It may be necessary to repeat this process, even several times,
+before the model can be taken into production and then into operation [4]. The Figure 1.3 represents
+the work methodology adopted throughout our project.
+7
+--- Page 21 ---
+Chapter 1. General framework of the project
+Figure 1.3: The Crisp methodology.
+1.4.1 Business understanding
+The first step is to thoroughly understand the domain elements and issues that Data Science aims
+to solve or improve during the project.
+1.4.2 Understanding the data
+Thisphaseaimstodeterminepreciselythedatatobeanalyzed, toidentifythequalityoftheavailable
+data and to make the link between the data and its meaning from a business point of view. Since
+Data Science is based on data alone, business problems related to existing data, whether internal or
+external, can be solved by Data Science.
+1.4.3 Data preparation
+This data preparation phase involves activities related to constructing a precise set of data for
+analysis from raw data. It includes sorting data based on chosen criteria, cleaning data, and
+transforming them to be compatible with the algorithms that will be used. Data transformation is
+8
+--- Page 22 ---
+Chapter 1. General framework of the project
+crucial and must be done carefully to avoid inaccurate results in the next phase. All this data must
+be centralized in a structured database called a Data Hub.
+1.4.4 The Modeling
+This is the actual Data Science phase. Modeling involves selecting, configuring, and testing different
+algorithms as well as their sequencing, which creates a model. This process is first descriptive to
+generate knowledge by explaining why things happened. It then becomes predictive by explaining
+what will happen, and finally prescriptive by enabling the optimization of a future situation.
+1.4.5 The Evaluation
+The evaluation phase aims to verify the models or knowledge obtained to ensure that they meet the
+objectives formulated at the beginning of the process. It also contributes to the decision to deploy
+the model or, if necessary, to improve it. At this stage, the robustness and accuracy of the obtained
+models are tested.
+1.4.6 The Deployment
+This is the final stage of the process. It involves deploying the obtained models for end users. The
+goal is to transfer the knowledge gained through modeling into a suitable form and integrate it into
+the decision-making process. Deployment can range from generating a report describing the acquired
+knowledge to implementing an application that allows the use of the obtained model for predicting
+unknown labels, depending on the objectives.
+1.5 Conclusion
+In this chapter, we have presented the host organization where we have carried out our internship,
+as well as, the client who is the beneficiary of the solution. In addition, we have briefly defined the
+problematic and the adequate solution while indicating the methodology adopted during this project
+and in the following chapter we will present in details our Undesirable events in oil wells detection
+system.
+9
+--- Page 23 ---
+Chapter 2
+Undesirable events in Oil and Gas
+wells detection system
+--- Page 24 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+2.1 Introduction
+After emphasizing the problem statement, proposed solution, and methodology to be followed during
+our project in the previous chapter, this chapter will explain theoretical concepts to understand the
+detailsofthesolutionfurther. Thischapterconsistsofthreesections. Thefirstsection, willdealwith
+the main concepts used in our proposed solution. The second section, will explain the architecture of
+our solution by detailing each step. The third section, will detail the process of model deployment.
+2.2 The main concepts used in our project
+Before explaining the proposed undesirable events in oil wells detection system, we will first explain
+2.2.1 Dataset’s Structure:
+The used dataset consists of 1,984 CSV files structured as follows. The subdirectory names are the
+instances’ labels. Each file represents one instance. The filename reveals its source. All files are
+standardized as follow. There are one observation per line and one series per column. Columns are
+separated by commas and decimals are separated by periods.
+The first column contains timestamps, the last one reveals the observations’ labels, and the other
+columns are the Multivariate Time Series (MTS).
+•The quantitative data: The 3W dataset contains Multivariate Time Series (MTS) of
+quantitative data, which include the most commonly monitored variables in Petrobras offshore
+naturally flowing wells. These variables have been selected based on their cost-benefit ratio
+and reliability in the hostile environment. The list of variables includes:
+- Pressure at the PDG
+- Pressure at the TPT
+- Temperature at the TPT
+- Pressure upstream of the PCK
+- Temperature downstream of the PCK
+•The time series: The time series column includes the date and time of the observation,
+including seconds.
+•The qualitative data: The used dataset is divided to nine classes, wich are :
+11
+--- Page 25 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+•Class1 – Abrupt Increase of Basic Sediment and Water (BSW)
+•Class2 – Spurious Closure of the Downhole Safety Valve(DHSV)
+•Class3 – Severe Slugging
+•Class4 – Flow Instability
+•Class5 – Rapid Productivity Loss
+•Class6 – Quick Restriction in the Production Choke (PCK)
+•Class7 – Scaling in PCK
+•Class8 – Hydrate in Production Line
+This Figure 2.1 shows the structure of our dataset
+Figure 2.1: the Data structure
+2.3 Our Proposed Solution Architecture
+The Undesirable events in Oil and Gas wells detection system is composed of 5 steps, as presented
+in Figure 2.2. These steps include data collection, data cleaning and feature engineering, model
+building, evaluation, and deployment.
+12
+--- Page 26 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+Figure 2.2: Flowchart of the model creation.
+2.3.1 Data Collection
+In this section, we will provide a detailed explanation of the following aspects:
+•The used dataset: The used data in our project is collected from Kaggle. this later
+is a popular popular online platform that serves as a hub for data scientists, researchers,
+and machine learning practitioners. It provides a wide range of datasets, competitions, and
+collaborativeenvironmentsforexploring, analyzing, andmodelingdata. Kaggleoffersadiverse
+community of data enthusiasts, enabling knowledge sharing and fostering collaboration among
+itsusers. It has emergedasavaluableresourcefor accessing andworkingwith variousdatasets,
+including the one I needed for my project.The Figure2.3 presents Kaggle’s interface and how
+we can retrieve data
+13
+--- Page 27 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+Figure 2.3: Kaggle’s Interface
+•Data history: In the industrial landscape, there is an increasing demand for enhanced
+operational safety, productivity, quality, and energy efficiency. Machine learning has proven to
+be effective in addressing these issues, but it relies on the availability of high-quality data. This
+hasbeenachallengeasmanycompanieshaveprovideddatathatwaseithermanipulatedornot
+representative of real-world scenarios. However, the 3W dataset from Petróleo Brasileiro S.A.
+(Petrobras) provided a solution to this problem. In 2017, Petrobras initiated the MAE project,
+aimed at developing a new automated AEM capable of detecting and classifying eight specific
+types of undesirable events in offshore naturally flowing wells. The 3W dataset provided real
+data, captured by sensors, with no chance of failure or errors.
+•Datastructure: Thedatasetiscomprisedofninedirectories, witheachdirectoryrepresenting
+one class of undesirable events. Each directory contains a varying number of files, totaling to
+1984 files. Each row in a file represents an observation.
+2.3.1.1 Consolidating the dataset
+To analyze and understand the dataset, it is necessary to merge all the individual files into one CSV
+file. This can be done using various programming tools and techniques, such as Python and pandas
+14
+--- Page 28 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+library. By merging the files into one, we can easily access and manipulate the data, and perform
+various data analysis tasks such as data visualization, data cleaning, and feature engineering. This
+process of merging and cleaning the data is a crucial step preparing the dataset for machine learning
+applications.
+2.3.1.2 Sampling the data
+If we combine all the files in the dataset, it would result in a large amount of data. Therefore, we
+need to apply sampling techniques to reduce the size of the dataset. In order to achieve good results,
+we should first look for seasonal patterns and understand the data. For instance, if we have the same
+data for different seasons, we don’t need to include all of them. A random sampling technique might
+not be the best option, so we should consider other methods, such as deleting duplicates or similar
+observations. The most appropriate sampling technique will depend on the specific characteristics
+of the dataset.
+2.3.2 Pre-processing of the dataset
+During this step, we try to adapt the data to be perfectly used the recognition algorithms. This step
+is divided into two parts: the extraction of useful features for better recognition and the conversion
+of data to be understandable by machine learning algorithms.
+2.3.2.1 Data analysis and visualization
+In this part, we chose to utilize Power BI to enhance the presentation and readability of our
+visualizations. We created a BI dashboard that enables us to visualize how different features affect
+the classes, specifically when suspicious activity triggers the occurrence of a particular class. This
+approach allows us to gain a deeper understanding of the relationships between the features and the
+classes within our dataset.
+2.3.2.2 Cleaning the data
+Data cleaning is the process of detecting, correcting, and removing errors in our data..
+After observing the data, we noticed the presence of null and infinite values. To handle these issues,
+we can either replace or delete them, or use a combination of both approaches. In our case, we will
+implement both methods to ensure the data is clean and suitable for further analysis.
+15
+--- Page 29 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+2.3.2.3 Labeling The data
+This step involves making the existing data more flexible for use by multi-class machine learning
+classification algorithms. So, in our project, the labeling phase is different from others. The labeling
+will be done during the data combination phase, where you will take the name of the directory and
+put it in the label column, which is "class."
+2.3.2.4 Feature engineering of the database
+Feature engineering is the process of transforming the raw data into more useful features that can
+be effectively used by machine learning algorithms for accurate predictions.This can be done using
+various techniques, such as, regular expressions, text preprocessing, and natural language processing
+(NLP) tools. The goal is to improve the quality of the data and increase the accuracy of the machine
+learning models.
+Wehavetransformedthetimestampfeaturefromitsoriginalformat"YYYY-MM-DDhh:mm:ss.000000"
+to a numerical format using the timestamp data type.
+2.3.3 Model building
+Theobjectiveofthisstepistoexplainthealgorithmsusedforautomaticundesirableeventrecognition.
+In our project, we have utilized the Support Vector Machine (SVM), Random Forest, and XGBoost
+algorithms, which are well-known for their effectiveness in classification tasks. Additionally, we
+have incorporated deep learning into our approach by employing a Fully Connected Neural Network
+(FCNN), a powerful deep learning architecture. By combining these four algorithms, namely SVM,
+Random Forest, XGBoost, and FCNN, we aim to enhance the accuracy and robustness of our
+undesirable event recognition system.
+But at first let me introduce you the learning types wich are Machine learning, Deep learning,
+Supervised learning and Unsupervised learning
+•Machine learning: Machine learning is a field of study in artificial intelligence that is based
+on mathematical and statistical approaches to give computers the ability to learn from data,
+i.e. to improve their performance in solving tasks without being explicitly programmed for
+each one. More broadly, it concerns the design, analysis, and implementation of algorithms
+16
+--- Page 30 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+that can learn from and make predictions or decisions on data.
+•Deep Learning: Deep Learning (DL) is a subset of Machine Learning that involves the
+use of artificial neural networks to model and solve complex problems. DL algorithms are
+designed to automatically learn features from the input data without the need for explicit
+feature engineering. This is achieved through the use of multi-layered neural networks that
+learn increasingly abstract representations of the input data as they progress through the
+layers. DL has been successful in many applications such as image and speech recognition,
+natural language processing, and autonomous driving, among others.
+•Supervised learning: Supervised learning is a type of machine learning where the algorithm
+is trained on labeled input data. It involves mapping input variables to output variables based
+on labeled examples. The algorithm learns from these labeled examples to predict the output
+for future unseen data. It is commonly used for classification and regression tasks. The goal
+is to find a function that can map the input to the correct output with high accuracy.
+•Unsupervised learning: Unsupervised learning is a type of machine learning where the
+model is trained on unlabeled data without any predetermined target variable. The goal is to
+find patterns, structures or relationships within the data without guidance or supervision. This
+approach is commonly used for tasks such as clustering, dimensionality reduction or anomaly
+detection. The model learns on its own to identify similarities and differences in the data and
+to group data points with similar characteristics together. Unsupervised learning is used when
+the objective is to discover hidden insights or patterns in data without prior knowledge or
+guidance.But in our project, we used the supervised learning type.
+this Figure 2.4 shows The difference between supervised and unsupervised algorithms
+Figure 2.4: Differences between supervised and unsupervised algorithms
+17
+--- Page 31 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+2.3.3.1 Vecteurs Support Machine
+Support Vector Machines (SVMs) are a set of supervised learning techniques designed to solve
+classification problems. Data classification is a common task in machine learning. Suppose that
+some data points belong to one of two classes and the goal is to decide which class a new data point
+belongs to. In the case of support vector machines, we can separate these points with a hyperplane
+that is a linear classifier. There are many hyper-planes that can classify the data. A reasonable
+choice as the best hyperplane is the one that represents the largest separation, or margin, between
+the two or several classes. The Figure 2.5 explains the principle of SVM.
+Figure 2.5: separation between two classes using SVM
+.
+2.3.3.2 XGBoost
+Extreme Gradient Boosting (XGBoost) is a powerful supervised learning algorithm commonly used
+forclassificationandregressiontasks. Itisanensemblelearningmethodthatcombinesthepredictions
+of multiple weak learners, typically decision trees, to create a strong predictive model. XGBoost
+works by iteratively adding new decision trees that correct the errors made by previous trees. The
+final prediction is obtained by aggregating the predictions of all the trees. One of the key advantages
+of XGBoost is its ability to handle complex relationships and interactions within the data, leading
+to improved accuracy and performance. By optimizing an objective function that measures the
+difference between predicted and actual values, XGBoost seeks to find the best combination of
+18
+--- Page 32 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+decision trees that minimizes the overall error. This iterative approach allows XGBoost to capture
+intricate patterns in the data and make accurate predictions. Additionally, XGBoost incorporates
+regularization techniques to prevent overfitting and enhance generalization. Overall, XGBoost is a
+versatile and effective algorithm that has gained popularity for its exceptional performance in various
+machine learning tasks.
+2.3.3.3 Fully Connected Neural Networks
+Fully Connected Neural Networks (FCNNs), also known as Multilayer Perceptrons (MLPs), are
+a type of artificial neural network used for classification and regression tasks. They consist of
+interconnectedlayersofneuronsandarecapableoflearningcomplexnon-linearrelationshipsbetween
+inputfeaturesandtargetoutputs. FCNNsoptimizeanobjectivefunctionduringtrainingtominimize
+the discrepancy between predicted and actual class labels. They have shown excellent performance
+in various domains, including image recognition and natural language processing.
+2.3.4 Model evaluating
+In this section, we will explain the process of model evaluation. First, we saved our trained model
+and then proceeded with the evaluation phase to select the model that provides a balance between
+low complexity and high performance.
+2.3.4.1 Saving the model
+Training Machine Learning models is often a heavy and extremely time-consuming task. Therefore,
+it is a job that needs to be serialized somewhere so that the programs used no longer have to
+re-perform this lengthy operation. This is called model optimization. For this purpose, we created
+our model based on the cleaned and pre-processed training data. Afterwards, we saved the model
+as a function to be used in deployment.
+2.3.4.2 Evaluating the Model
+Model evaluation is a critical step in assessing the performance of Machine Learning models. Once
+our models were trained on the cleaned and pre-processed data, we proceeded with evaluating their
+performance. This involved measuring their accuracy, precision, and other relevant metrics on the
+test dataset. By conducting thorough evaluations, we were able to select the model that offered
+optimal performance with low computational complexity.
+19
+--- Page 33 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+2.4 Deployment
+The application of the oil and gas classifier is the second main process in our work, following the
+development of the appropriate model with all its corresponding steps. In fact, the client’s objective
+is to compare the classes predicted by the model with the actual data provided to the model. This
+comparison allows for an analysis of the model’s performance in accurately classifying different oil
+and gas categories. The model deployment process consists of several steps, as shown in Figure 2.6,
+and they will be detailed in the following subsections. The goal of this application is to provide
+insights into the model’s classification accuracy and its ability to effectively categorize oil and gas
+data, enabling the client to make informed decisions based on reliable predictions.
+Figure 2.6: Deployment Model Organizational Chart.
+2.4.1 Deploy with AWS
+In this section, we will explore the model deployment process. Initially, we utilized Docker for
+containerization, followed by setting up an EC2 infrastructure for hosting our model.
+20
+--- Page 34 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+2.4.1.1 Docker
+The choice of Docker is based on several advantages, including:
+•Lightweight: Containers share and utilize the host kernel, making them more efficient in
+terms of system resources compared to virtual machines.
+•Looselycoupled: Containersarehighlyautonomousandencapsulated, allowingustoreplace
+or upgrade one without disrupting the others.
+•Portability: Containers can be created locally, deployed to the cloud, and run anywhere,
+providing flexibility in various environments.
+•Scalability: Container replicas can be automatically managed within a data center, allowing
+for efficient scaling of applications.
+•Flexibility: Even complex applications can be containerized, enabling easier management
+and deployment across different environments.
+2.4.1.2 AWS
+Deploying an application on AWS requires following a well-defined process. First and foremost,
+it involves creating an AWS account and then configuring the necessary components such as the
+database, EC2 instances, virtual network, and so on to match the requirements of the application.
+Deployment on the cloud, specifically on AWS, guarantees the following:
+•Scalability: Applications deployed on AWS can easily scale in a scalable and resilient manner.
+The platform can dynamically adjust resources to efficiently handle fluctuations in demand.
+•Flexibility: AWS offers a wide range of services, including database storage services, to meet
+the diverse needs of users. This provides greater elasticity for application deployment.
+•Cost-effectiveness: AWS is cost-effective as users only pay for the specific services they
+use, independent of others. Additionally, shared services on the platform can be utilized to
+minimize costs.
+•Availability: The platform ensures high availability through load balancing, data replication,
+resilience, and automatic data restoration.
+21
+--- Page 35 ---
+Chapter 2. Undesirable events in Oil and Gas wells detection system
+•Security: AWS prioritizes high security by employing a robust security infrastructure. This
+infrastructure safeguards data reliably, protecting applications against potential attacks.
+2.5 Conclusion
+In this chapter, we presented the overall architecture of our process, which is divided into two main
+phases: the modeling of our recognition system and the deployment of the model. The first process
+consists of 5 steps. It allows us to build and save the recognition model. The second process consists
+of 6 steps. It allows us to load the model and apply it. In the next chapter, we will detail the
+implementation of these models, critique the results in order to choose the best performing model,
+and carry out the application or deployment phase of our solution.
+22
+--- Page 36 ---
+Chapter 3
+Realisation of the undesirable event
+in oil and gas wells detection
+system
+--- Page 37 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+3.1 Introduction
+In the preceding chapter, we provided an overview of the architecture of our solution, highlighting
+its distinct stages and the algorithms employed. These stages encompass the following steps: data
+collection, data cleaning, and feature engineering, model building, evaluation, and deployment.
+In this chapter, we will detail the implementation of our prediction system by discussing
+the results obtained. This chapter consists of five sections starting with the working environment,
+experimental protocols, form and size of data used, and we conclude with the results and discussions.
+3.2 Work environment
+In this section, we present the working environment, namely hardware and software.
+3.2.1 Material environment
+Thedevelopmentofourapplicationisdoneonacomputer"LENOVOLEGION"whosecharacteristics
+are detailed in the Table 3.1.
+Table3.1:Characteristics of the computer used
+Characteristic Type
+CPU Intel Core i5 HQ 7th gen
+RAM 8 GO
+Operating system Windows 10
+3.2.2 Software environment
+In this part, we mention the tools and languages used in the development of our solution:
+•Python: It is a high-level, structured, open source scripting language. It is the most widely
+used programming language in Machine Learning, Big Data and Data Science. The Figure 3.1
+shows the python logo.
+Figure 3.1: Logo of pyhon.
+24
+--- Page 38 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+•Power BI : It is a business analytics service provided by Microsoft. It allows users to connect
+to a wide variety of data sources, visualize and analyze data, and share insights and reports
+with others. Power BI can be used for various purposes, such as data exploration, business
+intelligence, data visualization, and dashboarding. It is widely used in industries such as
+finance, healthcare, marketing, and many others. [2]. The Figure 3.2 shows the logo of Power
+BI.
+Figure 3.2: Logo of Power BI.
+•Sklearn: Scikit-learn is a free Python library dedicated to machine learning, mainly used for
+machine learning (classification, clustering) The Figure 3.3 shows the logo of Scikit-learn.
+Figure 3.3: Logo dof Scikit-learn.
+•Pandas: Pandas is a popular open-source data manipulation and analysis library for the
+Python programming language. It provides easy-to-use data structures and data analysis tools
+for handling structured data. With Pandas, you can load data from various file formats such
+as CSV, Excel, SQL databases, and manipulate, filter, transform, and analyze the data using
+its powerful data manipulation methods. It is widely used in data science, finance, economics,
+statistics, and other related fields. The Figure 3.4 shows the logo of Pandas
+Figure 3.4: Logo of pandas
+•Anaconda: open data science platform based on Python. The Figure 3.5 shows the logo of
+Anaconda
+25
+--- Page 39 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+Figure 3.5: Logo of Anaconda.
+•JupyterLab : JupyterLab is an open-source web-based interactive development environment
+for working with Jupyter notebooks, code, and data. It provides a modern, flexible, and
+powerful platform for data science and scientific computing. With JupyterLab, you can
+organize your work into notebooks, documents, and workflows, and customize the interface
+to suit your needs. It supports over 40 programming languages, including Python, R, Julia,
+and JavaScript. The Figure3.6 shows the logo of JupytherLab .
+Figure 3.6: Logo of JupyterLab.
+•Docker: Dockerisavirtualizationtechnologythatenablestheefficientdeploymentofapplications
+through lightweight and isolated containers. It is based on the principle of containerization,
+which allows applications to be isolated from each other within the same information system.
+These containers have the advantage of being portable across different Linux distributions
+such as Fedora, Ubuntu, OpenSUSE, CentOS, Mageia, RedHat, and more. Docker containers
+facilitatethecreationandutilizationofLinuxcontainers, makingthemakintovirtualmachines
+but with enhanced flexibility.
+Figure 3.7: Logo Docker
+•AWS :AWS Cloud (Amazon Web Services Cloud) is a platform that offers cloud computing
+services provided by Amazon. The AWS platform provides users with the ability to deploy
+and run applications on a highly scalable, flexible, and secure cloud environment.
+26
+--- Page 40 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+Figure 3.8: AWS logo
+3.3 Experimental protocols
+To evaluate the classification performance of an algorithm, a comparison is made between the vector
+of actual class labels and the vector of predicted labels for each tested dataset. To facilitate the
+comparison, we consider the Target object as a positive sample and the Outlier object as a negative
+sample. Therefore, four outcomes are possible: 1) If an instance is positive and correctly classified as
+positive, it is counted as a True Positive (TP). 2) If it is falsely classified as negative, it is counted as
+a False Negative (FN). 3) If an instance is negative and correctly classified as negative, it is counted
+as a True Negative (TN). 4) If it is falsely classified as positive, it is considered a False Positive
+(FP).
+The performance metrics used to evaluate our model are:
+•Accuracy: measures the number of instances classified correctly relative to the total samples,
+and its equation is as follows:
+TP+TN
+FP+FN+TP+TN=TP+TN
+N(Eq. 3.1)
+OrNis the total number of samples.
+•Precision: measures the numbers of correctly positively classified instances with respect to
+TP and FP, whose equation is:
+TP
+TP+FP(Eq. 3.2)
+•Recall: Proportion of well-ranked elements in relation to the number of elements in the class
+to be predicted.
+TP
+TP+FN(Eq. 3.3)
+•F-measurement: Compromise measurement between precision and recall.
+2∗(Precision +Recall )
+Precision +Recall(Eq. 3.4)
+27
+--- Page 41 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+•computation Complexity In algorithms, time complexity is a measure of the time used by
+an algorithm, expressed as a function of input size. Time counts the number of computational
+steps before arriving at a result.
+•Loss:Thisistheerrorrate(loss). Thisisthepenaltyforapoorprediction. Inotherwords, loss
+is a number that indicates how poorly the model predicts. The function used is "Categorical
+crossentropy", whose equation is :
+L(y,by) =−MX
+j=0NX
+i=0(yij∗log(byij)) (Eq. 3.5)
+with :
+y:actual class labels.
+by:predicted labels.
+3.4 Form and size of used data
+Table 3.2 summarizes the characteristics of the data used in our solution.
+Table3.2:Folder statistics
+Folder’s name 01 2 3 4 5 6 7 8
+Number of files 597129 38 106 344 451 221 14 84
+Size of folder 1GB852MB 55MB 460MB 256MB 1.2GB 479MB 259MB 214MB
+Total number of rows 5.1 million rows
+3.5 Results and discussion
+In this section, we present the results of the various stages of our project.
+3.5.1 Preparing the Dataset
+This sub-section explains the different steps used to prepare the learning database, which consists
+of three parts: Sampling , cleaning and labeling.
+3.5.1.1 Data Sampling
+In our data exploration process, we encountered challenges in combining CSV files efficiently. To
+address this, we employed sampling techniques. Initially, random sampling and selecting the latest
+observations showed promise, but we sought further improvements. We aggregated observations
+28
+--- Page 42 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+at a minute level and exclusively used real data to ensure reliability. To tackle data imbalance,
+we carefully selected observations from each class. Unfortunately, previous sampling methods didn’t
+perform well on new real-world data. Thus, we devised a new approach: random sampling from each
+real data file with different class percentages. Our goal was to enhance the model’s performance
+across diverse scenarios and class distributions. These iterative steps aimed to create a reliable,
+generalizable model overcoming data challenges.
+3.5.1.2 Data labeling
+Figure 3.9 illustrates how the labels are embedded in the name of each directory, enabling us to
+assign the corresponding class label to each sample
+Figure 3.9: How the labels are represented.
+Figure 3.10 illustrates the situation where the labels are missing in the dataset, but some
+instances have labels indicated by the folder names. In such cases, we can utilize the folder names
+to assign labels to the corresponding data samples. By extracting the label information from the
+folder names, we can establish a connection between the folder and its contained samples, effectively
+assigning the correct labels.
+To implement this approach, we iterate through the folders in the dataset directory. For each
+29
+--- Page 43 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+folder, we extract the label from its name. Then, we traverse the files within the folder, associating
+the extracted label with the corresponding samples based on matching criteria such as file name
+or sample index. This way, we can populate the label information for the samples where it was
+previously missing.
+It is important to adapt the code to the specific naming conventions and directory structure
+of your dataset. By incorporating this technique, we can effectively utilize the folder names to infer
+and assign labels to the data samples.
+Figure 3.10: Exemple of the class five’s observations that contains wrong labels
+Figure 3.11 shows how our 3WDATSET data base after labeling
+30
+--- Page 44 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+Figure 3.11: the labeling result
+To validate the accuracy of our class labels, we conducted a thorough analysis by inspecting
+the unique values in the class column. This process provided valuable insights and ensured that no
+incorrect or erroneous class labels were present in our dataset.
+Figure 3.12: the labeling confirmation
+3.5.2 Pre-processing of the dataset
+During this step, our goal is to preprocess the data in order to prepare it for the subsequent stage,
+which is model building.
+3.5.2.1 Data analysis and visualization
+We have developed a BI Dashboard to gain a deeper understanding of our dataset and analyze how
+each feature contributes to the classification.
+31
+--- Page 45 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+Figure 3.13: The BI Dashboard
+Figure 3.13 provides an overview of the dashboard’s components and structure. Based on
+this visual representation, we can draw the following analysis:
+1. Temperature Analysis:
+•We create a chart to compare the temperatures of TPT and JUS-CKP across different classes.
+We calculate the mean temperature for each class and observe that the undesirable classes
+generally have lower mean temperatures compared to the normal class ("0").
+•To validate this observation, we further analyze the instances where the mean temperature is
+below the mean of the normal class. Our analysis confirms our initial conclusion.
+2. Pressure-TPT Analysis:
+We examine how the pressure-TPT feature influences the classes. The histogram reveals that
+pressure-TPT mainly affects three classes: 8, 5, and 7. Specifically, an increase in pressure-TPT
+correlates with these classes.
+3. Pressure-PDG Analysis:
+To assess the impact of pressure-PDG on the classes, we create a Treemap visualization. It shows
+that class 8 and class 7 occur when the pressure-PDG increases, while class 6 occurs when the
+32
+--- Page 46 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+pressure-PDG is at a value of 0 (indicating no pressure).
+4. Pressure-MON-CKP Analysis:
+We analyze the pressure-MON-CKP feature using a histogram. The results indicate that class 4
+and class 7 exhibit fluctuations in pressure, while the other classes remain relatively stable. 5. Class
+Balance:
+We examine the balance of all classes in the dataset. Despite initially sampling the data to achieve
+balance, we perform further testing after the cleaning process. Our analysis confirms that the class
+distribution remains unchanged.
+Overall,theBIDashboardprovidedvaluableinsightsintothedataset,allowingustounderstand
+the relationships between features and classes in the oil and gas classifier.
+3.5.2.2 Data Cleaning
+We began the data cleaning process by examining the presence of null values in the dataset. We
+discovered that several features contained null values, prompting us to assess the percentage of null
+values in each column. We identified columns with 80% or more null values and decided to remove
+them from the dataset. For the remaining columns, we utilized a KNNImputer model to impute the
+null values effectively. As a result, we successfully eliminated all null values from the dataset.
+Next, we addressed the issue of infinite values in the data. We postponed dealing with these
+values until the final step of the data cleaning process.
+We then turned our attention to testing the correlation among the features. Fortunately, we
+did not find any highly correlated data, which was a positive outcome.
+Moving on, we examined the presence of outliers in the dataset. Given the nature of the
+temperature and pressure features, we realized that determining the presence of outliers without
+proper context would be challenging. Therefore, we refrained from making any decisions regarding
+the outliers for these particular features.
+After performing these cleaning steps, we successfully obtained a cleaned dataset ready for
+further analysis and modeling.
+3.5.2.3 Feature transformation
+During the pre-processing phase, we carefully assessed the features in our dataset and identified one
+specific feature called "timestamp" with a format of "YYYY-MM-DD hh:mm:ss.000000". To ensure
+33
+--- Page 47 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+consistency and facilitate further analysis, we transformed this feature into the timestamp data type.
+3.5.2.4 Data normalization
+To address the presence of infinite values in our dataset and ensure data integrity, we applied
+the MinMaxScaler technique. This technique rescales the features to a normalized range, where
+the minimum value becomes 0 and the maximum value becomes 1. By applying MinMaxScaler,
+we successfully transformed the data, achieving a normalized representation. This normalization
+process enhanced the performance of our models and facilitated further analysis and modeling tasks.
+Figure 3.14 illustrates the initial state of the dataset prior to the normalization process.
+Figure 3.14: Data before normalization
+Figure 3.15 depicts the dataset after the normalization process has been applied.
+34
+--- Page 48 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+Figure 3.15: Data before normalization
+3.5.3 Classification and results
+After the preparation and pre-processing stages, the data is ready to be for modeling. In this section,
+we will explain the results of the undesirable event in oil and gas wells detection system and the
+performance evaluation of the models according to the protocols used.
+3.5.3.1 Model evaluation
+We have employed two methods to assess the performance of our model. The first method involved
+testing the model on a train-test split of the data, where we used one-third of the data for testing.
+The second method involved evaluating the model’s performance on new, real-world data.
+•Train-Test Split Evaluation This step consists of dividing the data into 2/3 for the training
+phase and and 1/3 for the test phase, after which we apply the Machine Learning algorithms,
+finally, we calculate the performance of each model. These steps are summarized in Figure3.16
+35
+--- Page 49 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+Figure 3.16: Modeling steps.
+In our case, we have a unique situation where we need to test the performance of each model
+on different datasets due to the impact of sampling, we are going to . The sampling process
+has introduced variations in the data, resulting in multiple subsets for evaluation. Therefore,
+we will assess the performance of each model individually on these different datasets.
+We will conduct three types of sampling to evaluate their impact on the model’s performance:
+sum of every minute, Convenience method, and Real-Data File Random Sampling
+•Sum of Every Minute: Now we are going to evaluate the performance of our model
+using the Sum of Every Minute sampling method. The table below presents the results:
+Table3.3:Performance Evaluation of summed Trained Model on Train-test-split Data
+Model’s precision XGBoost SVMFCNN
+Accuracy % 99.7 92.85 96.1
+Precision % 100 9396
+Recall % 100 9396
+f1-score % 100 9396
+Based on the information presented in Table 3.3, it can be concluded that XGBoost
+exhibits the highest accuracy among the models evaluated.
+•Convenience Method: Now we are going to evaluate the performance of our model
+using the Convenience Method sampling method. The table below presents the results:
+36
+--- Page 50 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+Table3.4:Performance Evaluation of Convenience Trained Model on Train-test-split
+Data
+Model’s prediction XGBoost SVMFCNN
+Accuracy % 99.99 99.69 96.1
+Precision % 100 100100
+Recall % 100 100100
+f1-score % 100 100100
+Based on the information presented in Table 3.4, it can be concluded that XGBoost
+remains the best model among the ones evaluated.
+•Real-Data File Random Sampling Now we are going to evaluate the performance of
+our model using the Real-Data File Random Sampling Method sampling method. The
+table below presents the results:
+Table3.5:Performance Evaluation of Real-Data Trained Model on Train-test-split
+Data
+Model’s prediction XGBoost SVMFCNN
+Accuracy % 96.98 92.895.5
+Precision % 98 9496
+Recall % 97 9396
+f1-score % 97 9396
+Based on the information presented in Table 3.5, it can be concluded that XGBoost still
+the best model.
+•real-world data evaluation This step involves obtaining examples from the real files in our
+datasetthatthemodelhasnotbeentrainedon. Theseexamplesrepresentdatapointsthatwere
+not included in the training process and serve as a way to evaluate the model’s performance on
+unseen data. By including samples from each real file, we ensure a comprehensive assessment
+of the model’s ability to generalize to different sources of data and handle various scenarios. In
+the following section, we will evaluate the performance of these models using various sampling
+techniques. We will test each model on the different sampling approaches we employed earlier.
+We will conduct three types of sampling to evaluate their impact on the model’s performance:
+sum of every minute, Convenience method, and Real-Data File Random Sampling
+37
+--- Page 51 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+•Sum of Every Minute: Now we are going to evaluate the performance of our model
+using the Sum of Every Minute sampling method. The table below presents the results:
+Table3.6:Performance Evaluation of summed Trained Model on Real-World Data
+Model’s prediction XGBoost SVMFCNN
+Accuracy % 11.8 14.68 12
+Precision % 10 0202
+Recall % 12 1515
+f1-score % 04 0404
+from table 3.6 we can conclude that the SVM model has the performance
+•Convenience Method: Now we are going to evaluate the performance of our model
+using the Convenience Method sampling method. The table below presents the results:
+Table3.7:Performance Evaluation of Convenience Trained Model on Real-World
+Data
+Model’s prediction XGBoost SVMFCNN
+Accuracy % 49.10 55.1253.61
+Precision % 68 7373
+Recall % 49 5554
+f1-score % 50 4946
+Based on the information presented in Table 3.7, it can be concluded that SVM exhibits
+the best performance among the other models evaluated.
+•Real-Data File Random Sampling Now we are going to evaluate the performance of
+our model using the Real-Data File Random Sampling Method sampling method. The
+table below presents the results:
+Table3.8:Performance Evaluation of Real-Data Trained Model on Real-World Data
+Model’s prediction XGBoost SVMFCNN
+Accuracy % 89.86 92.895.5
+Precision % 92 9497
+Recall % 90 9396
+38
+--- Page 52 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+f1-score % 89 9396
+BasedontheinformationprovidedinTable3.8, itcanbeconcludedthattheFCNNmodel
+demonstrates the best performance compared to the other models evaluated. Based on
+the evaluation methods employed, it can be concluded that all models performed well on
+the train-test split dataset, indicating acceptable and good performance. However, the
+crucial factor lies in evaluating the models on real-world data, which represents new and
+unfamiliar data to assess the models’ generalization capabilities.
+Amongtheevaluationmethods, theReal-DataFileRandomSamplingyieldedsatisfactory
+results for all models. Considering this evaluation method and taking into account the
+performanceandresourceconsumption, theFCNNmodelstoodoutasthebestperformer.
+It exhibited good performance while consuming the least amount of resources, closely
+followed by XGBoost. On the other hand, the SVM models consumed significantly more
+resources compared to the other models.
+Therefore, considering both performance and resource consumption, the FCNN model
+emerges as the preferred choice. It demonstrated strong performance on real-world data
+while maintaining efficient resource utilization.
+3.6 Deployment
+Deploying a web application involves setting it up in the production environment to make it ready
+for use by configuring, testing, and finally deploying it on a server or a server cluster.
+Deployment can be done in two ways: either manually or automatically using deployment
+software such as Docker and Jenkins.
+The deployment process consists of several steps, starting with selecting the deployment
+method and then testing. We have chosen to deploy our application on the cloud using AWS
+services to minimize human errors
+3.6.1 Docker image creation
+We have utilized Docker as an automation tool, which provides us with a simpler deployment process
+and enables effective management of our application. Additionally, Docker ensures continuous
+updates for our application in the future.
+39
+--- Page 53 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+Figure 3.17: Docker diagram
+Figure 3.18 below details the content of the Dockerfile used in the image creation process.
+Figure 3.18: The detailed Dockerfile
+Figure3.19providesadetailedrepresentationofthebuildcommandusedintheDockerimage
+creation process.
+40
+--- Page 54 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+Figure 3.19: Build command
+Figure 3.20provides a detailed visualization of the "run command" used to execute a new
+Docker container.
+Figure 3.20: run command
+3.6.2 Deployment with AWS
+To deploy our project, we utilized AWS (Amazon Web Services) by creating an EC2 instance.
+We uploaded our trained model to the instance and configured it to serve as the backend for our
+application. This allowed us to put our model into service and make it accessible for predictions.
+The EC2 instance provided us with a scalable and reliable environment to host our model, ensuring
+its availability and efficient utilization of computing resources. By leveraging AWS, we were able to
+deploy our model effectively and provide users with access to its functionalities.
+Figure 3.21 illustrates the creation of an AWS EC2 instance for application deployment.
+Figure 3.21: creation of an EC2 instance
+3.6.3 Undesirable Events Detection
+After selecting and saving the model with the best performance and low resource consumption, we
+uploaded it to an AWS S3 storage. Subsequently, we ran a Docker image that loaded the model
+through a Flask API. Utilizing this setup, we made predictions on real data by processing it through
+the Flask API. As a result, we obtained the desired outcome. To validate the system’s performance,
+41
+--- Page 55 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+we tested a specific input line that we were confident belonged to "class 0." The obtained result is
+depicted in Figure ??.
+Figure 3.22: Prediction of the class 0
+To ensure that the model functions accurately across different classes, we conducted a test
+specifically on class 1. The result of this test is depicted in Figure 3.23
+Figure 3.23: Prediction of the class 1
+42
+--- Page 56 ---
+Chapter 3. Realisation of the undesirable event in oil and gas wells detection system
+3.7 Conclusion
+In this chapter, we have detailed the database used and the hardware and software environment. We
+have showcased our achievements in the preparation and preprocessing steps, presented the results of
+the algorithms used, and concluded that FCNN is the most suitable choice for our solution based on
+accuracy and execution time. Finally, we have discussed the data flows that we have implemented.
+43
+--- Page 57 ---
+General conclusion
+Our graduation project is carried out within the service company Neurodata, with the objective of
+developing a new automatic system for detecting undesirable events in oil and gas operations. This
+solution involves modeling, deploying, and analyzing the results related to these events, aiming to
+classify and predict them before they occur.
+Our proposed system consists of two main phases. In the first phase, we create a model
+by cleaning the data and assigning appropriate labels to each class. The second phase focuses on
+deploying the model and putting it into service.
+To evaluate the performance of our system, we utilized experimental protocols such as
+accuracy, precision, F-score, and computational complexity. TheFCNN and XGBoost algorithms
+exhibitedthehighestaccuracy,achieving95%and89%respectively. However,intermsofcomputational
+complexity, the fully connected neural network (FCNN) proved to be the fastest algorithm. Its
+application time was initially 240 seconds. Considering the computational complexity metric, we
+selected FCNN as the algorithm to execute our solution.
+Regarding the implementation, our solution is deployed using Flask. The project has been
+successfully implemented, but there are several perspectives for further improvement:
+•Creating a knowledge base to enhance accuracy.
+•Adding additional functionality to the dashboard for improved data analysis.
+By pursuing these perspectives, we can enhance the effectiveness and reliability of the system in
+detecting and preventing undesirable events in oil and gas operations.
+44
+--- Page 58 ---
+Bibliography
+[1]NEURODATA . [Accessed in 1-January-2023]. url:https://neurodata.tech/ .
+[2] Keras. [Accès le 14-Novembre-2019]. url:https://keras.io/ .
+45
