@@ -1,0 +1,18 @@
+{
+  "provider": "elevenlabs",
+  "azure_key": null,
+  "azure_region": "eastus",
+  "azure_voice": "en-US-AriaNeural",
+  "google_credentials_path": null,
+  "google_voice": "en-US-Journey-F",
+  "elevenlabs_api_key": "",
+  "elevenlabs_voice_id": "21m00Tcm4TlvDq8ikWAM",
+  "fallback_to_pyttsx3": true,
+  "_comment": "Configuration for Text-to-Speech providers",
+  "_providers": {
+    "pyttsx3": "Local TTS engine (default fallback)",
+    "azure": "Azure Cognitive Services Speech (requires azure_key)",
+    "google": "Google Cloud Text-to-Speech (requires google_credentials_path)",
+    "elevenlabs": "ElevenLabs AI voices (requires elevenlabs_api_key)"
+  }
+}

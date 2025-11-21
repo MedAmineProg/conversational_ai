@@ -1,0 +1,96 @@
+{
+  "groq": {
+    "enabled": true,
+    "api_key": "",
+    "base_url": "https://api.groq.com/openai/v1",
+    "model": "llama-3.1-70b-versatile",
+    "max_tokens": 300,
+    "temperature": 0.7,
+    "timeout": 30,
+    "rate_limit_per_minute": 60,
+    "cost_per_1k_tokens": 0.0
+  },
+  "openrouter": {
+    "enabled": true,
+    "api_key": "",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "openrouter/horizon-beta",
+    "max_tokens": 400,
+    "temperature": 0.7,
+    "timeout": 30,
+    "rate_limit_per_minute": 20,
+    "cost_per_1k_tokens": 0.0
+  },
+  "google_ai": {
+    "enabled": true,
+    "api_key": "",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-1.5-flash",
+    "max_tokens": 250,
+    "temperature": 0.7,
+    "timeout": 30,
+    "rate_limit_per_minute": 60,
+    "cost_per_1k_tokens": 0.0
+  },
+  "huggingface": {
+    "enabled": false,
+    "api_key": "",
+    "base_url": "https://api-inference.huggingface.co/models",
+    "model": "microsoft/DialoGPT-medium",
+    "max_tokens": 1024,
+    "temperature": 0.7,
+    "timeout": 30,
+    "rate_limit_per_minute": 30,
+    "cost_per_1k_tokens": 0.0
+  },
+  "ollama": {
+    "enabled": false,
+    "api_key": "",
+    "base_url": "http://localhost:11434",
+    "model": "llama3.1:8b",
+    "max_tokens": 1000,
+    "temperature": 0.7,
+    "timeout": 60,
+    "rate_limit_per_minute": 30,
+    "cost_per_1k_tokens": 0.0
+  },
+  "local_llm": {
+    "enabled": false,
+    "api_key": "",
+    "base_url": "",
+    "model": "llama-3.2-3b",
+    "max_tokens": 512,
+    "temperature": 0.7,
+    "timeout": 120,
+    "rate_limit_per_minute": 10,
+    "cost_per_1k_tokens": 0.0,
+    "local_config": {
+      "max_vram_mb": 4096,
+      "quantization": "4bit",
+      "device_map": "auto",
+      "torch_dtype": "float16",
+      "available_models": {
+        "llama-3.2-3b": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "max_memory_mb": 2800,
+          "description": "Meta Llama 3.2 3B Instruct - Optimized for conversation"
+        },
+        "phi-3-mini": {
+          "model_id": "microsoft/Phi-3-mini-4k-instruct",
+          "max_memory_mb": 2500,
+          "description": "Microsoft Phi-3 Mini - Efficient small model"
+        },
+        "gemma-2b": {
+          "model_id": "google/gemma-2b-it",
+          "max_memory_mb": 1800,
+          "description": "Google Gemma 2B Instruct - Lightweight model"
+        },
+        "qwen2.5-3b": {
+          "model_id": "Qwen/Qwen2.5-3B-Instruct",
+          "max_memory_mb": 2600,
+          "description": "Qwen 2.5 3B Instruct - Alibaba's efficient model"
+        }
+      }
+    }
+  }
+}
