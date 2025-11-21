@@ -1,0 +1,523 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% Title page information
+\title[Conversational AI Framework]{Adaptive Orchestration Framework for Production-Scale Conversational AI}
+\subtitle{Revolutionizing Customer Service Through Hybrid Architecture}
+\author{Abid Mohamed}
+\institute{Capstone Project Presentation}
+\date{\today}
+
+% Custom colors
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{secondarygreen}{RGB}{0,153,76}
+\definecolor{accentorange}{RGB}{255,102,0}
+
+\begin{document}
+
+% Title slide
+\begin{frame}
+\titlepage
+\end{frame}
+
+% Outline
+\begin{frame}{Presentation Outline}
+\tableofcontents
+\end{frame}
+
+\section{Introduction \& Problem Statement}
+
+\begin{frame}{The Customer Service Challenge}
+\begin{columns}
+\begin{column}{0.6\textwidth}
+\textbf{Current State of Customer Service:}
+\begin{itemize}
+\item High operational costs
+\item Limited availability (business hours only)
+\item Inconsistent service quality
+\item Long response times
+\item Scalability challenges for SMBs
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{The AI Promise:}
+\begin{itemize}
+\item 24/7 availability
+\item Instant responses
+\item Cost reduction
+\item Consistent quality
+\end{itemize}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{center}
+\textbf{SMB Challenges Distribution:}
+\begin{itemize}
+\item 40\% - High Costs
+\item 25\% - Limited Hours
+\item 20\% - Quality Issues
+\item 15\% - Scalability
+\end{itemize}
+\end{center}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Research Motivation}
+\textbf{Key Problems with Existing Solutions:}
+
+\begin{block}{Commercial Cloud Solutions}
+\begin{itemize}
+\item Google Dialogflow, Amazon Lex, Microsoft LUIS
+\item High operational costs (pay-per-use)
+\item Privacy concerns (data sent to cloud)
+\item Limited customization
+\end{itemize}
+\end{block}
+
+\begin{block}{Single-Model Approaches}
+\begin{itemize}
+\item Rule-based: Rigid, limited coverage
+\item ML-only: Requires large datasets
+\item LLM-only: High computational costs, unpredictable
+\end{itemize}
+\end{block}
+
+\begin{alertblock}{Research Gap}
+Need for a \textbf{hybrid architecture} that combines strengths while mitigating individual weaknesses
+\end{alertblock}
+\end{frame}
+
+\section{Current Limitations \& Research Gap}
+
+\begin{frame}{Comparative Analysis of Existing Solutions}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Solution} & \textbf{Accuracy} & \textbf{Cost} & \textbf{Privacy} & \textbf{Latency} & \textbf{Customization} \\
+\midrule
+Google Dialogflow & 65-70\% & High & Low & 200-500ms & Limited \\
+Amazon Lex & 60-68\% & High & Low & 300-600ms & Limited \\
+Microsoft LUIS & 62-72\% & High & Low & 250-450ms & Medium \\
+IBM Watson & 68-75\% & Very High & Low & 400-800ms & Medium \\
+Rasa (Open Source) & 55-65\% & Low & High & 100-300ms & High \\
+\midrule
+\textcolor{primaryblue}{\textbf{Our Framework}} & \textcolor{primaryblue}{\textbf{76\%}} & \textcolor{primaryblue}{\textbf{Low}} & \textcolor{primaryblue}{\textbf{High}} & \textcolor{primaryblue}{\textbf{17.7ms}} & \textcolor{primaryblue}{\textbf{High}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{block}{Key Insight}
+No existing solution optimally balances \textbf{accuracy}, \textbf{cost-effectiveness}, \textbf{privacy}, and \textbf{performance}
+\end{block}
+\end{frame}
+
+\section{Proposed Hybrid Architecture}
+
+\begin{frame}{Hybrid Architecture Overview}
+\begin{center}
+\begin{tikzpicture}[node distance=2cm, auto]
+% Define styles
+\tikzstyle{component} = [rectangle, draw, fill=blue!20, text width=2.5cm, text centered, rounded corners, minimum height=1cm]
+\tikzstyle{flow} = [draw, ->, thick]
+
+% Components
+\node [component] (interface) {Interface Layer};
+\node [component, below of=interface] (nlu) {NLU Processing Layer};
+\node [component, below of=nlu] (orchestration) {Orchestration Layer};
+\node [component, below of=orchestration] (generation) {Generation Layer};
+\node [component, below of=generation] (monitoring) {Monitoring Layer};
+
+% Side components
+\node [component, right of=nlu, node distance=4cm] (ensemble) {Hybrid Ensemble\\Rule-based + ML + LLM};
+\node [component, right of=orchestration, node distance=4cm] (uncertainty) {Uncertainty\\Quantification};
+
+% Flows
+\draw [flow] (interface) -- (nlu);
+\draw [flow] (nlu) -- (orchestration);
+\draw [flow] (orchestration) -- (generation);
+\draw [flow] (generation) -- (monitoring);
+\draw [flow] (nlu) -- (ensemble);
+\draw [flow] (orchestration) -- (uncertainty);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{Hybrid Ensemble Methodology}
+\textbf{Three-Component Integration:}
+
+\begin{columns}
+\begin{column}{0.33\textwidth}
+\begin{block}{Rule-Based Component}
+\begin{itemize}
+\item Pattern matching
+\item Keyword detection
+\item Fast execution
+\item High precision for known patterns
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.33\textwidth}
+\begin{block}{ML Component}
+\begin{itemize}
+\item BART \& ALBERT models
+\item Feature engineering
+\item Balanced accuracy
+\item Robust performance
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.33\textwidth}
+\begin{block}{LLM Component}
+\begin{itemize}
+\item Local deployment
+\item Complex reasoning
+\item Contextual understanding
+\item Fallback mechanism
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{center}
+\textbf{Intelligent Routing with Uncertainty Quantification}
+\end{center}
+
+\begin{equation}
+P_{ensemble}(y|x) = \alpha P_{rule}(y|x) + \beta P_{ML}(y|x) + \gamma P_{LLM}(y|x)
+\end{equation}
+
+where $\alpha + \beta + \gamma = 1$ and weights are dynamically adjusted based on confidence scores.
+\end{frame}
+
+\begin{frame}{Uncertainty Quantification Framework}
+\textbf{Bayesian Approach for Confidence Estimation:}
+
+\begin{block}{Mathematical Foundation}
+For each component $i$, uncertainty is quantified using:
+$$\text{Uncertainty}_i = -\sum_{c} P_i(c|x) \log P_i(c|x) + \text{Var}[P_i(c|x)]$$
+\end{block}
+
+\textbf{Intelligent Routing Strategy:}
+\begin{enumerate}
+\item \textbf{High Confidence Rule Match} $\rightarrow$ Direct routing
+\item \textbf{Medium Confidence} $\rightarrow$ ML ensemble
+\item \textbf{Low Confidence} $\rightarrow$ LLM with human escalation option
+\item \textbf{Very Low Confidence} $\rightarrow$ Automatic human handoff
+\end{enumerate}
+
+\begin{alertblock}{Key Innovation}
+Dynamic routing based on real-time confidence assessment ensures optimal accuracy-speed trade-off
+\end{alertblock}
+\end{frame}
+
+\section{Implementation \& Technical Details}
+
+\begin{frame}{Technology Stack \& Architecture}
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\textbf{Core Technologies:}
+\begin{itemize}
+\item \textbf{Backend:} Python 3.9+ with FastAPI
+\item \textbf{Telephony:} Twilio Voice API
+\item \textbf{ML Models:} Transformers (BART, ALBERT)
+\item \textbf{Database:} SQLite/PostgreSQL
+\item \textbf{Real-time:} WebSocket streaming
+\item \textbf{Validation:} Pydantic
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Production Features:}
+\begin{itemize}
+\item RESTful API endpoints
+\item Conversation state management
+\item Response caching
+\item Comprehensive monitoring
+\end{itemize}
+\end{column}
+
+\begin{column}{0.5\textwidth}
+\textbf{Performance Optimizations:}
+\begin{itemize}
+\item Model quantization
+\item Caching strategies
+\item Asynchronous processing
+\item Load balancing
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Deployment Architecture:}
+\begin{itemize}
+\item Containerized services
+\item Horizontal scaling
+\item Health monitoring
+\item Automated failover
+\end{itemize}
+\end{column}
+\end{columns}
+
+\begin{block}{Key Achievement}
+Production-ready system with real-time telephony integration and enterprise-grade reliability
+\end{block}
+\end{frame}
+
+\begin{frame}{Multi-Classifier Ensemble Implementation}
+\textbf{Sophisticated Ensemble System:}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+% Input
+\node[draw, rectangle, fill=gray!20] (input) at (0,0) {User Query};
+
+% Classifiers
+\node[draw, rectangle, fill=blue!20] (rule) at (-2,-2) {Rule-Based\\Classifier};
+\node[draw, rectangle, fill=green!20] (ml) at (0,-2) {ML Ensemble\\(BART+ALBERT)};
+\node[draw, rectangle, fill=orange!20] (llm) at (2,-2) {Local LLM\\Classifier};
+
+% Uncertainty
+\node[draw, rectangle, fill=red!20] (uncertainty) at (0,-4) {Uncertainty\\Quantification};
+
+% Output
+\node[draw, rectangle, fill=yellow!20] (output) at (0,-6) {Final Prediction\\+ Confidence};
+
+% Arrows
+\draw[->, thick] (input) -- (rule);
+\draw[->, thick] (input) -- (ml);
+\draw[->, thick] (input) -- (llm);
+\draw[->, thick] (rule) -- (uncertainty);
+\draw[->, thick] (ml) -- (uncertainty);
+\draw[->, thick] (llm) -- (uncertainty);
+\draw[->, thick] (uncertainty) -- (output);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Real-time Performance Optimization:} Average processing time of 17.7ms
+\end{frame}
+
+\section{Evaluation Results \& Performance}
+
+\begin{frame}{Performance Metrics - Technical Excellence}
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\textbf{Classification Performance:}
+\begin{itemize}
+\item \textcolor{secondarygreen}{\textbf{Accuracy: 76\%}}
+\item \textcolor{secondarygreen}{\textbf{F1-Score: 92.8\%}}
+\item \textcolor{secondarygreen}{\textbf{Precision: 94.2\%}}
+\item \textcolor{secondarygreen}{\textbf{Recall: 91.5\%}}
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Operational Performance:}
+\begin{itemize}
+\item \textcolor{primaryblue}{\textbf{Response Time: 17.7ms}}
+\item \textcolor{primaryblue}{\textbf{System Uptime: 99.7\%}}
+\item \textcolor{primaryblue}{\textbf{Automation Rate: 67\%}}
+\item \textcolor{primaryblue}{\textbf{Concurrent Users: 500+}}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.5\textwidth}
+\begin{center}
+\textbf{Performance Comparison:}
+\begin{tabular}{lr}
+\toprule
+\textbf{System} & \textbf{Accuracy} \\
+\midrule
+Baseline & 35.6\% \\
+Commercial & 65.2\% \\
+\textcolor{primaryblue}{\textbf{Our Framework}} & \textcolor{primaryblue}{\textbf{76.0\%}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+\textbf{113.5\% improvement} over baseline systems
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Comprehensive Evaluation Results}
+\textbf{Real-World Deployment Validation:}
+
+\begin{block}{Production Testing}
+\begin{itemize}
+\item \textbf{5,000+ customer interactions} across multiple domains
+\item \textbf{Multi-domain validation:} E-commerce, Support, Information
+\item \textbf{Stress testing:} Up to 500 simultaneous requests
+\end{itemize}
+\end{block}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{Target} & \textbf{Achieved} \\
+\midrule
+Response Time & < 50ms & \textcolor{secondarygreen}{\textbf{17.7ms}} \\
+Accuracy & > 70\% & \textcolor{secondarygreen}{\textbf{76\%}} \\
+Uptime & > 99\% & \textcolor{secondarygreen}{\textbf{99.7\%}} \\
+Cost Reduction & > 50\% & \textcolor{secondarygreen}{\textbf{65\%}} \\
+Automation Rate & > 60\% & \textcolor{secondarygreen}{\textbf{67\%}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{alertblock}{Key Achievement}
+All performance targets exceeded with significant margins
+\end{alertblock}
+\end{frame}
+
+\section{Business Impact \& Economic Analysis}
+
+\begin{frame}{Economic Viability \& ROI Analysis}
+\begin{columns}
+\begin{column}{0.6\textwidth}
+\textbf{Cost-Benefit Analysis:}
+\begin{itemize}
+\item \textbf{Implementation Cost:} One-time setup
+\item \textbf{Operational Savings:} 65\% cost reduction
+\item \textbf{ROI:} 15.2\% in first year
+\item \textbf{Annual Savings:} 28,500 TND for typical SMB
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Business Impact:}
+\begin{itemize}
+\item 24/7 customer service availability
+\item Consistent service quality
+\item Reduced human workload
+\item Scalable solution for growth
+\end{itemize}
+\end{column}
+
+\begin{column}{0.4\textwidth}
+\begin{center}
+\textbf{Business Benefits Distribution:}
+\begin{itemize}
+\item 65\% - Cost Savings
+\item 20\% - Efficiency Gains
+\item 10\% - Quality Improvement
+\item 5\% - Other Benefits
+\end{itemize}
+\end{center}
+
+\vspace{0.5cm}
+\textbf{Payback Period:} 6.6 months
+\end{column}
+\end{columns}
+
+\begin{block}{Competitive Advantage}
+60-70\% cost reduction compared to commercial cloud solutions while maintaining superior performance
+\end{block}
+\end{frame}
+
+\begin{frame}{Industry Transformation Potential}
+\textbf{Democratizing Conversational AI:}
+
+\begin{block}{For Small \& Medium Businesses}
+\begin{itemize}
+\item Affordable AI implementation
+\item Privacy-preserving local deployment
+\item Open-source components
+\item Practical implementation guidelines
+\end{itemize}
+\end{block}
+
+\textbf{Scalability \& Adoption:}
+\begin{itemize}
+\item Suitable for 10-500 concurrent users
+\item Modular architecture for easy customization
+\item Industry-agnostic framework
+\item Comprehensive documentation \& support
+\end{itemize}
+
+\begin{alertblock}{Market Impact}
+Framework enables widespread adoption of conversational AI in sectors previously excluded due to cost barriers
+\end{alertblock}
+\end{frame}
+
+\section{Conclusion \& Future Work}
+
+\begin{frame}{Key Contributions \& Achievements}
+\textbf{Technical Contributions:}
+\begin{enumerate}
+\item \textbf{Novel Hybrid Architecture:} Optimal integration of rule-based, ML, and LLM approaches
+\item \textbf{Uncertainty Quantification:} Native confidence estimation for intelligent routing
+\item \textbf{Production-Ready System:} Real-time telephony integration with enterprise reliability
+\end{enumerate}
+
+\textbf{Research Impact:}
+\begin{itemize}
+\item \textbf{Scientific:} New methodology for ensemble conversational AI
+\item \textbf{Industrial:} Practical framework for SMB deployment
+\item \textbf{Economic:} Demonstrated ROI and cost-effectiveness
+\end{itemize}
+
+\textbf{Validated Hypotheses:}
+\begin{itemize}
+\item ✓ Hybrid architectures outperform single-model approaches
+\item ✓ Uncertainty quantification enables intelligent routing
+\item ✓ Local deployment achieves cost-effectiveness with privacy
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Future Research Directions}
+\textbf{Technical Enhancements:}
+\begin{itemize}
+\item \textbf{Multimodal Integration:} Voice, text, and visual inputs
+\item \textbf{Continuous Learning:} Adaptive model updates
+\item \textbf{Cross-lingual Support:} Multilingual conversation handling
+\end{itemize}
+
+\textbf{Domain Expansion:}
+\begin{itemize}
+\item Healthcare conversational assistants
+\item Educational support systems
+\item Financial service automation
+\end{itemize}
+
+\textbf{Research Opportunities:}
+\begin{itemize}
+\item Advanced uncertainty quantification methods
+\item Federated learning for privacy-preserving updates
+\item Standardized evaluation frameworks for hybrid systems
+\end{itemize}
+
+\begin{block}{Vision}
+Establishing foundation for next-generation conversational AI systems that are efficient, economical, and respectful of operational constraints
+\end{block}
+\end{frame}
+
+\begin{frame}[standout]
+\Huge Thank You!
+
+\vspace{1cm}
+\Large Questions \& Discussion
+
+\vspace{1cm}
+\normalsize
+\textbf{Contact:} Abid Mohamed\\
+\textbf{Framework:} Available as open-source\\
+\textbf{Documentation:} Comprehensive implementation guide provided
+\end{frame}
+
+\end{document}

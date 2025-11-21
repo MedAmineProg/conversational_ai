@@ -50,19 +50,62 @@ Call Assistant/
 
 ### 🚀 Quick Start
 
-1. **Install Dependencies:**
+1. **Clone the Repository:**
    ```bash
-   pip install -r config/requirements.txt
+   git clone https://github.com/yourusername/call-assistant.git
+   cd call-assistant
    ```
 
-2. **Run the Server:**
+2. **Create and Activate Virtual Environment:**
+   ```bash
+   python -m venv venv
+   # On Windows
+   venv\Scripts\activate
+   # On macOS/Linux
+   source venv/bin/activate
+   ```
+
+3. **Install Dependencies:**
+   ```bash
+   pip install -r config/requirements.txt
+   pip install -r src/server/tts_requirements.txt
+   pip install -r src/server/requirements_llm.txt
+   ```
+
+4. **Download Required Models:**
+   ```bash
+   python scripts-utils/scripts/download_local_llms.py
+   ```
+
+5. **Run the Server:**
    ```bash
    cd src/server
    python main.py
    ```
 
-3. **Access the Client:**
+6. **Access the Client:**
    Open `src/client/index.html` in your browser
+
+### 📱 Demo Interfaces
+
+Multiple testing interfaces are available:
+- `src/client/index.html` - Voice Call Assistant with manual audio test
+- `src/client/conversation-test.html` - Conversation Test interface
+- `src/client/demo-interface.html` - Live Demo Interface
+- `src/client/llm-classifier-test.html` - LLM Intent Classifier Test
+
+### 🔊 TTS Configuration
+
+The project supports multiple Text-to-Speech providers:
+- **PyTTSX3**: Default local TTS engine
+- **Azure**: Microsoft Azure TTS service
+- **Google**: Google Cloud TTS service
+- **ElevenLabs**: High-quality voice synthesis
+
+To configure TTS:
+1. Edit `src/server/tts_config.json` to set your preferred provider
+2. Add your API keys for cloud providers
+3. Select voice options in the configuration file
 
 ### 📊 Project Components
 
