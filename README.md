@@ -1,132 +1,123 @@
-# Call Assistant - Hybrid NLU System
+# Call Assistant
 
-## Project Structure
+A voice call assistant that answers phone calls (via Twilio), transcribes speech (Whisper), classifies caller intent through a hybrid rule-based/ML/LLM pipeline, and replies with synthesized speech (pyttsx3, or Azure/Google/ElevenLabs if configured).
 
-This project has been organized into a clean, maintainable structure:
+Originally built as a university capstone project; this README reflects the actual current state of the code, not the project's academic write-up.
 
-### 📁 Directory Structure
+## How it works
+
+```
+caller audio ──▶ Whisper STT ──▶ hybrid NLU ──▶ reply generator ──▶ TTS ──▶ caller
+                                     │                  │
+                              rule ▸ ALBERT ▸ LLM   template or LLM,
+                              (escalates only         KB-backed
+                               when unsure)
+```
+
+- **STT**: OpenAI Whisper (`small`, GPU-accelerated if available), with audio preprocessing (gain normalization, silence filtering, format detection).
+- **NLU**: a genuine three-tier cascade, not a single model —
+  1. A fast, free weighted-keyword rule classifier handles the common, obvious cases.
+  2. If it isn't confident, an ALBERT transformer (`vineetsharma/customer-support-intent-albert`) takes over.
+  3. If neither tier is confident, an LLM call adjudicates. With no LLM provider configured, this tier fails closed and the app falls back to whichever of rule/ALBERT scored higher — it never crashes for lack of an API key.
+- **Reply generation**: LLM-generated replies when a provider is configured, otherwise hand-written templates per intent, with a small SQLite knowledge base for FAQ-style answers.
+- **TTS**: pyttsx3 by default (no setup required); Azure, Google Cloud, or ElevenLabs if you provide credentials.
+- **Telephony**: Twilio handles both real phone calls (TwiML) and an in-browser softphone.
+
+## Directory structure
 
 ```
 Call Assistant/
-├── 📂 capstone-report/          # Complete capstone report and LaTeX files
-│   ├── Report Structure/        # Original report template structure
-│   ├── tables/                  # LaTeX tables for evaluation results
-│   ├── figures/                 # LaTeX figures and diagrams
-│   ├── capstone_*.tex          # All capstone LaTeX files
-│   └── references.bib          # Bibliography references
-│
-├── 📂 src/                      # Source code
-│   ├── server/                  # Backend server implementation
-│   │   ├── core/               # Core business logic
-│   │   ├── nlu/                # NLU classifiers and models
-│   │   ├── audio_processing/   # STT/TTS functionality
-│   │   └── database/           # Database operations
-│   └── client/                 # Frontend client code
-│
-├── 📂 documentation/            # All documentation and guides
-│   ├── docs/                   # Technical documentation
-│   ├── academic_documentation/ # Academic reports and figures
-│   ├── report_template/        # Report templates
-│   ├── extracted_text/         # Extracted text from PDFs
-│   ├── report examples/        # Example reports
-│   └── *.md files             # Various markdown documentation
-│
-├── 📂 scripts-utils/           # Scripts, utilities, and evaluation
-│   ├── scripts/               # Deployment and setup scripts
-│   ├── evaluation/            # Model evaluation and benchmarking
-│   ├── database/              # Database setup utilities
-│   ├── tests/                 # Test files
-│   └── *.py, *.ps1 files     # Utility scripts
-│
-├── 📂 assets/                  # Static assets
-│   ├── img/                   # Images and graphics
-│   └── public/                # Public web assets
-│
-├── 📂 config/                  # Configuration files
-│   └── requirements.txt       # Python dependencies
-│
-└── README.md                   # This file
+├── src/
+│   ├── server/                  # FastAPI backend (see Quick Start below)
+│   │   ├── main.py              # App, routes, Twilio voice flow, WebSocket audio streaming
+│   │   ├── nlu/                 # The classifier cascade — see "NLU classifiers" below
+│   │   ├── audio_processing/    # stt.py (Whisper), tts.py (multi-provider TTS)
+│   │   ├── core/                # LLM provider management, reply generation, caching
+│   │   ├── database/            # SQLAlchemy models + operations (staff, hours, KB, call log)
+│   │   ├── .env.example         # All supported env vars, documented
+│   │   ├── llm_config.json      # LLM provider config (keys read from env, not committed)
+│   │   └── tts_config.json      # TTS provider config
+│   └── client/                  # Static HTML/JS, served by the FastAPI app (no build step)
+├── config/requirements.txt      # Core runtime dependencies
+├── assets/                      # Images and the Swagger UI dark theme
+├── scripts-utils/                # Standalone dev/eval scripts and datasets (not imported by the server)
+├── documentation/                # Technical write-ups and planning docs
+├── capstone-report/              # LaTeX source for the academic report (own git history)
+├── presentation/                 # Slide deck source and speaker notes
+└── 20_minute_presentation_outline.md
 ```
 
-### 🚀 Quick Start
+## Quick start
 
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/yourusername/call-assistant.git
-   cd call-assistant
-   ```
-
-2. **Create and Activate Virtual Environment:**
-   ```bash
-   python -m venv venv
-   # On Windows
-   venv\Scripts\activate
-   # On macOS/Linux
-   source venv/bin/activate
-   ```
-
-3. **Install Dependencies:**
+1. **Install dependencies:**
    ```bash
    pip install -r config/requirements.txt
-   pip install -r src/server/tts_requirements.txt
-   pip install -r src/server/requirements_llm.txt
    ```
-
-4. **Download Required Models:**
+   Optional extras, install only what you need:
    ```bash
-   python scripts-utils/scripts/download_local_llms.py
+   pip install -r src/server/requirements_llm.txt       # cloud LLM providers (Groq, OpenRouter, Google AI, HF)
+   pip install -r src/server/requirements_local_llm.txt # local/quantized LLM inference (torch, bitsandbytes)
+   pip install -r src/server/tts_requirements.txt        # Azure / Google Cloud / ElevenLabs TTS
    ```
 
-5. **Run the Server:**
+2. **Configure environment variables** (all optional — see below for what happens with none set):
+   ```bash
+   cp src/server/.env.example src/server/.env
+   ```
+   Fill in whichever provider keys you plan to use.
+
+3. **Run the server** — must be run with `src/server/` as the working directory; imports and static file paths are relative to it:
    ```bash
    cd src/server
    python main.py
    ```
+   First run downloads the Whisper model (~500MB) and the ALBERT model, so it'll take a minute.
 
-6. **Access the Client:**
-   Open `src/client/index.html` in your browser
+4. **Open `http://localhost:8000/`** in a browser. This is served by the running app, not opened as a local file — the client pages call back to `/token`, `/nlu/`, `/tts/`, etc.
 
-### 📱 Demo Interfaces
+### Without any API keys configured
 
-Multiple testing interfaces are available:
-- `src/client/index.html` - Voice Call Assistant with manual audio test
-- `src/client/conversation-test.html` - Conversation Test interface
-- `src/client/demo-interface.html` - Live Demo Interface
-- `src/client/llm-classifier-test.html` - LLM Intent Classifier Test
+The app is designed to degrade gracefully rather than fail:
+- No LLM key → replies use templates, NLU cascade never reaches its LLM tier (rule/ALBERT only).
+- No TTS provider key → falls back to pyttsx3 (local, no network).
+- No Twilio credentials → `/token` and the phone-call endpoints return an error, but every other endpoint (`/nlu/`, `/reply/`, `/tts/`, `/stt/`) works fine.
 
-### 🔊 TTS Configuration
+## Client pages
 
-The project supports multiple Text-to-Speech providers:
-- **PyTTSX3**: Default local TTS engine
-- **Azure**: Microsoft Azure TTS service
-- **Google**: Google Cloud TTS service
-- **ElevenLabs**: High-quality voice synthesis
+All served by the FastAPI app — open them via the URLs below, not as local files:
 
-To configure TTS:
-1. Edit `src/server/tts_config.json` to set your preferred provider
-2. Add your API keys for cloud providers
-3. Select voice options in the configuration file
+| URL | What it is |
+|---|---|
+| `/` | Main UI: Twilio browser softphone + a manual audio upload/record test against the full pipeline |
+| `/conversation-test.html` | Microphone or text input against the full STT → NLU → reply → TTS pipeline |
+| `/test.html` | Minimal Twilio Device connectivity smoke test |
+| `/static/llm-classifier-test.html` | Text-only NLU tester — classify text, switch classifier modes, inspect confidence/method per tier |
 
-### 📊 Project Components
+## NLU classifiers
 
-- **Hybrid NLU System**: Combines rule-based, ML, and LLM approaches
-- **Multi-Provider Integration**: Supports various LLM providers
-- **Production Monitoring**: Real-time performance tracking
-- **Comprehensive Evaluation**: Multi-dataset benchmarking
-- **Academic Report**: Complete capstone documentation
+Selectable via `INTENT_CLASSIFIER_TYPE` in `.env` (default: `hybrid`):
 
-### 📖 Documentation
+| Mode | What it does |
+|---|---|
+| `hybrid` | The rule → ALBERT → LLM cascade described above. Recommended default. |
+| `albert` | Just the rule-based fast path + ALBERT fallback (no LLM tier). |
+| `llm` | LLM only. |
+| `enhanced` | A BART zero-shot classifier over a smaller 6-intent set. Needs `spacy` and `datasets` installed separately (not in core requirements) — falls back to `llm` if missing. |
+| `legacy` | The original plain keyword/regex classifier. |
 
-- **Technical Report**: `documentation/academic_documentation/technical_report.md`
-- **Evaluation Strategy**: `documentation/docs/CAPSTONE_EVALUATION_STRATEGY.md`
-- **Implementation Guide**: `src/server/IMPLEMENTATION_GUIDE.md`
+Runtime controls: `GET /classifier/info` (current mode + per-tier usage stats), `POST /classifier/switch`, `POST /classifier/clear-cache`.
 
-### 🔧 Development
+## Known limitations
 
-The project follows a modular architecture with clear separation of concerns:
-- **Backend**: FastAPI-based server with NLU pipeline
-- **Frontend**: HTML/JS client interface
-- **Evaluation**: Comprehensive benchmarking framework
-- **Documentation**: Academic and technical documentation
+- The ALBERT model is trained on a general e-commerce support dataset, not this app's specific domain — it's a genuine second opinion, not a perfect one, and will occasionally misclassify short or ambiguous phrases.
+- `src/server/nlu/enhanced_ensemble_weighting.py` exists but isn't wired into any running code path.
+- Historical evaluation numbers in `documentation/` and `capstone-report/` predate this NLU rewrite and the removal of a non-functional "optimized" classifier mode — treat them as a record of an earlier iteration, not a current benchmark.
+- The capstone report itself (`capstone-report/`) is a separate, independent git repository with its own in-progress edits; it is not kept in sync with the code automatically.
 
-For detailed information, refer to the documentation in the `documentation/` directory.
+## Configuration reference
+
+- **LLM providers**: `src/server/core/llm_config.py` reads `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `GOOGLE_AI_API_KEY`, `HUGGINGFACE_API_KEY`, `OLLAMA_ENABLED` from the environment. Multiple can be enabled at once; see `src/server/IMPLEMENTATION_GUIDE.md` for provider-specific notes.
+- **TTS**: `src/server/tts_config.json` sets the default provider; `ELEVENLABS_API_KEY`, `AZURE_SPEECH_KEY`, `GOOGLE_APPLICATION_CREDENTIALS` override via env.
+- **Twilio**: `TWILIO_ACCOUNT_SID`, `TWILIO_API_KEY_SID`, `TWILIO_API_KEY_SECRET`, `TWILIO_TWIML_APP_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_CALLER_ID` — required only for the phone-call features.
+
+See `src/server/.env.example` for the full list with defaults.
