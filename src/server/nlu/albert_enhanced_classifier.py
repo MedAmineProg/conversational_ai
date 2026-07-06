@@ -1,13 +1,8 @@
-import os
-import sys
 import time
 import json
 from datetime import datetime
 from typing import Dict, List, Any, Optional
 import numpy as np
-
-# Add parent directory to path for imports
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 try:
     from transformers import AutoTokenizer, AutoModelForSequenceClassification
@@ -17,8 +12,8 @@ except ImportError:
     print("⚠️ Transformers not available. Install with: pip install transformers torch")
     TRANSFORMERS_AVAILABLE = False
 
-# from evaluation.improved_classifiers import ImprovedRuleBasedClassifier
-# from evaluation.intent_mapper import IntentMapper
+from .rule_based_classifier import ImprovedRuleBasedClassifier
+from .intent_mapper import IntentMapper
 
 class HighAccuracyAlbertClassifier:
     """
@@ -33,7 +28,6 @@ class HighAccuracyAlbertClassifier:
         self.model_name = "vineetsharma/customer-support-intent-albert"
         self.tokenizer = None
         self.model = None
-        # self.intent_mapper = IntentMapper()
         self.load_model()
         
         # Enhanced label mapping for better intent alignment
@@ -95,13 +89,8 @@ class HighAccuracyAlbertClassifier:
         # Direct mapping if available
         if bitext_intent in self.enhanced_label_mapping:
             return self.enhanced_label_mapping[bitext_intent]
-        
-        # Fallback to intent mapper
-        mapped = self.intent_mapper.map_to_primary_intent(bitext_intent)
-        if mapped != 'unknown':
-            return mapped
-        
-        # Keyword-based fallback mapping
+
+        # Keyword-based fallback mapping for any label not in the table above
         bitext_lower = bitext_intent.lower()
         
         if any(word in bitext_lower for word in ['complaint', 'problem', 'issue', 'wrong', 'error']):
@@ -178,8 +167,9 @@ class AlbertEnhancedClassifier:
     """
     
     def __init__(self, rule_confidence_threshold: float = 0.8, albert_confidence_threshold: float = 0.7):
-        # self.rule_based = ImprovedRuleBasedClassifier()
-        
+        self.rule_based = ImprovedRuleBasedClassifier()
+        self.intent_mapper = IntentMapper()
+
         # Initialize ALBERT model if available
         self.albert_model = None
         if TRANSFORMERS_AVAILABLE:
@@ -201,26 +191,37 @@ class AlbertEnhancedClassifier:
         }
     
     def classify_intent(self, text: str) -> Dict[str, Any]:
-        """Intelligent classification using high-accuracy ALBERT (rule-based disabled)"""
+        """Rule-based fast path first; escalate to ALBERT when the rule-based
+        result isn't confident enough. This is the two-tier ensemble the class
+        docstring describes."""
         start_time = time.time()
-        
-        # Use high-accuracy ALBERT for classification
+
+        rule_result = self.rule_based.classify_intent(text)
+        if rule_result['confidence'] >= self.rule_confidence_threshold:
+            rule_result['method'] = 'rule_based_high_confidence'
+            rule_result['inference_time_ms'] = (time.time() - start_time) * 1000
+            self.method_counts['rule_based_high_confidence'] += 1
+            return rule_result
+
         if self.albert_model:
             albert_result = self.albert_model.classify_intent(text)
-            albert_result['method'] = 'albert_only'
+            albert_result['intent'] = self.intent_mapper.to_canonical(albert_result['intent'])
             albert_result['inference_time_ms'] = (time.time() - start_time) * 1000
-            self.method_counts['albert_only'] = self.method_counts.get('albert_only', 0) + 1
-            return albert_result
-        
-        # Fallback to basic classification if ALBERT not available
-        self.method_counts['fallback'] = self.method_counts.get('fallback', 0) + 1
-        return {
-            'intent': 'general_inquiry',
-            'confidence': 0.5,
-            'method': 'fallback',
-            'inference_time_ms': (time.time() - start_time) * 1000,
-            'entities': {}
-        }
+
+            if albert_result['confidence'] >= self.albert_confidence_threshold:
+                albert_result['method'] = 'albert_high_confidence'
+                self.method_counts['albert_high_confidence'] += 1
+                return albert_result
+
+            if albert_result['confidence'] > rule_result['confidence']:
+                albert_result['method'] = 'albert_fallback'
+                self.method_counts['albert_fallback'] += 1
+                return albert_result
+
+        rule_result['method'] = 'rule_based_fallback'
+        rule_result['inference_time_ms'] = (time.time() - start_time) * 1000
+        self.method_counts['rule_based_fallback'] += 1
+        return rule_result
     
     def get_performance_stats(self) -> Dict[str, Any]:
         """Get performance statistics"""

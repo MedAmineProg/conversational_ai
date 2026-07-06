@@ -27,19 +27,13 @@ INTENT_TECHNICAL_SUPPORT = "technical_support"
 INTENT_EMERGENCY = "emergency"
 
 # Import database components
-import sys
 import os
 import asyncio
 import logging
 import time
 from typing import Optional, Dict, Any
 
-# Adjust the path to include the project root directory if reply_generator.py is in a subdirectory
-project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-if project_root not in sys.path:
-    sys.path.insert(0, project_root)
-
-from server.database.db_setup import get_session, KnowledgeBase # Assuming db_setup.py is in a 'database' directory at project root
+from database.db_setup import get_session, KnowledgeBase
 from sqlalchemy import or_
 
 # LLM Integration imports

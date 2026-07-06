@@ -54,8 +54,8 @@
                 log('Creating Twilio Device...');
                 const device = new Twilio.Device(data.token, { logLevel: 1 });
                 
-                device.on('ready', function() {
-                    log('Device ready!');
+                device.on('registered', function() {
+                    log('Device registered!');
                     updateStatus('Ready');
                 });
                 

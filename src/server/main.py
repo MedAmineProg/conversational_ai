@@ -1,6 +1,17 @@
 import logging
+import sys
 import traceback
 import html
+
+from dotenv import load_dotenv
+load_dotenv()  # Load src/server/.env (gitignored) before any os.environ.get() calls below
+
+# Many modules log with emoji (🚀, ✅, ⚠️, ...). On Windows, stdout/stderr
+# default to the console's code page (often cp1252), which can't encode them
+# and crashes the print/log call outright. Force UTF-8 so those calls just work.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 
 def escape_xml_minimal(text: str) -> str:
     """Custom XML escaping that only escapes essential characters (&, <, >) for TwiML.
@@ -35,6 +46,7 @@ from audio_processing.tts import text_to_speech_bytes, text_to_speech_file, text
 from core import reply_generator
 from core.response_preloader import preload_common_responses, get_preload_stats
 from database import operations as db_ops
+from database.db_setup import init_database
 
 from pydantic import BaseModel
 from fastapi.openapi.docs import get_swagger_ui_html
@@ -202,10 +214,12 @@ app.add_middleware(
     allow_headers=["*"],  # Allows all headers
 )
 
-# --- Define the path to the project root and public directory --- 
+# --- Define the path to the project root and public directory ---
+# PROJECT_ROOT resolves to src/ (two levels up from this file).
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-PUBLIC_DIR = PROJECT_ROOT / "public"
 CLIENT_DIR = PROJECT_ROOT / "client"
+# The Swagger UI dark theme CSS lives at the repo root's assets/public/, not src/public.
+PUBLIC_DIR = PROJECT_ROOT.parent / "assets" / "public"
 
 # Mount static files for Swagger UI dark theme
 if PUBLIC_DIR.is_dir(): # Check if the directory actually exists before mounting
@@ -221,15 +235,6 @@ if CLIENT_DIR.is_dir():
 else:
     logger.error(f"Client directory not found at {CLIENT_DIR}. Client files will not be served.")
 
-# Serve demo interface directly
-@app.get("/demo-interface.html")
-async def serve_demo_interface():
-    demo_file_path = CLIENT_DIR / "demo-interface.html"
-    if demo_file_path.exists():
-        return FileResponse(demo_file_path, media_type="text/html")
-    else:
-        raise HTTPException(status_code=404, detail="Demo interface not found")
-
 # Example of how you might serve custom Swagger UI CSS (more involved)
 # @app.get("/docs", include_in_schema=False)
 # async def custom_swagger_ui_html():
@@ -243,6 +248,13 @@ async def serve_demo_interface():
 async def startup_event():
     logger.info("FastAPI Application Startup...")
     app.state.start_time = time.time()  # Track startup time for uptime calculation
+
+    try:
+        init_database()
+        logger.info("Database tables verified/created")
+    except Exception as e:
+        logger.error(f"Database initialization failed: {e}")
+
     load_stt_model()  # Pre-load Whisper model using the renamed import
     initialize_tts_engine() # Initialize TTS engine
     

@@ -1,8 +1,8 @@
 // --- DOM ELEMENT GETTERS (Declare all at the top) ---
 console.log('Script.js loaded - version 1.8');
 appendMessageToChatLog = appendMessageToChatLog || function(msg, type) { console.log(`[${type}] ${msg}`); };
-const audioPlayback = document.getElementById('audioPlayback');
-const statusDiv = document.getElementById('status');
+const audioPlayback = document.getElementById('responseAudio');
+const statusDiv = document.getElementById('responseText');
 const audioFileInput = document.getElementById('audioFileInput');
 const uploadButton = document.getElementById('uploadButton');
 const scrollToTopBtn = document.getElementById('scrollToTopBtn');
@@ -124,10 +124,9 @@ async function sendAudioDataToServer(audioData, fileName) {
             throw new Error(`TTS Error: ${ttsResponseFetch.status} - ${errorData.detail || ttsResponseFetch.statusText}`);
         }
 
-        const ttsAudioBlob = await ttsResponseFetch.blob();
-        const ttsAudioUrl = URL.createObjectURL(ttsAudioBlob);
+        const ttsResult = await ttsResponseFetch.json();
         if (audioPlayback) {
-            audioPlayback.src = ttsAudioUrl;
+            audioPlayback.src = `data:audio/wav;base64,${ttsResult.audio}`;
             audioPlayback.play();
         }
         if (statusDiv) statusDiv.textContent = 'Agent response playing.';
@@ -284,6 +283,27 @@ document.addEventListener('DOMContentLoaded', () => {
         callAgentButton.addEventListener('click', makeCall);
     }
 
+    if (uploadButton) {
+        uploadButton.addEventListener('click', () => {
+            const file = audioFileInput ? audioFileInput.files[0] : null;
+            if (!file) {
+                if (statusDiv) statusDiv.textContent = 'Please choose an audio file first.';
+                return;
+            }
+            lastInputMethod = 'upload';
+            uploadButton.disabled = true;
+            sendAudioDataToServer(file, file.name);
+        });
+    }
+
+    if (recordButton) {
+        recordButton.addEventListener('click', startRecording);
+    }
+
+    if (stopButton) {
+        stopButton.addEventListener('click', stopRecording);
+    }
+
     // Initialize Twilio Device
     initializeTwilioDevice();
 
@@ -292,6 +312,48 @@ document.addEventListener('DOMContentLoaded', () => {
     if (callAgentButton) callAgentButton.disabled = true; // Enabled once Twilio is ready
     if (stopButton) stopButton.disabled = true; // Enabled when recording starts
 });
+
+async function startRecording() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = (event) => {
+            audioChunks.push(event.data);
+        };
+
+        mediaRecorder.onstop = () => {
+            stream.getTracks().forEach((track) => track.stop());
+            const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+            lastInputMethod = 'record';
+            sendAudioDataToServer(audioBlob, 'recording.webm');
+        };
+
+        mediaRecorder.start();
+        if (statusDiv) statusDiv.textContent = 'Recording... click Stop when done.';
+        appendMessageToChatLog('[Recording started]', 'system');
+        if (recordButton) recordButton.disabled = true;
+        if (stopButton) {
+            stopButton.disabled = false;
+            stopButton.style.display = '';
+        }
+    } catch (error) {
+        console.error('Error accessing microphone:', error);
+        if (statusDiv) statusDiv.textContent = `Microphone error: ${error.message}`;
+    }
+}
+
+function stopRecording() {
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+    }
+    if (recordButton) recordButton.disabled = false;
+    if (stopButton) {
+        stopButton.disabled = true;
+        stopButton.style.display = 'none';
+    }
+}
 
 // Function to update the call status display on the page
 function updateCallStatus(status) {

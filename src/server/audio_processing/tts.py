@@ -176,49 +176,61 @@ class BaseTTSEngine:
 
 
 class PyTTSX3Engine(BaseTTSEngine):
-    """pyttsx3 TTS engine implementation"""
+    """pyttsx3 TTS engine implementation.
+
+    pyttsx3's SAPI5 driver on Windows reliably hangs on the second
+    save_to_file()/runAndWait() call against the same engine instance within
+    one process (a long-standing upstream issue). We pick the voice once at
+    startup, then spin up a fresh engine per synthesis call — pyttsx3.init()
+    is cheap, and this is the documented workaround.
+    """
     def __init__(self, config: TTSConfig):
         super().__init__(config)
-        self.engine = pyttsx3.init()
-        self._configure_voice()
-    
-    def _configure_voice(self):
-        """Configure voice properties for more natural speech"""
-        voices = self.engine.getProperty('voices')
-        
-        # Try to find a female voice for more pleasant sound
-        selected_voice = None
-        for voice in voices:
-            if 'female' in voice.name.lower() or 'zira' in voice.name.lower() or 'hazel' in voice.name.lower():
-                selected_voice = voice
-                break
-        
-        # If no female voice found, use the first available voice
-        if selected_voice is None and voices:
-            selected_voice = voices[0]
-        
-        if selected_voice:
-            self.engine.setProperty('voice', selected_voice.id)
-            logger.info(f"Selected voice: {selected_voice.name}")
-        
-        # Set faster speech rate for quicker responses
-        self.engine.setProperty('rate', 180)
-        self.engine.setProperty('volume', 0.85)
-    
+        self.voice_id = self._select_voice_id()
+
+    def _select_voice_id(self) -> Optional[str]:
+        """Pick a voice once; reused to configure each per-call engine."""
+        probe_engine = pyttsx3.init()
+        try:
+            voices = probe_engine.getProperty('voices')
+
+            selected_voice = None
+            for voice in voices:
+                if 'female' in voice.name.lower() or 'zira' in voice.name.lower() or 'hazel' in voice.name.lower():
+                    selected_voice = voice
+                    break
+
+            if selected_voice is None and voices:
+                selected_voice = voices[0]
+
+            if selected_voice:
+                logger.info(f"Selected voice: {selected_voice.name}")
+                return selected_voice.id
+            return None
+        finally:
+            probe_engine.stop()
+
     def text_to_speech_bytes(self, text: str) -> bytes:
-        """Convert text to speech using pyttsx3"""
+        """Convert text to speech using a fresh pyttsx3 engine per call."""
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as temp_file:
             temp_filename = temp_file.name
-        
+
+        engine = pyttsx3.init()
         try:
-            self.engine.save_to_file(text, temp_filename)
-            self.engine.runAndWait()
-            
+            if self.voice_id:
+                engine.setProperty('voice', self.voice_id)
+            engine.setProperty('rate', 180)
+            engine.setProperty('volume', 0.85)
+
+            engine.save_to_file(text, temp_filename)
+            engine.runAndWait()
+
             with open(temp_filename, 'rb') as f:
                 audio_bytes = f.read()
-            
+
             return audio_bytes
         finally:
+            engine.stop()
             if os.path.exists(temp_filename):
                 os.unlink(temp_filename)
 

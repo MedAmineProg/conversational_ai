@@ -5,21 +5,31 @@ from enum import Enum
 
 # Import all available classifiers
 from .intent_classifier import classify_intent_and_extract_entities as legacy_classify
-from .enhanced_intent_classifier import EnhancedIntentClassifier
 from .llm_intent_classifier import llm_intent_classifier
-from .optimized_intent_classifier import OptimizedIntentClassifier
 from .albert_enhanced_classifier import AlbertEnhancedClassifier
+from .intent_mapper import IntentMapper
 
 logger = logging.getLogger(__name__)
+
+# EnhancedIntentClassifier (BART zero-shot) needs spacy + datasets on top of
+# transformers/torch, which aren't part of the core install. It's only needed
+# for ClassifierType.ENHANCED, not the default hybrid/albert/llm paths, so a
+# missing install shouldn't stop the server from starting.
+try:
+    from .enhanced_intent_classifier import EnhancedIntentClassifier
+    ENHANCED_CLASSIFIER_AVAILABLE = True
+except ImportError as e:
+    logger.warning(f"Enhanced (BART) classifier unavailable, missing dependency: {e}")
+    EnhancedIntentClassifier = None
+    ENHANCED_CLASSIFIER_AVAILABLE = False
 
 class ClassifierType(Enum):
     """Available intent classifier types"""
     LEGACY = "legacy"  # Original keyword-based classifier
     ENHANCED = "enhanced"  # BART-based transformer classifier
     LLM = "llm"  # LLM-powered classifier
-    HYBRID = "hybrid"  # Combination of multiple classifiers
-    OPTIMIZED = "optimized"  # 83.8% accuracy optimized Random Forest classifier
-    ALBERT = "albert"  # ALBERT-based transformer classifier (65.7% accuracy)
+    HYBRID = "hybrid"  # Rule-based -> ALBERT -> LLM cascade (see _classify_hybrid)
+    ALBERT = "albert"  # Rule-based fast path + ALBERT transformer fallback
 
 class IntentClassifierManager:
     """
@@ -30,7 +40,7 @@ class IntentClassifierManager:
     def __init__(self, classifier_type: ClassifierType = None):
         # Determine classifier type from environment or default
         if classifier_type is None:
-            classifier_type_str = os.getenv('INTENT_CLASSIFIER_TYPE', 'llm').lower()
+            classifier_type_str = os.getenv('INTENT_CLASSIFIER_TYPE', 'hybrid').lower()
             try:
                 self.classifier_type = ClassifierType(classifier_type_str)
             except ValueError:
@@ -41,8 +51,11 @@ class IntentClassifierManager:
         
         # Initialize classifiers
         self.enhanced_classifier = None
-        self.optimized_classifier = None
         self.albert_classifier = None
+        self.intent_mapper = IntentMapper()
+        # Confidence at/above which the hybrid cascade trusts the rule/ALBERT
+        # tier and skips the LLM adjudication call entirely.
+        self.hybrid_confidence_threshold = 0.75
         self._initialize_classifiers()
         
         logger.info(f"Intent Classifier Manager initialized with type: {self.classifier_type.value}")
@@ -50,7 +63,7 @@ class IntentClassifierManager:
     def _initialize_classifiers(self):
         """Initialize the required classifiers based on the selected type"""
         try:
-            if self.classifier_type in [ClassifierType.ENHANCED, ClassifierType.HYBRID]:
+            if self.classifier_type == ClassifierType.ENHANCED:
                 self.enhanced_classifier = EnhancedIntentClassifier()
                 logger.info("Enhanced classifier initialized")
         except Exception as e:
@@ -58,21 +71,11 @@ class IntentClassifierManager:
             if self.classifier_type == ClassifierType.ENHANCED:
                 logger.warning("Falling back to LLM classifier")
                 self.classifier_type = ClassifierType.LLM
-        
-        try:
-            if self.classifier_type in [ClassifierType.OPTIMIZED, ClassifierType.HYBRID]:
-                self.optimized_classifier = OptimizedIntentClassifier()
-                logger.info("Optimized classifier initialized")
-        except Exception as e:
-            logger.error(f"Failed to initialize optimized classifier: {e}")
-            if self.classifier_type == ClassifierType.OPTIMIZED:
-                logger.warning("Falling back to LLM classifier")
-                self.classifier_type = ClassifierType.LLM
-        
+
         try:
             if self.classifier_type in [ClassifierType.ALBERT, ClassifierType.HYBRID]:
                 self.albert_classifier = AlbertEnhancedClassifier()
-                logger.info("ALBERT classifier initialized")
+                logger.info("ALBERT classifier initialized (rule-based fast path + ALBERT fallback)")
         except Exception as e:
             logger.error(f"Failed to initialize ALBERT classifier: {e}")
             if self.classifier_type == ClassifierType.ALBERT:
@@ -104,8 +107,6 @@ class IntentClassifierManager:
                 return await self._classify_enhanced(text, previous_intent)
             elif self.classifier_type == ClassifierType.LLM:
                 return await self._classify_llm(text, previous_intent)
-            elif self.classifier_type == ClassifierType.OPTIMIZED:
-                return await self._classify_optimized(text, previous_intent)
             elif self.classifier_type == ClassifierType.ALBERT:
                 return await self._classify_albert(text, previous_intent)
             elif self.classifier_type == ClassifierType.HYBRID:
@@ -152,19 +153,6 @@ class IntentClassifierManager:
             logger.error(f"LLM classifier error: {e}")
             return "other_request", {}, 0.2
     
-    async def _classify_optimized(self, text: str, previous_intent: Optional[str] = None) -> Tuple[str, Dict[str, Any], float]:
-        """Use the optimized 83.8% accuracy classifier"""
-        try:
-            if self.optimized_classifier is None:
-                logger.warning("Optimized classifier not available, falling back to LLM")
-                return await self._classify_llm(text, previous_intent)
-            
-            # Optimized classifier returns (intent, entities, confidence)
-            return self.optimized_classifier.classify_intent_and_extract_entities(text, previous_intent)
-        except Exception as e:
-            logger.error(f"Optimized classifier error: {e}")
-            return await self._classify_llm(text, previous_intent)
-    
     async def _classify_albert(self, text: str, previous_intent: Optional[str] = None) -> Tuple[str, Dict[str, Any], float]:
         """Use the ALBERT-enhanced classifier (65.7% accuracy)"""
         try:
@@ -182,29 +170,38 @@ class IntentClassifierManager:
     
     async def _classify_hybrid(self, text: str, previous_intent: Optional[str] = None) -> Tuple[str, Dict[str, Any], float]:
         """
-        Use a hybrid approach combining multiple classifiers.
-        Uses LLM as primary with enhanced as fallback.
+        Genuine three-tier cascade: rule-based -> ALBERT -> LLM.
+
+        AlbertEnhancedClassifier already runs its own rule-based fast path
+        before falling through to the ALBERT model (see albert_enhanced_classifier.py),
+        so calling it here gives us tiers 1 and 2 for free. The LLM only gets
+        called — and only costs a request — when neither of those was confident.
         """
         try:
-            # Try LLM first
+            if self.albert_classifier is not None:
+                albert_intent, albert_entities, albert_confidence = self.albert_classifier.classify_intent_and_extract_entities(
+                    text, previous_intent
+                )
+            else:
+                albert_intent, albert_entities, albert_confidence = None, {}, 0.0
+
+            if albert_confidence >= self.hybrid_confidence_threshold:
+                logger.info(f"Hybrid: rule/ALBERT tier confident enough ({albert_confidence:.2f}), skipping LLM")
+                return albert_intent, albert_entities, albert_confidence
+
+            # Rule/ALBERT tier wasn't confident -- ask the LLM to adjudicate
             llm_intent, llm_entities, llm_confidence = await self._classify_llm(text, previous_intent)
-            
-            # If LLM confidence is high enough, use it
-            if llm_confidence >= 0.7:
+
+            if albert_intent is not None and self.intent_mapper.are_equivalent(albert_intent, llm_intent):
+                # Tiers agree -- return the LLM's phrasing with a confidence boost
+                confidence = max(llm_confidence, albert_confidence)
+                return llm_intent, llm_entities or albert_entities, confidence
+
+            if llm_confidence >= albert_confidence:
                 return llm_intent, llm_entities, llm_confidence
-            
-            # Otherwise, try enhanced classifier for comparison
-            if self.enhanced_classifier is not None:
-                enhanced_intent, enhanced_entities, enhanced_confidence = await self._classify_enhanced(text, previous_intent)
-                
-                # If enhanced classifier is more confident, use it
-                if enhanced_confidence > llm_confidence:
-                    logger.info(f"Hybrid: Using enhanced classifier result (confidence: {enhanced_confidence:.2f} vs {llm_confidence:.2f})")
-                    return enhanced_intent, enhanced_entities, enhanced_confidence
-            
-            # Default to LLM result
-            return llm_intent, llm_entities, llm_confidence
-            
+
+            return albert_intent, albert_entities, albert_confidence
+
         except Exception as e:
             logger.error(f"Hybrid classifier error: {e}")
             return await self._classify_legacy(text, previous_intent)
@@ -214,15 +211,14 @@ class IntentClassifierManager:
         info = {
             "type": self.classifier_type.value,
             "enhanced_available": self.enhanced_classifier is not None,
-            "optimized_available": self.optimized_classifier is not None,
             "albert_available": self.albert_classifier is not None,
             "llm_available": True,  # LLM is always available through the manager
         }
-        
-        # Add optimized model info if available
-        if self.optimized_classifier is not None:
-            info["optimized_model_info"] = self.optimized_classifier.get_model_info()
-        
+
+        # Add ALBERT's internal rule-based/ALBERT usage split if available
+        if self.albert_classifier is not None:
+            info["albert_classifier_stats"] = self.albert_classifier.get_performance_stats()
+
         # Add cache stats if using LLM
         if self.classifier_type in [ClassifierType.LLM, ClassifierType.HYBRID]:
             info["llm_cache_stats"] = llm_intent_classifier.get_cache_stats()
