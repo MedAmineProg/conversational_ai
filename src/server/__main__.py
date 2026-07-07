@@ -10,7 +10,7 @@ import uvicorn
 
 def main():
     uvicorn.run(
-        "server.main:app",
+        "server.app:app",
         host="0.0.0.0",
         port=8000,
     )
