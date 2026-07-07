@@ -52,7 +52,7 @@ deployment_reports/
 archive/
 monitoring_reports/
 
-# Test and debug files
+# Ad-hoc/scratch test & debug scripts (the real suite lives in tests/, see negation below)
 test_*.py
 debug_*.py
 simple_*.py
@@ -61,6 +61,11 @@ inspect_*.py
 *_test.py
 *test*.json
 *test*.md
+
+# ...but always keep the actual pytest suite and its fixtures
+# (scope the negation to .py files so __pycache__/*.pyc stays ignored)
+!tests/
+!tests/*.py
 
 # Temporary analysis files
 *analysis*.json
@@ -116,3 +121,6 @@ node_modules/
 .Trashes
 ehthumbs.db
 Thumbs.db
+# Local backup archive (do not commit)
+Call Assistant.7z
+*.7z

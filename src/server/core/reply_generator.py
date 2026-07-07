@@ -33,7 +33,7 @@ import logging
 import time
 from typing import Optional, Dict, Any
 
-from database.db_setup import get_session, KnowledgeBase
+from server.database.db_setup import get_session, KnowledgeBase
 from sqlalchemy import or_
 
 # LLM Integration imports

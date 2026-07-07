@@ -1,4 +1,4 @@
-from database.db_setup import StaffStatus, CallLog, BusinessHours, get_session
+from server.database.db_setup import StaffStatus, CallLog, BusinessHours, get_session
 from sqlalchemy.orm import Session
 from sqlalchemy import func, update, delete
 from datetime import datetime, time

@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "call-assistant"
+version = "0.1.0"
+description = "Hybrid-NLU voice call assistant (FastAPI + Twilio + Whisper + rule/ALBERT/LLM cascade)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.29.0",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "python-dotenv>=1.0.1",
+    "sqlalchemy>=2.0.29",
+    "twilio>=9.0.0",
+    "openai-whisper>=20231117",
+    "soundfile>=0.12.1",
+    "pydub>=0.25.1",
+    "librosa>=0.10.1",
+    "numpy>=1.26.4",
+    "pyttsx3>=2.90",
+]
+
+[project.optional-dependencies]
+# Needed for the default `hybrid` / `albert` classifier modes. Without it the
+# app still runs (ALBERT tier is skipped) but the cascade is rule+LLM only.
+albert = [
+    "transformers>=4.40.0",
+    "torch>=2.0.0",
+]
+# Test + CI tooling.
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.27.0",
+]
+
+# Cloud LLM providers, local/quantized LLM, and cloud TTS live in their own
+# requirements files for now:
+#   pip install -r src/server/requirements_llm.txt
+#   pip install -r src/server/requirements_local_llm.txt
+#   pip install -r src/server/tts_requirements.txt
+
+[project.scripts]
+call-assistant = "server.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["server*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

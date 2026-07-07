@@ -38,15 +38,15 @@ from twilio.twiml.voice_response import VoiceResponse, Dial
 
 # Import your custom modules
 # Use the new byte-streaming functions
-from audio_processing.stt import transcribe_audio_bytes, transcribe_audio_file, load_model as load_stt_model 
+from server.audio_processing.stt import transcribe_audio_bytes, transcribe_audio_file, load_model as load_stt_model
 # Use the new LLM-powered intent classifier
-from nlu.classifier_config import classifier_manager
+from server.nlu.classifier_config import classifier_manager
 # Use the new byte-streaming functions
-from audio_processing.tts import text_to_speech_bytes, text_to_speech_file, text_to_speech_bytes_async, initialize_tts_engine
-from core import reply_generator
-from core.response_preloader import preload_common_responses, get_preload_stats
-from database import operations as db_ops
-from database.db_setup import init_database
+from server.audio_processing.tts import text_to_speech_bytes, text_to_speech_file, text_to_speech_bytes_async, initialize_tts_engine
+from server.core import reply_generator
+from server.core.response_preloader import preload_common_responses, get_preload_stats
+from server.database import operations as db_ops
+from server.database.db_setup import init_database
 
 from pydantic import BaseModel
 from fastapi.openapi.docs import get_swagger_ui_html
