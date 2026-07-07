@@ -8,44 +8,23 @@ import time
 # Import LLM manager
 from server.core.llm_manager import llm_manager, QueryComplexity
 
-# Import existing intent definitions for compatibility
-from .intent_classifier import (
+# Intent taxonomy (single source of truth: server/intents.py)
+from server.intents import (
+    ALL_INTENTS,
     INTENT_LEAVE_MESSAGE, INTENT_ASK_HOURS, INTENT_SPEAK_TO_AGENT,
     INTENT_GREETING, INTENT_GOODBYE, INTENT_THANK_YOU, INTENT_CONFIRM,
     INTENT_DENY, INTENT_OTHER_REQUEST, INTENT_GENERAL_INQUIRY,
-    INTENT_PRODUCT_INQUIRY
-)
-
-# Additional enhanced intents
-INTENT_COMPLAINT = "complaint"
-INTENT_APPOINTMENT = "appointment"
-INTENT_PRICING = "pricing"
-INTENT_LOCATION = "location"
-INTENT_EMERGENCY = "emergency"
-INTENT_TECHNICAL_SUPPORT = "technical_support"
-INTENT_AGENT_AVAILABILITY = "agent_availability"
-INTENT_APPOINTMENT_BOOKING = "appointment_booking"
-INTENT_MESSAGE_TAKING = "message_taking"
-INTENT_INFORMATION_REQUEST = "information_request"
-INTENT_TRANSFER_REQUEST = "transfer_request"
-INTENT_UNCLEAR_REQUEST = "unclear_request"
-
-# Configure logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-# All available intents for LLM classification
-ALL_INTENTS = [
-    INTENT_GREETING, INTENT_GOODBYE, INTENT_THANK_YOU,
-    INTENT_LEAVE_MESSAGE, INTENT_ASK_HOURS, INTENT_SPEAK_TO_AGENT,
-    INTENT_CONFIRM, INTENT_DENY, INTENT_GENERAL_INQUIRY,
     INTENT_PRODUCT_INQUIRY, INTENT_COMPLAINT, INTENT_APPOINTMENT,
     INTENT_PRICING, INTENT_LOCATION, INTENT_EMERGENCY,
     INTENT_TECHNICAL_SUPPORT, INTENT_AGENT_AVAILABILITY,
     INTENT_APPOINTMENT_BOOKING, INTENT_MESSAGE_TAKING,
     INTENT_INFORMATION_REQUEST, INTENT_TRANSFER_REQUEST,
-    INTENT_UNCLEAR_REQUEST, INTENT_OTHER_REQUEST
-]
+    INTENT_UNCLEAR_REQUEST,
+)
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 # Intent descriptions for better LLM understanding
 INTENT_DESCRIPTIONS = {

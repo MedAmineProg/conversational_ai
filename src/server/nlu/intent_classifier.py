@@ -1,18 +1,13 @@
 import re
 from typing import Tuple, Dict, Any, Optional
 
-# --- Intent Definitions (keeping them as is for this example) ---
-INTENT_LEAVE_MESSAGE = "leave_message"
-INTENT_ASK_HOURS = "ask_hours"
-INTENT_SPEAK_TO_AGENT = "speak_to_agent"
-INTENT_GREETING = "greeting"
-INTENT_GOODBYE = "goodbye"
-INTENT_THANK_YOU = "thank_you"
-INTENT_CONFIRM = "confirm"  # New: For contextual 'yes'
-INTENT_DENY = "deny"      # New: For contextual 'no'
-INTENT_OTHER_REQUEST = "other_request"
-INTENT_GENERAL_INQUIRY = "general_inquiry"
-INTENT_PRODUCT_INQUIRY = "product_inquiry"
+# --- Intent Definitions (single source of truth: server/intents.py) ---
+from server.intents import (
+    INTENT_LEAVE_MESSAGE, INTENT_ASK_HOURS, INTENT_SPEAK_TO_AGENT,
+    INTENT_GREETING, INTENT_GOODBYE, INTENT_THANK_YOU, INTENT_CONFIRM,
+    INTENT_DENY, INTENT_OTHER_REQUEST, INTENT_GENERAL_INQUIRY,
+    INTENT_PRODUCT_INQUIRY,
+)
 
 # --- Keyword Definitions (expanded for confirm/deny) ---
 INTENT_KEYWORDS = {

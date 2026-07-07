@@ -1,7 +1,8 @@
-import os
 import logging
 from typing import Optional, Tuple, Dict, Any
 from enum import Enum
+
+from server.config import get_settings
 
 # Import all available classifiers
 from .intent_classifier import classify_intent_and_extract_entities as legacy_classify
@@ -38,9 +39,9 @@ class IntentClassifierManager:
     """
     
     def __init__(self, classifier_type: ClassifierType = None):
-        # Determine classifier type from environment or default
+        # Determine classifier type from settings or default
         if classifier_type is None:
-            classifier_type_str = os.getenv('INTENT_CLASSIFIER_TYPE', 'hybrid').lower()
+            classifier_type_str = get_settings().intent_classifier_type.lower()
             try:
                 self.classifier_type = ClassifierType(classifier_type_str)
             except ValueError:
@@ -55,7 +56,7 @@ class IntentClassifierManager:
         self.intent_mapper = IntentMapper()
         # Confidence at/above which the hybrid cascade trusts the rule/ALBERT
         # tier and skips the LLM adjudication call entirely.
-        self.hybrid_confidence_threshold = 0.75
+        self.hybrid_confidence_threshold = get_settings().hybrid_confidence_threshold
         self._initialize_classifiers()
         
         logger.info(f"Intent Classifier Manager initialized with type: {self.classifier_type.value}")

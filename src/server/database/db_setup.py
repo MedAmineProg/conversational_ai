@@ -5,7 +5,6 @@ Database setup and models for Call Assistant
 This module contains SQLAlchemy models and database session management.
 """
 
-import os
 from contextlib import contextmanager
 from datetime import datetime
 from typing import Optional
@@ -14,8 +13,10 @@ from sqlalchemy import create_engine, Column, Integer, String, Boolean, DateTime
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, Session
 
+from server.config import get_settings
+
 # Database configuration
-DATABASE_URL = os.getenv('DATABASE_URL', 'sqlite:///call_assistant.db')
+DATABASE_URL = get_settings().database_url
 
 # Create engine
 engine = create_engine(DATABASE_URL, echo=False)

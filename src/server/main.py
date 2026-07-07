@@ -65,15 +65,16 @@ try:
 except Exception as e:
     logger.warning(f"⚠️  Could not initialize LLM Intent Classifier: {e}")
 
-# --- Twilio Configuration ---
-# Make sure to set these environment variables in your system
-TWILIO_ACCOUNT_SID = os.environ.get("TWILIO_ACCOUNT_SID")
-TWILIO_API_KEY_SID = os.environ.get("TWILIO_API_KEY_SID")
-TWILIO_API_KEY_SECRET = os.environ.get("TWILIO_API_KEY_SECRET")
+# --- Twilio Configuration (from central settings; see server/config.py) ---
+from server.config import get_settings
+_settings = get_settings()
+TWILIO_ACCOUNT_SID = _settings.twilio_account_sid
+TWILIO_API_KEY_SID = _settings.twilio_api_key_sid
+TWILIO_API_KEY_SECRET = _settings.twilio_api_key_secret
 # This is the TwiML App SID you created in the Twilio console
-TWILIO_TWIML_APP_SID = os.environ.get("TWILIO_TWIML_APP_SID") 
+TWILIO_TWIML_APP_SID = _settings.twilio_twiml_app_sid
 # A unique identity for the client (e.g., username, or a generated ID)
-CLIENT_IDENTITY = "browser_client_user" 
+CLIENT_IDENTITY = "browser_client_user"
 # --------------------------------------------------------------------------------------
 
 # --- Response Cache ---

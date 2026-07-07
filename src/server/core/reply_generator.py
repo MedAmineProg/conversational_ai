@@ -1,30 +1,17 @@
 # server/core/reply_generator.py
 
-# Enhanced NLU Intent Labels (updated to match the new system)
-# Legacy intents (for backward compatibility)
-INTENT_LEAVE_MESSAGE = "leave_message"
-INTENT_ASK_HOURS = "ask_hours"
-INTENT_SPEAK_TO_AGENT = "speak_to_agent"
-INTENT_OTHER_REQUEST = "other_request"
-INTENT_GREETING = "greeting"
-INTENT_GOODBYE = "goodbye"
-INTENT_THANK_YOU = "thank_you"
-INTENT_GENERAL_INQUIRY = "general_inquiry"
-INTENT_PRODUCT_INQUIRY = "product_inquiry"
-INTENT_UNCLEAR_REQUEST = "unclear_request"
-INTENT_COMPLAINT = "complaint"
-INTENT_APPOINTMENT = "appointment"
-INTENT_PRICING = "pricing"
-INTENT_LOCATION = "location"
-
-# Enhanced NLU Intent Labels (new system)
-INTENT_AGENT_AVAILABILITY = "agent_availability"
-INTENT_APPOINTMENT_BOOKING = "appointment_booking"
-INTENT_MESSAGE_TAKING = "message_taking"
-INTENT_INFORMATION_REQUEST = "information_request"
-INTENT_TRANSFER_REQUEST = "transfer_request"
-INTENT_TECHNICAL_SUPPORT = "technical_support"
-INTENT_EMERGENCY = "emergency"
+# Intent labels (single source of truth: server/intents.py).
+# NB: INTENT_CONFIRM / INTENT_DENY are deliberately redefined further down in
+# this file as "confirm_action"/"deny_action" for the local template routing.
+from server.intents import (
+    INTENT_LEAVE_MESSAGE, INTENT_ASK_HOURS, INTENT_SPEAK_TO_AGENT,
+    INTENT_OTHER_REQUEST, INTENT_GREETING, INTENT_GOODBYE, INTENT_THANK_YOU,
+    INTENT_GENERAL_INQUIRY, INTENT_PRODUCT_INQUIRY, INTENT_UNCLEAR_REQUEST,
+    INTENT_COMPLAINT, INTENT_APPOINTMENT, INTENT_PRICING, INTENT_LOCATION,
+    INTENT_AGENT_AVAILABILITY, INTENT_APPOINTMENT_BOOKING, INTENT_MESSAGE_TAKING,
+    INTENT_INFORMATION_REQUEST, INTENT_TRANSFER_REQUEST, INTENT_TECHNICAL_SUPPORT,
+    INTENT_EMERGENCY,
+)
 
 # Import database components
 import os
