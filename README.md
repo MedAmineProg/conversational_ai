@@ -27,37 +27,46 @@ caller audio ──▶ Whisper STT ──▶ hybrid NLU ──▶ reply generato
 
 ```
 Call Assistant/
+├── pyproject.toml               # Packaging (installable `server`), deps, console script, pytest config
 ├── src/
-│   ├── server/                  # FastAPI backend (see Quick Start below)
-│   │   ├── main.py              # App, routes, Twilio voice flow, WebSocket audio streaming
-│   │   ├── nlu/                 # The classifier cascade — see "NLU classifiers" below
-│   │   ├── audio_processing/    # stt.py (Whisper), tts.py (multi-provider TTS)
-│   │   ├── core/                # LLM provider management, reply generation, caching
-│   │   ├── database/            # SQLAlchemy models + operations (staff, hours, KB, call log)
-│   │   ├── .env.example         # All supported env vars, documented
-│   │   ├── llm_config.json      # LLM provider config (keys read from env, not committed)
-│   │   └── tts_config.json      # TTS provider config
+│   ├── server/                  # FastAPI backend, an installable package (see Quick Start)
+│   │   ├── app.py              # create_app() factory + lifespan (builds singletons on app.state)
+│   │   ├── __main__.py         # entrypoint: `python -m server`
+│   │   ├── config.py           # central pydantic-settings Settings (all env vars)
+│   │   ├── intents.py          # single source of truth for the intent taxonomy
+│   │   ├── models.py           # Pydantic request/response models
+│   │   ├── dependencies.py     # FastAPI Depends providers
+│   │   ├── routers/            # thin HTTP/WebSocket handlers (pages, stt, nlu, reply, voice, realtime, health)
+│   │   ├── services/           # assistant core (pipeline), telephony (Twilio), conversation (state)
+│   │   ├── nlu/                # the classifier cascade — see "NLU classifiers" below
+│   │   ├── audio_processing/   # stt.py (Whisper), tts.py (multi-provider TTS)
+│   │   ├── core/               # LLM provider management, reply generation, caching
+│   │   ├── database/           # SQLAlchemy models + operations (staff, hours, KB, call log)
+│   │   └── .env.example        # All supported env vars, documented
 │   └── client/                  # Static HTML/JS, served by the FastAPI app (no build step)
-├── config/requirements.txt      # Core runtime dependencies
+├── tests/                       # pytest suite (unit + hermetic API integration tests)
+├── .github/workflows/ci.yml     # CI: install + pytest on push/PR
+├── config/requirements.txt      # Core runtime deps (mirrors pyproject; used by CI/docs)
 ├── assets/                      # Images and the Swagger UI dark theme
 ├── scripts-utils/                # Standalone dev/eval scripts and datasets (not imported by the server)
 ├── documentation/                # Technical write-ups and planning docs
 ├── capstone-report/              # LaTeX source for the academic report (own git history)
-├── presentation/                 # Slide deck source and speaker notes
-└── 20_minute_presentation_outline.md
+└── presentation/                 # Slide deck source and speaker notes
 ```
 
 ## Quick start
 
-1. **Install dependencies:**
+1. **Install the package** (editable, from the repo root):
    ```bash
-   pip install -r config/requirements.txt
+   pip install -e .
    ```
    Optional extras, install only what you need:
    ```bash
-   pip install -r src/server/requirements_llm.txt       # cloud LLM providers (Groq, OpenRouter, Google AI, HF)
-   pip install -r src/server/requirements_local_llm.txt # local/quantized LLM inference (torch, bitsandbytes)
-   pip install -r src/server/tts_requirements.txt        # Azure / Google Cloud / ElevenLabs TTS
+   pip install -e ".[albert]"                             # ALBERT tier of the hybrid NLU (transformers, torch)
+   pip install -e ".[dev]"                                # test suite (pytest, httpx)
+   pip install -r src/server/requirements_llm.txt        # cloud LLM providers (Groq, OpenRouter, Google AI, HF)
+   pip install -r src/server/requirements_local_llm.txt  # local/quantized LLM inference (torch, bitsandbytes)
+   pip install -r src/server/tts_requirements.txt         # Azure / Google Cloud / ElevenLabs TTS
    ```
 
 2. **Configure environment variables** (all optional — see below for what happens with none set):
@@ -66,10 +75,11 @@ Call Assistant/
    ```
    Fill in whichever provider keys you plan to use.
 
-3. **Run the server** — must be run with `src/server/` as the working directory; imports and static file paths are relative to it:
+3. **Run the server** — works from any directory (the app is a proper package):
    ```bash
-   cd src/server
-   python main.py
+   python -m server
+   # or, equivalently, the installed console script:
+   call-assistant
    ```
    First run downloads the Whisper model (~500MB) and the ALBERT model, so it'll take a minute.
 
@@ -121,3 +131,17 @@ Runtime controls: `GET /classifier/info` (current mode + per-tier usage stats), 
 - **Twilio**: `TWILIO_ACCOUNT_SID`, `TWILIO_API_KEY_SID`, `TWILIO_API_KEY_SECRET`, `TWILIO_TWIML_APP_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_CALLER_ID` — required only for the phone-call features.
 
 See `src/server/.env.example` for the full list with defaults.
+
+## Testing
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
+
+The suite mixes fast unit tests (rule classifier, intent mapper, config, DB ops)
+with hermetic API integration tests that drive the HTTP layer through a
+`TestClient` with fake dependencies — so `pytest` runs in seconds and never
+downloads Whisper or ALBERT. CI runs the same command on every push/PR
+(`.github/workflows/ci.yml`). Importing the app (`import server.app`) has no
+side effects: models load only when the server actually starts.
