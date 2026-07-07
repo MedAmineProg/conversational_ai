@@ -40,7 +40,7 @@ from twilio.twiml.voice_response import VoiceResponse, Dial
 # Use the new byte-streaming functions
 from server.audio_processing.stt import transcribe_audio_bytes, transcribe_audio_file, load_model as load_stt_model
 # Use the new LLM-powered intent classifier
-from server.nlu.classifier_config import classifier_manager
+from server.nlu.classifier_config import get_classifier_manager
 # Use the new byte-streaming functions
 from server.audio_processing.tts import text_to_speech_bytes, text_to_speech_file, text_to_speech_bytes_async, initialize_tts_engine
 from server.core import reply_generator
@@ -57,13 +57,9 @@ logging.basicConfig(level=logging.INFO,
                     handlers=[logging.StreamHandler()]) # Logs to console
 logger = logging.getLogger(__name__)
 
-# Initialize LLM Intent Classifier and log startup info
-try:
-    classifier_info = classifier_manager.get_classifier_info()
-    logger.info(f"🚀 Call Assistant Server starting with LLM Intent Classifier (type: {classifier_info['type']})")
-    logger.info(f"📊 Classifier info: {classifier_info}")
-except Exception as e:
-    logger.warning(f"⚠️  Could not initialize LLM Intent Classifier: {e}")
+# NB: the intent classifier is built lazily (get_classifier_manager) and warmed
+# up in startup_event — not at import time — so importing this module doesn't
+# load the ALBERT model.
 
 # --- Twilio Configuration (from central settings; see server/config.py) ---
 from server.config import get_settings
@@ -258,7 +254,15 @@ async def startup_event():
 
     load_stt_model()  # Pre-load Whisper model using the renamed import
     initialize_tts_engine() # Initialize TTS engine
-    
+
+    # Warm up the intent classifier (builds the manager + loads ALBERT now,
+    # at startup, rather than lazily on the first request).
+    try:
+        classifier_info = get_classifier_manager().get_classifier_info()
+        logger.info(f"🚀 Intent classifier ready (type: {classifier_info['type']})")
+    except Exception as e:
+        logger.warning(f"⚠️  Could not initialize intent classifier: {e}")
+
     # Initialize LLM integration for enhanced responses
     try:
         await reply_generator.initialize_llm_integration()
@@ -401,7 +405,7 @@ async def natural_language_understanding(request: NLURequest):
                 del response_cache[cache_key]
         
         # Process request if not in cache or cache expired
-        intent, entities, confidence = await classifier_manager.classify_intent_and_extract_entities(request.text)
+        intent, entities, confidence = await get_classifier_manager().classify_intent_and_extract_entities(request.text)
         logger.info(f"NLU result - Intent: {intent}, Entities: {entities}, Confidence: {confidence:.3f}")
         
         # Create response
@@ -615,7 +619,7 @@ async def handle_voice_recording(request: Request):
                 
                 # Process with NLU with fallback handling
                 try:
-                    intent, entities, confidence = await classifier_manager.classify_intent_and_extract_entities(transcribed_text)
+                    intent, entities, confidence = await get_classifier_manager().classify_intent_and_extract_entities(transcribed_text)
                     logger.info(f"Intent: {intent}, Entities: {entities}, Confidence: {confidence:.3f}")
                     
                     # If confidence is very low, treat as unclear request
@@ -774,7 +778,7 @@ async def websocket_audio_endpoint(websocket: WebSocket):
                         
                         # Create tasks for parallel processing
                         nlu_task = asyncio.create_task(
-                            classifier_manager.classify_intent_and_extract_entities(transcribed_text)
+                            get_classifier_manager().classify_intent_and_extract_entities(transcribed_text)
                         )
                         
                         # Wait for NLU result
@@ -871,7 +875,7 @@ async def process_audio_endpoint(audio: UploadFile = File(...)):
         logger.info(f"Audio processing - Transcribed: '{transcribed_text}'")
         
         # Process with NLU
-        intent, entities, confidence = await classifier_manager.classify_intent_and_extract_entities(transcribed_text)
+        intent, entities, confidence = await get_classifier_manager().classify_intent_and_extract_entities(transcribed_text)
         logger.info(f"Audio processing - Intent: {intent}, Confidence: {confidence:.3f}")
         
         # Generate reply
@@ -930,7 +934,7 @@ async def text_to_speech_endpoint(request: dict = Body(...)):
 async def get_classifier_info():
     """Get information about the current intent classifier configuration"""
     try:
-        info = classifier_manager.get_classifier_info()
+        info = get_classifier_manager().get_classifier_info()
         return {
             "status": "success",
             "classifier_info": info
@@ -958,12 +962,12 @@ async def switch_classifier(request: dict = Body(...)):
                 detail=f"Invalid classifier type '{classifier_type}'. Valid types: {valid_types}"
             )
         
-        classifier_manager.switch_classifier(new_type)
+        get_classifier_manager().switch_classifier(new_type)
         
         return {
             "status": "success",
             "message": f"Switched to {new_type.value} classifier",
-            "classifier_info": classifier_manager.get_classifier_info()
+            "classifier_info": get_classifier_manager().get_classifier_info()
         }
         
     except HTTPException:
@@ -976,7 +980,7 @@ async def switch_classifier(request: dict = Body(...)):
 async def clear_classifier_cache():
     """Clear all classifier caches"""
     try:
-        classifier_manager.clear_caches()
+        get_classifier_manager().clear_caches()
         return {
             "status": "success",
             "message": "All classifier caches cleared"
@@ -995,13 +999,13 @@ async def health_check():
         
         whisper_loaded = whisper_model is not None
         tts_loaded = tts_engine is not None
-        nlu_loaded = classifier_manager is not None
+        nlu_loaded = get_classifier_manager() is not None
         
         # Get LLM status
         llm_status = reply_generator.get_llm_status()
         
         # Get classifier info
-        classifier_info = classifier_manager.get_classifier_info()
+        classifier_info = get_classifier_manager().get_classifier_info()
         
         return {
             "status": "healthy",

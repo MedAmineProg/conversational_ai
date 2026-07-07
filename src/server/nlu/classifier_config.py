@@ -1,4 +1,6 @@
+import asyncio
 import logging
+from functools import lru_cache
 from typing import Optional, Tuple, Dict, Any
 from enum import Enum
 
@@ -161,8 +163,11 @@ class IntentClassifierManager:
                 logger.warning("ALBERT classifier not available, falling back to LLM")
                 return await self._classify_llm(text, previous_intent)
             
-            # ALBERT classifier is synchronous, returns (intent, entities, confidence)
-            intent, entities, confidence = self.albert_classifier.classify_intent_and_extract_entities(text, previous_intent)
+            # ALBERT inference is synchronous and CPU/GPU-bound; run it off the
+            # event loop so it doesn't block other requests.
+            intent, entities, confidence = await asyncio.to_thread(
+                self.albert_classifier.classify_intent_and_extract_entities, text, previous_intent
+            )
             logger.info(f"ALBERT classification: {intent} (confidence: {confidence:.2f})")
             return intent, entities, confidence
         except Exception as e:
@@ -180,8 +185,9 @@ class IntentClassifierManager:
         """
         try:
             if self.albert_classifier is not None:
-                albert_intent, albert_entities, albert_confidence = self.albert_classifier.classify_intent_and_extract_entities(
-                    text, previous_intent
+                # Off-load the synchronous rule/ALBERT inference to a thread.
+                albert_intent, albert_entities, albert_confidence = await asyncio.to_thread(
+                    self.albert_classifier.classify_intent_and_extract_entities, text, previous_intent
                 )
             else:
                 albert_intent, albert_entities, albert_confidence = None, {}, 0.0
@@ -238,19 +244,27 @@ class IntentClassifierManager:
         llm_intent_classifier.clear_cache()
         logger.info("All classifier caches cleared")
 
-# Global instance for easy import
-classifier_manager = IntentClassifierManager()
+@lru_cache
+def get_classifier_manager() -> IntentClassifierManager:
+    """Lazily build the shared classifier manager on first use.
+
+    Constructing the manager loads the ALBERT model, so this is deliberately
+    NOT done at import time — importing this module has no side effects, which
+    keeps the app importable (and testable) without downloading models. The
+    FastAPI lifespan calls this once at startup to warm it up.
+    """
+    return IntentClassifierManager()
 
 # Convenience function for backward compatibility
 async def classify_intent_and_extract_entities(
-    text: str, 
+    text: str,
     previous_intent: Optional[str] = None
 ) -> Tuple[str, Dict[str, Any], float]:
     """
     Main entry point for intent classification.
     Uses the configured classifier manager.
     """
-    return await classifier_manager.classify_intent_and_extract_entities(text, previous_intent)
+    return await get_classifier_manager().classify_intent_and_extract_entities(text, previous_intent)
 
 # Synchronous wrapper for compatibility
 def classify_intent_sync(
