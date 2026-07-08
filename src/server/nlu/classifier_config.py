@@ -126,9 +126,10 @@ class IntentClassifierManager:
     async def _classify_legacy(self, text: str, previous_intent: Optional[str] = None) -> Tuple[str, Dict[str, Any], float]:
         """Use the legacy keyword-based classifier"""
         try:
-            # The legacy classifier is synchronous
-            intent, entities = legacy_classify(text, previous_intent)
-            # Legacy classifier doesn't return confidence, so we estimate it
+            # The legacy classifier is synchronous and returns
+            # (intent, entities, confidence).
+            intent, entities, _conf = legacy_classify(text, previous_intent)
+            # Normalize confidence to the manager's scale.
             confidence = 0.8 if intent != "other_request" else 0.3
             return intent, entities, confidence
         except Exception as e:

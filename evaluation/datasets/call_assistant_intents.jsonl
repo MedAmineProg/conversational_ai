@@ -1,0 +1,559 @@
+{"text": "Hello", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Hi there", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Good morning", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Hey", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "How are you?", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Good afternoon", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Good evening", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Greetings", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Hi", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Hello there", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Hey there", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "What's up", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "How's it going", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Howdy", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Yo", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Sup", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Hiya", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Morning", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Afternoon", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Evening", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Good day", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Salutations", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "How do you do", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Pleased to meet you", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Hello, is this", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Hi, I'm calling about", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Good morning, this is", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Hello, I'd like to", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Hi there, I need", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Good afternoon, can you", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Bonjour", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Hola", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Guten Tag", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Ciao", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Konnichiwa", "intent": "greeting", "source": "benchmark_seed"}
+{"text": "Is anyone available?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Can I speak to an agent?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Is there someone I can talk to?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I need to speak with someone", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Can you connect me to a person?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Is anyone there?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I want to talk to a human", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Can I get help from someone?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I need to talk to a person", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Transfer me to an agent", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Can I speak to a representative?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I want to talk to someone", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Connect me to a human", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "May I please speak with someone?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Could you connect me to an agent?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Would it be possible to speak to a person?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I'd like to speak with someone", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I need to speak to someone immediately", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Can someone help me right now?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I need immediate assistance", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Is there anyone who can help me?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Can I talk to a manager?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I need to speak to a supervisor", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Is there a human I can talk to?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Can you get me a real person?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I don't want to talk to a machine", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I need a real person", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "This automated system isn't helping", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Can I please talk to someone?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I'd like to speak with a representative", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "May I be connected to an agent?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "Could you transfer me to customer service?", "intent": "agent_availability", "source": "benchmark_seed"}
+{"text": "I want to book an appointment", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Schedule a meeting", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can I make an appointment?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need to schedule something", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Book me a slot", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Set up an appointment", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I'd like to schedule a consultation", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Reserve a time slot", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can I book a meeting?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need to make an appointment", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Schedule me for tomorrow", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Book an appointment", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I'd like to set up a meeting", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can we schedule something?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need to see someone", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can I schedule for next week?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need an appointment today", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "What's your earliest availability?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can I book for this afternoon?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need to schedule for Monday", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "What times are available?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need a consultation", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can I book a service appointment?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I'd like to schedule a checkup", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can I make a reservation?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need to book a session", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can I schedule a visit?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need an emergency appointment", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can I get in today?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Do you have any cancellations?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need to be seen urgently", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need to reschedule my appointment", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can I change my booking?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need to move my appointment", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can we reschedule?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can I book for multiple people?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "I need to schedule for my family", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can I make a group appointment?", "intent": "appointment_booking", "source": "benchmark_seed"}
+{"text": "Can you give them a message?", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Leave a message", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "I want to leave a message", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Can you tell them something?", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Pass along a message", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "I have a message", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Please relay this message", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Can you take a message?", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Can I leave a message?", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Please take a message", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "I want to leave a voicemail", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Can you pass along a message?", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Tell them I called", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Please let them know I called", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Tell them I'll call back", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Let them know I stopped by", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Please tell them it's urgent", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Can you tell them I need to reschedule?", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Let them know I'm running late", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Tell them I'll be there tomorrow", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "I need to leave a detailed message", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Can you take down some information?", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "I have important information to pass along", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Please write this down", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Can they call me back?", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Please have them return my call", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Tell them to call me when they get in", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "I need a callback", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Here's my number for them to call", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "My contact information is", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "They can reach me at", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Please give them my details", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Would you mind taking a message?", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "Could you please pass along a message?", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "If you don't mind, I'd like to leave a message", "intent": "message_taking", "source": "benchmark_seed"}
+{"text": "What are your hours?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "When are you open?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Are you open today?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What time do you close?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "When do you open?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Are you open on weekends?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What's your address?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Where are you located?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "How do I get there?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What's your phone number?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "How can I contact you?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What's your email?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "How much does it cost?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What are your prices?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What's the fee?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "How much do you charge?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What's the cost for?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Do you have a price list?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What are your rates?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What services do you offer?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Can you tell me about your products?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What do you specialize in?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What can you help me with?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Do you offer?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Can you provide?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What's available?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Can you tell me about your company?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Do you have a website?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "I have a question", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "I need some information", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Can you help me understand?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "I'm looking for information about", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Could you explain?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "I'd like to know more about", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Do you accept insurance?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What payment methods do you take?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Do you offer discounts?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What's your cancellation policy?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Are there any requirements?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What do I need to bring?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "How do you compare to?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What makes you different?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "Why should I choose you?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "What are your advantages?", "intent": "information_request", "source": "benchmark_seed"}
+{"text": "I have a complaint", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'm not satisfied", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "This is unacceptable", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I want to file a complaint", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'm unhappy with the service", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "This is terrible", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'm disappointed", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "Something went wrong", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'm very disappointed", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "This service is terrible", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'm not happy", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I have a problem", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "Your staff was rude", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I was overcharged", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "The service was poor", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I didn't get what I paid for", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "This is not what I expected", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I was treated badly", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "The quality is terrible", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "This is defective", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'm furious", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'm extremely upset", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "This is ridiculous", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I can't believe this", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "This is outrageous", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'm fed up", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'm disgusted", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "This is a joke", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'm livid", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'd like to file a formal complaint", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I want to speak to a manager", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I need to report a problem", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "This needs to be escalated", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I want to make an official complaint", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I need to document this issue", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I want my money back", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I demand a refund", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "This needs to be fixed", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I want compensation", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "You need to make this right", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I expect a resolution", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "Something needs to be done", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'll take my business elsewhere", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'll never come back", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'm going to leave a bad review", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "I'll report this", "intent": "complaint", "source": "benchmark_seed"}
+{"text": "Transfer me to sales", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Can you connect me to support?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "I need to speak to a manager", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Put me through to billing", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Connect me to technical support", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "I want to talk to customer service", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Transfer me to the right department", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Can you route me to someone else?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Transfer me to billing", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Can you connect me to sales?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "I need to speak to technical support", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Put me through to customer service", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Connect me to the manager", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Transfer me to another department", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "I need to talk to someone in accounting", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Can you transfer this call?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Can I speak to John?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Is Sarah available?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "I need to talk to my account manager", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Can you connect me to Dr. Smith?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "I need to speak with my representative", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Could you please transfer me to?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Would it be possible to connect me to?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "May I be transferred to?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "I'd like to speak with someone in", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "I need to be transferred immediately", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "This is urgent, transfer me to", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Can you quickly connect me to?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "I need immediate transfer to", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Connect me to human resources", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Transfer me to the IT department", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "I need to speak to legal", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Put me through to marketing", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Connect me to the finance department", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Transfer me to operations", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Can you transfer me to your partner company?", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "I need to speak to your vendor", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Connect me to your headquarters", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Transfer me to the main office", "intent": "transfer_request", "source": "benchmark_seed"}
+{"text": "Thank you, goodbye", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Have a nice day", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Bye", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "See you later", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Thanks for your help", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "That's all, thank you", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "I'm done", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Talk to you later", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Goodbye", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Thanks, bye", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Have a good day", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Farewell", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Take care", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Catch you later", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Later", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Peace", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "See ya", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Bye bye", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Cya", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Adios", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Until next time", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "So long", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Cheerio", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Toodles", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Thank you for your time", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "I appreciate your help", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Have a wonderful day", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Thank you and goodbye", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Thanks for everything", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Thank you so much, bye", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "I appreciate it, goodbye", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Thanks for your help, bye", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "I'll hang up now", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "That's all I needed, thanks", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Perfect, thank you, goodbye", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "Alright, I'll let you go", "intent": "goodbye", "source": "benchmark_seed"}
+{"text": "This is an emergency", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "I need help immediately", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Urgent assistance needed", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "This is critical", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Emergency situation", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "I need immediate help", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "This can't wait", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Priority issue", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "I need help right now", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "This is urgent", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Critical issue", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Emergency call", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Someone is hurt", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Medical emergency", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Call 911", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Someone collapsed", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Heart attack", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Stroke", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Accident", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Fire", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Gas leak", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Break-in", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Robbery", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Assault", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Someone is in danger", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Safety emergency", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Security issue", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "System is completely down", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Major outage", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Critical system failure", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Data breach", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Security breach", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Server crash", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "This needs immediate attention", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Can't wait until tomorrow", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Time-critical issue", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Deadline emergency", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Urgent deadline", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "This is critical", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Priority one issue", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Highest priority", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Escalate immediately", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "Code red", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "All hands on deck", "intent": "emergency", "source": "benchmark_seed"}
+{"text": "I'm having technical issues", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "Something isn't working", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I need tech support", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "There's a problem with the system", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I can't access my account", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The website is down", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I'm getting an error", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "Help with technical problem", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "There's a problem with my account", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I can't log in", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The system is down", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I need help with setup", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "This feature isn't working", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I'm having computer problems", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "My password isn't working", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I can't access my account", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The website won't load", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I'm getting an error message", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The app keeps crashing", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I can't connect to the internet", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "My email isn't working", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The software won't install", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "My phone isn't working", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "My computer is frozen", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The printer won't print", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "My tablet won't turn on", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The screen is black", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I can't hear anything", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The program keeps closing", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I can't save my work", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The application is slow", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I'm missing files", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The update failed", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I can't open this file", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I can't connect to WiFi", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The internet is slow", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I keep getting disconnected", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "The connection times out", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I need help setting up", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "How do I configure this?", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I can't get this to work", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "I need installation help", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "Can you walk me through the setup?", "intent": "technical_support", "source": "benchmark_seed"}
+{"text": "Thank you so much", "intent": "thank_you", "source": "hand_authored"}
+{"text": "Thanks for your help", "intent": "thank_you", "source": "hand_authored"}
+{"text": "I really appreciate it", "intent": "thank_you", "source": "hand_authored"}
+{"text": "That's great, thanks", "intent": "thank_you", "source": "hand_authored"}
+{"text": "Much appreciated", "intent": "thank_you", "source": "hand_authored"}
+{"text": "You've been very helpful, thank you", "intent": "thank_you", "source": "hand_authored"}
+{"text": "Cheers, thanks a lot", "intent": "thank_you", "source": "hand_authored"}
+{"text": "Thank you kindly", "intent": "thank_you", "source": "hand_authored"}
+{"text": "Ta, that's perfect", "intent": "thank_you", "source": "hand_authored"}
+{"text": "Appreciate you sorting that out", "intent": "thank_you", "source": "hand_authored"}
+{"text": "Thanks a million", "intent": "thank_you", "source": "hand_authored"}
+{"text": "That helps, thank you", "intent": "thank_you", "source": "hand_authored"}
+{"text": "What time do you open?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "Are you open on Sundays?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "What are your opening hours?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "Until what time are you open today?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "When do you close?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "Are you open right now?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "What time does the office open tomorrow?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "Do you work on public holidays?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "What are your business hours?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "Is the store open this late?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "How late are you open on Fridays?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "When can I come in?", "intent": "ask_hours", "source": "hand_authored"}
+{"text": "Put me through to a real person", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "I'd rather just talk to a human", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "Can you hand me over to one of your staff?", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "I don't want a machine, get me someone", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "Is there a live person I can speak with?", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "Let me speak to whoever's in charge", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "I need to actually talk to somebody", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "Get me a human being please", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "Can a real agent take this call?", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "I'd like to be connected to a member of staff", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "Stop, I just want a person", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "Can I talk to one of your people?", "intent": "speak_to_agent", "source": "hand_authored"}
+{"text": "Could you take down a note for Sarah?", "intent": "leave_message", "source": "hand_authored"}
+{"text": "I'd like to leave word for the manager", "intent": "leave_message", "source": "hand_authored"}
+{"text": "Please pass on that I called", "intent": "leave_message", "source": "hand_authored"}
+{"text": "Can you jot something down for the doctor?", "intent": "leave_message", "source": "hand_authored"}
+{"text": "Tell him I'll call back later", "intent": "leave_message", "source": "hand_authored"}
+{"text": "I want to leave a note for the accounts team", "intent": "leave_message", "source": "hand_authored"}
+{"text": "Would you let her know I stopped by?", "intent": "leave_message", "source": "hand_authored"}
+{"text": "Can I dictate a quick message?", "intent": "leave_message", "source": "hand_authored"}
+{"text": "Please relay this to whoever's handling my order", "intent": "leave_message", "source": "hand_authored"}
+{"text": "Take a message for me, would you?", "intent": "leave_message", "source": "hand_authored"}
+{"text": "Let the team know I need a callback", "intent": "leave_message", "source": "hand_authored"}
+{"text": "Can you record a message for James?", "intent": "leave_message", "source": "hand_authored"}
+{"text": "Yes, that works for me", "intent": "confirm", "source": "hand_authored"}
+{"text": "Sure, go ahead", "intent": "confirm", "source": "hand_authored"}
+{"text": "That's correct", "intent": "confirm", "source": "hand_authored"}
+{"text": "Yeah, sounds good", "intent": "confirm", "source": "hand_authored"}
+{"text": "Absolutely, let's do it", "intent": "confirm", "source": "hand_authored"}
+{"text": "Yep, that's right", "intent": "confirm", "source": "hand_authored"}
+{"text": "Okay, confirmed", "intent": "confirm", "source": "hand_authored"}
+{"text": "That's fine by me", "intent": "confirm", "source": "hand_authored"}
+{"text": "Correct, please proceed", "intent": "confirm", "source": "hand_authored"}
+{"text": "Yes please", "intent": "confirm", "source": "hand_authored"}
+{"text": "Sounds perfect, book it", "intent": "confirm", "source": "hand_authored"}
+{"text": "Right, exactly", "intent": "confirm", "source": "hand_authored"}
+{"text": "No, that's not what I meant", "intent": "deny", "source": "hand_authored"}
+{"text": "Actually, cancel that", "intent": "deny", "source": "hand_authored"}
+{"text": "No thanks", "intent": "deny", "source": "hand_authored"}
+{"text": "That's incorrect", "intent": "deny", "source": "hand_authored"}
+{"text": "No, don't do that", "intent": "deny", "source": "hand_authored"}
+{"text": "Nope, wrong one", "intent": "deny", "source": "hand_authored"}
+{"text": "I'd rather not", "intent": "deny", "source": "hand_authored"}
+{"text": "No, none of those", "intent": "deny", "source": "hand_authored"}
+{"text": "That's not right", "intent": "deny", "source": "hand_authored"}
+{"text": "Please don't", "intent": "deny", "source": "hand_authored"}
+{"text": "No, forget it", "intent": "deny", "source": "hand_authored"}
+{"text": "Not that one", "intent": "deny", "source": "hand_authored"}
+{"text": "I have a quick question", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "Can you help me with something?", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "I was wondering about a few things", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "I'm calling to find some things out", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "Just need a bit of information", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "Could you tell me more about what you do?", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "I have a general query", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "Wanted to ask you something", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "Can I ask you a couple of questions?", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "I'm trying to understand how this works", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "Need some help understanding my options", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "General question for you", "intent": "general_inquiry", "source": "hand_authored"}
+{"text": "What products do you sell?", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "Can you tell me about your services?", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "Do you offer maintenance plans?", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "What kind of packages do you have?", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "I'm interested in what you provide", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "Tell me about your subscription options", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "Do you have anything for small businesses?", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "What features are included?", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "Can you describe your product range?", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "I'd like details on your offerings", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "What's in the premium plan?", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "Do you sell replacement parts?", "intent": "product_inquiry", "source": "hand_authored"}
+{"text": "How much does it cost?", "intent": "pricing", "source": "hand_authored"}
+{"text": "What are your rates?", "intent": "pricing", "source": "hand_authored"}
+{"text": "Can you give me a quote?", "intent": "pricing", "source": "hand_authored"}
+{"text": "What's the price for the basic package?", "intent": "pricing", "source": "hand_authored"}
+{"text": "How much would that run me?", "intent": "pricing", "source": "hand_authored"}
+{"text": "Is there a monthly fee?", "intent": "pricing", "source": "hand_authored"}
+{"text": "What do you charge for a consultation?", "intent": "pricing", "source": "hand_authored"}
+{"text": "Are there any additional costs?", "intent": "pricing", "source": "hand_authored"}
+{"text": "How much is delivery?", "intent": "pricing", "source": "hand_authored"}
+{"text": "What's your hourly rate?", "intent": "pricing", "source": "hand_authored"}
+{"text": "Ballpark, what am I looking at price-wise?", "intent": "pricing", "source": "hand_authored"}
+{"text": "Do you have a price list?", "intent": "pricing", "source": "hand_authored"}
+{"text": "Where are you located?", "intent": "location", "source": "hand_authored"}
+{"text": "What's your address?", "intent": "location", "source": "hand_authored"}
+{"text": "How do I get to your office?", "intent": "location", "source": "hand_authored"}
+{"text": "Which part of town are you in?", "intent": "location", "source": "hand_authored"}
+{"text": "Do you have parking nearby?", "intent": "location", "source": "hand_authored"}
+{"text": "Can you give me directions?", "intent": "location", "source": "hand_authored"}
+{"text": "Where's your nearest branch?", "intent": "location", "source": "hand_authored"}
+{"text": "What's the postcode?", "intent": "location", "source": "hand_authored"}
+{"text": "Are you near the train station?", "intent": "location", "source": "hand_authored"}
+{"text": "Which floor are you on?", "intent": "location", "source": "hand_authored"}
+{"text": "Where should I come for my appointment?", "intent": "location", "source": "hand_authored"}
+{"text": "Is there more than one location?", "intent": "location", "source": "hand_authored"}
+{"text": "I need to reschedule my visit", "intent": "appointment", "source": "hand_authored"}
+{"text": "Can I change my booking to next week?", "intent": "appointment", "source": "hand_authored"}
+{"text": "I'd like to move my appointment", "intent": "appointment", "source": "hand_authored"}
+{"text": "Is my slot still confirmed for Tuesday?", "intent": "appointment", "source": "hand_authored"}
+{"text": "Can I push my appointment back?", "intent": "appointment", "source": "hand_authored"}
+{"text": "I want to cancel my appointment", "intent": "appointment", "source": "hand_authored"}
+{"text": "Do you have anything available Thursday morning?", "intent": "appointment", "source": "hand_authored"}
+{"text": "Can we set up a time to meet?", "intent": "appointment", "source": "hand_authored"}
+{"text": "I need to come in sometime this week", "intent": "appointment", "source": "hand_authored"}
+{"text": "When's my next appointment?", "intent": "appointment", "source": "hand_authored"}
+{"text": "Can I get an earlier slot?", "intent": "appointment", "source": "hand_authored"}
+{"text": "I'd like to arrange a consultation", "intent": "appointment", "source": "hand_authored"}
+{"text": "Um, I'm not really sure", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "It's kind of about the thing from before", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "Hello? Can you hear me?", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "Sorry, what was that?", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "I don't know how to explain it", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "The, you know, that thing", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "Wait, hang on a second", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "This is about my, hmm", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "Can you repeat the question?", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "I'm a bit confused about what to ask", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "Uh, never mind actually", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "It's complicated", "intent": "unclear_request", "source": "hand_authored"}
+{"text": "Do you validate parking?", "intent": "other_request", "source": "hand_authored"}
+{"text": "Is there a suggestion box?", "intent": "other_request", "source": "hand_authored"}
+{"text": "Can I speak at your next community meeting?", "intent": "other_request", "source": "hand_authored"}
+{"text": "I want to update my mailing preferences", "intent": "other_request", "source": "hand_authored"}
+{"text": "Could you sponsor our charity event?", "intent": "other_request", "source": "hand_authored"}
+{"text": "I need a copy of my records", "intent": "other_request", "source": "hand_authored"}
+{"text": "Can you hold a package for me?", "intent": "other_request", "source": "hand_authored"}
+{"text": "I'd like to volunteer with you", "intent": "other_request", "source": "hand_authored"}
+{"text": "Do you offer gift cards?", "intent": "other_request", "source": "hand_authored"}
+{"text": "Can I leave feedback about your website?", "intent": "other_request", "source": "hand_authored"}
+{"text": "I want to unsubscribe from your newsletter", "intent": "other_request", "source": "hand_authored"}
+{"text": "Is there a way to donate?", "intent": "other_request", "source": "hand_authored"}
+{"text": "Hello, I need help", "intent": "greeting", "source": "edge_case", "category": "ambiguous"}
+{"text": "Hi, can someone help me book something?", "intent": "appointment_booking", "source": "edge_case", "category": "ambiguous"}
+{"text": "Help", "intent": "agent_availability", "source": "edge_case", "category": "short"}
+{"text": "Book", "intent": "appointment_booking", "source": "edge_case", "category": "short"}
+{"text": "Good morning, I hope you're having a great day. I was wondering if it would be possible for me to schedule an appointment sometime next week, preferably in the afternoon if that works with your schedule.", "intent": "appointment_booking", "source": "edge_case", "category": "complex"}
+{"text": "Helo, can i speek to somone?", "intent": "agent_availability", "source": "edge_case", "category": "typos"}
+{"text": "I wnat to book an apointment", "intent": "appointment_booking", "source": "edge_case", "category": "typos"}
+{"text": "Yo, anyone there?", "intent": "agent_availability", "source": "edge_case", "category": "informal"}
+{"text": "Sup, need to set something up", "intent": "appointment_booking", "source": "edge_case", "category": "informal"}
+{"text": "This is ridiculous, I need to speak to someone now!", "intent": "complaint", "source": "edge_case", "category": "negative"}
+{"text": "Hi there, I have a complaint and I also need to book an appointment", "intent": "complaint", "source": "edge_case", "category": "multi_intent"}

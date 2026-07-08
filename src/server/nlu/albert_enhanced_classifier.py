@@ -1,15 +1,18 @@
-import time
 import json
+import logging
+import time
 from datetime import datetime
 from typing import Dict, List, Any, Optional
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 try:
     from transformers import AutoTokenizer, AutoModelForSequenceClassification
     import torch
     TRANSFORMERS_AVAILABLE = True
 except ImportError:
-    print("⚠️ Transformers not available. Install with: pip install transformers torch")
+    logger.warning("Transformers not available. Install with: pip install transformers torch")
     TRANSFORMERS_AVAILABLE = False
 
 from .rule_based_classifier import ImprovedRuleBasedClassifier
@@ -66,22 +69,21 @@ class HighAccuracyAlbertClassifier:
     def load_model(self):
         """Load the high-accuracy ALBERT model and tokenizer"""
         try:
-            print(f"🔄 Loading high-accuracy model {self.model_name}...")
+            logger.info(f"Loading high-accuracy model {self.model_name}...")
             self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
             self.model = AutoModelForSequenceClassification.from_pretrained(self.model_name)
             self.model.eval()  # Set to evaluation mode
-            
+
             # Get label information
             if hasattr(self.model.config, 'id2label'):
                 self.id2label = self.model.config.id2label
-                print(f"📋 Model has {len(self.id2label)} labels")
-                print(f"🎯 Sample labels: {list(self.id2label.values())[:10]}")
+                logger.info(f"Model has {len(self.id2label)} labels")
             else:
-                print("⚠️ No label mapping found in model config")
-                
-            print(f"✅ High-accuracy ALBERT model loaded successfully")
+                logger.warning("No label mapping found in model config")
+
+            logger.info("High-accuracy ALBERT model loaded successfully")
         except Exception as e:
-            print(f"❌ Error loading model: {e}")
+            logger.error(f"Error loading ALBERT model: {e}")
             raise
     
     def map_bitext_intent(self, bitext_intent: str) -> str:
@@ -175,9 +177,9 @@ class AlbertEnhancedClassifier:
         if TRANSFORMERS_AVAILABLE:
             try:
                 self.albert_model = HighAccuracyAlbertClassifier()
-                print("✅ High-accuracy ALBERT model initialized")
+                logger.info("High-accuracy ALBERT model initialized")
             except Exception as e:
-                print(f"⚠️ Could not initialize ALBERT model: {e}")
+                logger.warning(f"Could not initialize ALBERT model: {e}")
         
         self.rule_confidence_threshold = rule_confidence_threshold
         self.albert_confidence_threshold = albert_confidence_threshold

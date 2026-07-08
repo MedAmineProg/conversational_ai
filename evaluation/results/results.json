@@ -1,0 +1,756 @@
+{
+  "config": {
+    "tiers": [
+      "rule",
+      "albert",
+      "legacy"
+    ],
+    "per_intent": null,
+    "hybrid_threshold": 0.75,
+    "clinc": true
+  },
+  "indomain": {
+    "n_examples": 559,
+    "n_intents": 23,
+    "tiers": {
+      "rule": {
+        "n": 559,
+        "strict_accuracy": 0.4222,
+        "equiv_accuracy": 0.5224,
+        "macro_f1": 0.3094,
+        "per_intent": {
+          "agent_availability": {
+            "precision": 0.845,
+            "recall": 0.826,
+            "f1": 0.835,
+            "support": 86
+          },
+          "appointment": {
+            "precision": 0.843,
+            "recall": 0.782,
+            "f1": 0.811,
+            "support": 55
+          },
+          "ask_hours": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "complaint": {
+            "precision": 0.696,
+            "recall": 0.333,
+            "f1": 0.451,
+            "support": 48
+          },
+          "confirm": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "deny": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "emergency": {
+            "precision": 0.75,
+            "recall": 0.477,
+            "f1": 0.583,
+            "support": 44
+          },
+          "general_inquiry": {
+            "precision": 0.243,
+            "recall": 0.926,
+            "f1": 0.385,
+            "support": 68
+          },
+          "goodbye": {
+            "precision": 0.944,
+            "recall": 0.472,
+            "f1": 0.63,
+            "support": 36
+          },
+          "greeting": {
+            "precision": 0.414,
+            "recall": 0.667,
+            "f1": 0.511,
+            "support": 36
+          },
+          "leave_message": {
+            "precision": 1.0,
+            "recall": 0.638,
+            "f1": 0.779,
+            "support": 47
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "other_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "pricing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "technical_support": {
+            "precision": 0.875,
+            "recall": 0.163,
+            "f1": 0.275,
+            "support": 43
+          },
+          "thank_you": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "unclear_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          }
+        },
+        "top_confusions": [
+          {
+            "gold": "technical_support",
+            "predicted": "general_inquiry",
+            "count": 23
+          },
+          {
+            "gold": "complaint",
+            "predicted": "general_inquiry",
+            "count": 19
+          },
+          {
+            "gold": "goodbye",
+            "predicted": "general_inquiry",
+            "count": 17
+          },
+          {
+            "gold": "emergency",
+            "predicted": "general_inquiry",
+            "count": 17
+          },
+          {
+            "gold": "greeting",
+            "predicted": "general_inquiry",
+            "count": 12
+          },
+          {
+            "gold": "thank_you",
+            "predicted": "general_inquiry",
+            "count": 12
+          },
+          {
+            "gold": "ask_hours",
+            "predicted": "general_inquiry",
+            "count": 12
+          },
+          {
+            "gold": "confirm",
+            "predicted": "general_inquiry",
+            "count": 11
+          },
+          {
+            "gold": "deny",
+            "predicted": "general_inquiry",
+            "count": 11
+          },
+          {
+            "gold": "pricing",
+            "predicted": "general_inquiry",
+            "count": 11
+          }
+        ],
+        "latency_ms_mean": 0.03,
+        "latency_ms_p95": 0.05,
+        "confidence_mean": 0.746
+      },
+      "albert": {
+        "n": 559,
+        "strict_accuracy": 0.415,
+        "equiv_accuracy": 0.5152,
+        "macro_f1": 0.3055,
+        "per_intent": {
+          "agent_availability": {
+            "precision": 0.67,
+            "recall": 0.895,
+            "f1": 0.766,
+            "support": 86
+          },
+          "appointment": {
+            "precision": 0.82,
+            "recall": 0.745,
+            "f1": 0.781,
+            "support": 55
+          },
+          "ask_hours": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "complaint": {
+            "precision": 0.762,
+            "recall": 0.333,
+            "f1": 0.464,
+            "support": 48
+          },
+          "confirm": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "deny": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "emergency": {
+            "precision": 0.792,
+            "recall": 0.432,
+            "f1": 0.559,
+            "support": 44
+          },
+          "general_inquiry": {
+            "precision": 0.256,
+            "recall": 0.882,
+            "f1": 0.397,
+            "support": 68
+          },
+          "goodbye": {
+            "precision": 0.944,
+            "recall": 0.472,
+            "f1": 0.63,
+            "support": 36
+          },
+          "greeting": {
+            "precision": 0.404,
+            "recall": 0.639,
+            "f1": 0.495,
+            "support": 36
+          },
+          "leave_message": {
+            "precision": 1.0,
+            "recall": 0.596,
+            "f1": 0.747,
+            "support": 47
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "other_request": {
+            "precision": 0.167,
+            "recall": 0.083,
+            "f1": 0.111,
+            "support": 12
+          },
+          "pricing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "technical_support": {
+            "precision": 1.0,
+            "recall": 0.14,
+            "f1": 0.245,
+            "support": 43
+          },
+          "thank_you": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "unclear_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          }
+        },
+        "top_confusions": [
+          {
+            "gold": "technical_support",
+            "predicted": "general_inquiry",
+            "count": 24
+          },
+          {
+            "gold": "emergency",
+            "predicted": "general_inquiry",
+            "count": 20
+          },
+          {
+            "gold": "complaint",
+            "predicted": "general_inquiry",
+            "count": 15
+          },
+          {
+            "gold": "goodbye",
+            "predicted": "general_inquiry",
+            "count": 13
+          },
+          {
+            "gold": "ask_hours",
+            "predicted": "general_inquiry",
+            "count": 12
+          },
+          {
+            "gold": "thank_you",
+            "predicted": "general_inquiry",
+            "count": 11
+          },
+          {
+            "gold": "confirm",
+            "predicted": "general_inquiry",
+            "count": 11
+          },
+          {
+            "gold": "leave_message",
+            "predicted": "general_inquiry",
+            "count": 10
+          },
+          {
+            "gold": "complaint",
+            "predicted": "greeting",
+            "count": 10
+          },
+          {
+            "gold": "pricing",
+            "predicted": "general_inquiry",
+            "count": 10
+          }
+        ],
+        "latency_ms_mean": 45.0,
+        "latency_ms_p95": 79.59,
+        "confidence_mean": 0.837
+      },
+      "legacy": {
+        "n": 559,
+        "strict_accuracy": 0.1109,
+        "equiv_accuracy": 0.1914,
+        "macro_f1": 0.1857,
+        "per_intent": {
+          "agent_availability": {
+            "precision": 0.962,
+            "recall": 0.291,
+            "f1": 0.446,
+            "support": 86
+          },
+          "appointment": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 55
+          },
+          "ask_hours": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.333,
+            "support": 12
+          },
+          "complaint": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 48
+          },
+          "confirm": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "deny": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "emergency": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 44
+          },
+          "general_inquiry": {
+            "precision": 1.0,
+            "recall": 0.118,
+            "f1": 0.211,
+            "support": 68
+          },
+          "goodbye": {
+            "precision": 1.0,
+            "recall": 0.389,
+            "f1": 0.56,
+            "support": 36
+          },
+          "greeting": {
+            "precision": 0.224,
+            "recall": 0.528,
+            "f1": 0.314,
+            "support": 36
+          },
+          "leave_message": {
+            "precision": 0.947,
+            "recall": 0.383,
+            "f1": 0.545,
+            "support": 47
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "other_request": {
+            "precision": 0.028,
+            "recall": 0.917,
+            "f1": 0.055,
+            "support": 12
+          },
+          "pricing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "technical_support": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 43
+          },
+          "thank_you": {
+            "precision": 0.643,
+            "recall": 0.75,
+            "f1": 0.692,
+            "support": 12
+          },
+          "unclear_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          }
+        },
+        "top_confusions": [
+          {
+            "gold": "agent_availability",
+            "predicted": "other_request",
+            "count": 55
+          },
+          {
+            "gold": "general_inquiry",
+            "predicted": "other_request",
+            "count": 51
+          },
+          {
+            "gold": "appointment",
+            "predicted": "other_request",
+            "count": 47
+          },
+          {
+            "gold": "emergency",
+            "predicted": "other_request",
+            "count": 37
+          },
+          {
+            "gold": "technical_support",
+            "predicted": "other_request",
+            "count": 36
+          },
+          {
+            "gold": "complaint",
+            "predicted": "other_request",
+            "count": 30
+          },
+          {
+            "gold": "leave_message",
+            "predicted": "other_request",
+            "count": 22
+          },
+          {
+            "gold": "greeting",
+            "predicted": "other_request",
+            "count": 17
+          },
+          {
+            "gold": "complaint",
+            "predicted": "greeting",
+            "count": 17
+          },
+          {
+            "gold": "goodbye",
+            "predicted": "other_request",
+            "count": 17
+          }
+        ],
+        "latency_ms_mean": 0.06,
+        "latency_ms_p95": 0.06,
+        "confidence_mean": 0.454
+      }
+    },
+    "best_tier": "rule"
+  },
+  "methodology": [
+    "In-domain gold set is hand-authored (392 utterances lifted from the project's benchmark_intents seed + ~156 newly hand-written for the remaining canonical intents + 11 edge cases). It is indicative, not an independent gold standard.",
+    "Equivalence-aware accuracy collapses synonymous intents to a group representative (server.intents.EQUIVALENCE_GROUPS) so tiers using different spellings compare fairly.",
+    "The `hybrid` row is derived offline from the albert+llm per-example outputs using the exact _classify_hybrid cascade logic, so the threshold sweep is self-consistent.",
+    "Reproducible: `python -m evaluation` regenerates results/ from committed data."
+  ],
+  "clinc": {
+    "coverage": {
+      "clinc_intents_mapped": 16,
+      "canonical_intents_covered": [
+        "appointment",
+        "appointment_booking",
+        "confirm",
+        "deny",
+        "goodbye",
+        "greeting",
+        "information_request",
+        "location",
+        "thank_you"
+      ],
+      "inscope_examples": 480,
+      "per_intent": {
+        "information_request": 60,
+        "appointment_booking": 30,
+        "appointment": 120,
+        "location": 120,
+        "confirm": 30,
+        "deny": 30,
+        "thank_you": 30,
+        "goodbye": 30,
+        "greeting": 30
+      },
+      "oos_examples": 1000
+    },
+    "inscope": {
+      "rule": {
+        "n": 200,
+        "strict_accuracy": 0.18,
+        "equiv_accuracy": 0.33,
+        "macro_f1": 0.1788,
+        "per_intent": {
+          "appointment": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "support": 60
+          },
+          "confirm": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 30
+          },
+          "deny": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 30
+          },
+          "general_inquiry": {
+            "precision": 0.192,
+            "recall": 1.0,
+            "f1": 0.323,
+            "support": 30
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 30
+          },
+          "thank_you": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 20
+          }
+        },
+        "top_confusions": [
+          {
+            "gold": "location",
+            "predicted": "general_inquiry",
+            "count": 30
+          },
+          {
+            "gold": "confirm",
+            "predicted": "general_inquiry",
+            "count": 29
+          },
+          {
+            "gold": "appointment",
+            "predicted": "general_inquiry",
+            "count": 24
+          },
+          {
+            "gold": "deny",
+            "predicted": "general_inquiry",
+            "count": 24
+          },
+          {
+            "gold": "thank_you",
+            "predicted": "general_inquiry",
+            "count": 19
+          },
+          {
+            "gold": "deny",
+            "predicted": "complaint",
+            "count": 5
+          },
+          {
+            "gold": "confirm",
+            "predicted": "greeting",
+            "count": 1
+          },
+          {
+            "gold": "deny",
+            "predicted": "emergency",
+            "count": 1
+          },
+          {
+            "gold": "thank_you",
+            "predicted": "greeting",
+            "count": 1
+          }
+        ],
+        "latency_ms_mean": 0.48,
+        "latency_ms_p95": 0.84,
+        "confidence_mean": 0.644
+      },
+      "albert": {
+        "n": 200,
+        "strict_accuracy": 0.185,
+        "equiv_accuracy": 0.335,
+        "macro_f1": 0.1845,
+        "per_intent": {
+          "appointment": {
+            "precision": 1.0,
+            "recall": 0.633,
+            "f1": 0.776,
+            "support": 60
+          },
+          "confirm": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 30
+          },
+          "deny": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 30
+          },
+          "general_inquiry": {
+            "precision": 0.2,
+            "recall": 0.967,
+            "f1": 0.331,
+            "support": 30
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 30
+          },
+          "thank_you": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 20
+          }
+        },
+        "top_confusions": [
+          {
+            "gold": "location",
+            "predicted": "general_inquiry",
+            "count": 28
+          },
+          {
+            "gold": "confirm",
+            "predicted": "general_inquiry",
+            "count": 27
+          },
+          {
+            "gold": "appointment",
+            "predicted": "general_inquiry",
+            "count": 22
+          },
+          {
+            "gold": "deny",
+            "predicted": "general_inquiry",
+            "count": 21
+          },
+          {
+            "gold": "thank_you",
+            "predicted": "general_inquiry",
+            "count": 18
+          },
+          {
+            "gold": "deny",
+            "predicted": "complaint",
+            "count": 7
+          },
+          {
+            "gold": "location",
+            "predicted": "agent_availability",
+            "count": 2
+          },
+          {
+            "gold": "general_inquiry",
+            "predicted": "complaint",
+            "count": 1
+          },
+          {
+            "gold": "confirm",
+            "predicted": "other_request",
+            "count": 1
+          },
+          {
+            "gold": "confirm",
+            "predicted": "greeting",
+            "count": 1
+          }
+        ],
+        "latency_ms_mean": 144.16,
+        "latency_ms_p95": 385.08,
+        "confidence_mean": 0.761
+      }
+    },
+    "oos": {
+      "rule": {
+        "n": 200,
+        "oos_handled_rate": 0.3,
+        "conf_cutoff": 0.5
+      },
+      "albert": {
+        "n": 200,
+        "oos_handled_rate": 0.115,
+        "conf_cutoff": 0.5
+      }
+    }
+  }
+}

@@ -124,3 +124,7 @@ Thumbs.db
 # Local backup archive (do not commit)
 Call Assistant.7z
 *.7z
+
+# Evaluation harness: downloaded external datasets (regenerated on run)
+evaluation/datasets/cache/
+!evaluation/results/*.json
