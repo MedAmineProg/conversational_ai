@@ -60,7 +60,7 @@ class LLMConfig:
             config['groq'] = LLMProviderConfig(
                 api_key=os.getenv('GROQ_API_KEY'),
                 base_url="https://api.groq.com/openai/v1",
-                model=os.getenv('GROQ_MODEL', 'llama-3.1-70b-versatile'),
+                model=os.getenv('GROQ_MODEL', 'llama-3.3-70b-versatile'),
                 max_tokens=int(os.getenv('GROQ_MAX_TOKENS', '1000')),
                 temperature=float(os.getenv('GROQ_TEMPERATURE', '0.7')),
                 rate_limit_per_minute=int(os.getenv('GROQ_RATE_LIMIT', '30')),

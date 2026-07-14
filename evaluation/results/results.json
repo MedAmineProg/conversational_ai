@@ -339,8 +339,8 @@
             "count": 10
           }
         ],
-        "latency_ms_mean": 45.0,
-        "latency_ms_p95": 79.59,
+        "latency_ms_mean": 32.33,
+        "latency_ms_p95": 97.89,
         "confidence_mean": 0.837
       },
       "legacy": {
@@ -504,7 +504,7 @@
             "count": 17
           }
         ],
-        "latency_ms_mean": 0.06,
+        "latency_ms_mean": 0.05,
         "latency_ms_p95": 0.06,
         "confidence_mean": 0.454
       }
@@ -636,8 +636,8 @@
             "count": 1
           }
         ],
-        "latency_ms_mean": 0.48,
-        "latency_ms_p95": 0.84,
+        "latency_ms_mean": 0.04,
+        "latency_ms_p95": 0.08,
         "confidence_mean": 0.644
       },
       "albert": {
@@ -735,8 +735,8 @@
             "count": 1
           }
         ],
-        "latency_ms_mean": 144.16,
-        "latency_ms_p95": 385.08,
+        "latency_ms_mean": 41.52,
+        "latency_ms_p95": 100.71,
         "confidence_mean": 0.761
       }
     },

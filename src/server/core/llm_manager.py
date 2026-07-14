@@ -81,13 +81,15 @@ class GroqProvider(BaseProvider):
             name="groq",
             api_key=api_key,
             base_url="https://api.groq.com/openai/v1",
-            models=["llama3-8b-8192", "llama3-70b-8192", "mixtral-8x7b-32768"],
+            # Current Groq production models (the older llama3-*-8192 / mixtral
+            # models were decommissioned and now 400).
+            models=["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
             rate_limits={"requests_per_minute": 30, "tokens_per_minute": 6000},
             cost_per_token={"input": 0.0, "output": 0.0}  # Currently free
         )
         super().__init__(config)
-    
-    async def generate(self, prompt: str, model: str = "llama3-8b-8192", **kwargs) -> LLMResponse:
+
+    async def generate(self, prompt: str, model: str = "llama-3.3-70b-versatile", **kwargs) -> LLMResponse:
         if not self.check_rate_limit():
             raise Exception("Rate limit exceeded")
         
@@ -104,36 +106,48 @@ class GroqProvider(BaseProvider):
             "temperature": kwargs.get("temperature", 0.7),
             "max_tokens": kwargs.get("max_tokens", 1000)
         }
-        
+
+        max_attempts = 4
         try:
             async with aiohttp.ClientSession() as session:
-                async with session.post(
-                    f"{self.config.base_url}/chat/completions",
-                    headers=headers,
-                    json=payload
-                ) as response:
-                    if response.status == 200:
-                        data = await response.json()
-                        content = data["choices"][0]["message"]["content"]
-                        tokens_used = data["usage"]["total_tokens"]
-                        
-                        self.update_status(ProviderStatus.ACTIVE)
-                        
-                        return LLMResponse(
-                            content=content,
-                            provider="groq",
-                            model=model,
-                            response_time=time.time() - start_time,
-                            tokens_used=tokens_used,
-                            cost=0.0
-                        )
-                    else:
+                for attempt in range(max_attempts):
+                    async with session.post(
+                        f"{self.config.base_url}/chat/completions",
+                        headers=headers,
+                        json=payload
+                    ) as response:
+                        if response.status == 200:
+                            data = await response.json()
+                            content = data["choices"][0]["message"]["content"]
+                            tokens_used = data["usage"]["total_tokens"]
+                            self.update_status(ProviderStatus.ACTIVE)
+                            return LLMResponse(
+                                content=content,
+                                provider="groq",
+                                model=model,
+                                response_time=time.time() - start_time,
+                                tokens_used=tokens_used,
+                                cost=0.0
+                            )
+                        # Rate limit (429): retry with backoff, and mark the
+                        # provider RATE_LIMITED (transient) rather than ERROR, so
+                        # the manager keeps trying it on later calls instead of
+                        # permanently disabling it after one throttle.
+                        if response.status == 429:
+                            self.update_status(ProviderStatus.RATE_LIMITED, "429")
+                            if attempt < max_attempts - 1:
+                                retry_after = response.headers.get("retry-after")
+                                delay = float(retry_after) if retry_after else 2.0 * (2 ** attempt)
+                                await asyncio.sleep(min(delay, 30.0))
+                                continue
+                            raise Exception("Groq API error: 429")
                         error_msg = f"Groq API error: {response.status}"
                         self.update_status(ProviderStatus.ERROR, error_msg)
                         raise Exception(error_msg)
-        
         except Exception as e:
-            self.update_status(ProviderStatus.ERROR, str(e))
+            # Preserve a RATE_LIMITED status (retriable); only hard-fail otherwise.
+            if self.config.status != ProviderStatus.RATE_LIMITED:
+                self.update_status(ProviderStatus.ERROR, str(e))
             raise e
 
 class OpenRouterProvider(BaseProvider):
@@ -595,10 +609,11 @@ class CloudLLMManager:
         
         return QueryComplexity.MEDIUM
     
-    async def generate_response(self, prompt: str, complexity: QueryComplexity = None, preferred_provider: str = None) -> LLMResponse:
+    async def generate_response(self, prompt: str, complexity: QueryComplexity = None, preferred_provider: str = None, max_tokens: int = None) -> LLMResponse:
         """Generate response using the best available provider"""
         if complexity is None:
             complexity = self.get_complexity(prompt)
+        gen_kwargs = {} if max_tokens is None else {"max_tokens": max_tokens}
         
         # Get provider priority list
         if preferred_provider and preferred_provider in self.providers:
@@ -620,7 +635,7 @@ class CloudLLMManager:
             
             try:
                 logger.info(f"Attempting generation with {provider_name}")
-                response = await provider.generate(prompt)
+                response = await provider.generate(prompt, **gen_kwargs)
                 logger.info(f"Successfully generated response with {provider_name}")
                 return response
                 

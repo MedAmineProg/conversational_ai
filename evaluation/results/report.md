@@ -9,7 +9,7 @@ Evaluated on 559 hand-curated utterances across 23 intents. **Equiv acc** (equiv
 | Tier | N | Strict acc | Equiv acc | Macro-F1 | p95 latency (ms) | % reached LLM |
 |---|---|---|---|---|---|---|
 | rule | 559 | 0.4222 | **0.5224** | 0.3094 | 0.05 | - |
-| albert | 559 | 0.415 | **0.5152** | 0.3055 | 79.59 | - |
+| albert | 559 | 0.415 | **0.5152** | 0.3055 | 97.89 | - |
 | legacy | 559 | 0.1109 | **0.1914** | 0.1857 | 0.06 | - |
 
 ### Per-intent breakdown — `rule` (best equiv accuracy)
@@ -44,8 +44,8 @@ Top confusions (gold → predicted): technical_support→general_inquiry (23), c
 
 | Tier | N | Strict acc | Equiv acc | Macro-F1 | p95 latency (ms) | % reached LLM |
 |---|---|---|---|---|---|---|
-| rule | 200 | 0.18 | **0.33** | 0.1788 | 0.84 | - |
-| albert | 200 | 0.185 | **0.335** | 0.1845 | 385.08 | - |
+| rule | 200 | 0.18 | **0.33** | 0.1788 | 0.08 | - |
+| albert | 200 | 0.185 | **0.335** | 0.1845 | 100.71 | - |
 
 ### Out-of-scope (OOS) robustness
 

@@ -117,11 +117,52 @@ Selectable via `INTENT_CLASSIFIER_TYPE` in `.env` (default: `hybrid`):
 
 Runtime controls: `GET /classifier/info` (current mode + per-tier usage stats), `POST /classifier/switch`, `POST /classifier/clear-cache`.
 
+## Evaluation
+
+A reproducible harness (`python -m evaluation`) scores each tier against a
+hand-curated gold set of **559 utterances across all 23 intents**, using
+equivalence-aware accuracy (synonymous intents like `speak_to_agent` ≡
+`agent_availability` count as matches). Full results, per-intent breakdowns, and
+the CLINC150 external check are in [evaluation/results/report.md](evaluation/results/report.md).
+
+**Offline tiers (full 559-example set):**
+
+| Tier | Equiv accuracy | Notes |
+|---|---|---|
+| rule-based | **0.52** | instant, free; strong on greeting/agent/appointment |
+| ALBERT (rule→ALBERT) | **0.52** | ~no lift over rules on this taxonomy (it's trained on e-commerce support, not reception) |
+| legacy keyword | 0.19 | only knows 11 of 23 intents |
+
+The honest finding: the offline tiers **cannot distinguish the fine-grained
+intents** (`pricing`, `ask_hours`, `confirm`, `deny`, `location`, `thank_you`,
+`unclear_request`, `other_request` all score ~0 F1 — they collapse into
+`general_inquiry`). That gap is exactly what the LLM tier closes: on a clean
+46-example spot-check the **LLM tier scored ≈0.91** equiv-accuracy, correctly
+handling those fine intents. This is the rationale for the hybrid cascade — route
+the low-confidence/hard cases to the LLM, trading a per-call cost for accuracy;
+the harness's `--threshold-sweep` quantifies that trade-off.
+
+**Status / how to complete the LLM + hybrid rows:** the full-scale LLM and
+hybrid numbers (and threshold tuning) require an LLM key with headroom above the
+Groq free tier's per-minute token limit, which throttles the ~500-call batch.
+Re-run to fill them in:
+
+```bash
+python -m evaluation --tiers rule,albert,legacy,llm --clinc --threshold-sweep
+```
+
+These numbers **replace the previously fabricated "commercial comparison"** (which
+used `random`-generated competitor scores). Caveats: the in-domain gold set is
+author-written (indicative, not an independent gold standard); CLINC150 maps only
+partially to this taxonomy and is reported separately as a generalization/OOS
+spot-check.
+
 ## Known limitations
 
 - The ALBERT model is trained on a general e-commerce support dataset, not this app's specific domain — it's a genuine second opinion, not a perfect one, and will occasionally misclassify short or ambiguous phrases.
 - `src/server/nlu/enhanced_ensemble_weighting.py` exists but isn't wired into any running code path.
-- Historical evaluation numbers in `documentation/` and `capstone-report/` predate this NLU rewrite and the removal of a non-functional "optimized" classifier mode — treat them as a record of an earlier iteration, not a current benchmark.
+- Historical evaluation numbers in `documentation/` and `capstone-report/` predate this NLU rewrite and are not reproducible; the **current, reproducible source of truth is the [Evaluation](#evaluation) section and `evaluation/results/report.md`**. The old fabricated commercial comparison in `scripts-utils/evaluation/commercial_system_comparison.py` is retained only as a record of what was removed — it is not a real benchmark.
+- The LLM/hybrid tiers can't be measured at full scale on the Groq free tier (per-minute token throttling); the offline tiers are measured on the full set, the LLM tier on a smaller clean sample. A paid/higher-limit key completes the picture via the same harness.
 - The capstone report itself (`capstone-report/`) is a separate, independent git repository with its own in-progress edits; it is not kept in sync with the code automatically.
 
 ## Configuration reference

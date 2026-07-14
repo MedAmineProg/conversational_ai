@@ -131,10 +131,13 @@ Response:"""
             
             prompt = self._create_classification_prompt(text, previous_intent)
             
-            # Use LLM manager for classification
+            # Use LLM manager for classification. Cap output tokens hard: the
+            # reply is a tiny JSON object, and providers count reserved
+            # completion tokens against per-minute rate limits.
             response = await llm_manager.generate_response(
                 prompt=prompt,
-                complexity=QueryComplexity.SIMPLE  # Intent classification is a simple task
+                complexity=QueryComplexity.SIMPLE,  # Intent classification is a simple task
+                max_tokens=200,
             )
             
             # Parse the JSON response

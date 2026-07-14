@@ -78,10 +78,18 @@ async def main():
     ap.add_argument("--clinc", action="store_true", help="also run the CLINC150 external check")
     ap.add_argument("--clinc-limit", type=int, default=200, help="cap CLINC in-scope / OOS examples")
     ap.add_argument("--threshold-sweep", action="store_true", help="sweep the hybrid confidence threshold")
+    ap.add_argument("--llm-delay", type=float, default=2.0,
+                    help="seconds between LLM calls (pace under provider rate limits)")
     ap.add_argument("--out", default="evaluation/results")
     args = ap.parse_args()
 
     tiers = [t.strip() for t in args.tiers.split(",") if t.strip()]
+
+    if "llm" in tiers:
+        # Pace LLM calls so we don't trip Groq's free-tier rate limit mid-run.
+        from server.nlu.llm_intent_classifier import llm_intent_classifier
+        llm_intent_classifier.rate_limit_delay = args.llm_delay
+        print(f"LLM pacing: {args.llm_delay}s between calls")
 
     # --- in-domain ---
     rows = data.stratified_sample(data.load_indomain(), args.per_intent)
