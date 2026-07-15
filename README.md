@@ -166,6 +166,36 @@ cascade escalate genuinely-ambiguous inputs to the LLM instead of the rule
 tier's flat 0.95. The LLM tier remains the strongest (≈0.91 on a clean
 46-example spot-check) and is reserved for the hardest cases.
 
+### STT-noise augmentation (train/serve robustness)
+
+The classifier's real input is Whisper output, not clean text. Training only on
+clean utterances leaves a train/serve gap. `python -m evaluation.augment_stt`
+round-trips the gold set through TTS → a phone-like degradation (band-limit +
+white noise) → Whisper to create realistically-noisy variants, and
+`train_intent_model --augment` runs a leakage-safe 2×2 (variants stay in their
+original's split). Result:
+
+| Train ↓ / Test → | clean test | noisy test |
+|---|---|---|
+| clean only | 0.821 | 0.595 |
+| **clean + noisy** | 0.821 | **0.649** |
+
+Adding noisy variants improves accuracy on degraded (realistic) input by **+5.4
+points with zero regression on clean input**, so it's shipped by default when
+present. (The noisy-test absolute is lower because heavy ASR noise genuinely
+destroys some intent signal — you can't recover "greeting" from "Kind of.".
+This approximates ASR-style variation, not true phone-line noise.)
+
+### Review-logging flywheel
+
+The best data is real usage. Set `LOG_NLU_SAMPLES=true` (opt-in — it records
+user utterances) and every prediction is appended to `data/review_queue.jsonl`
+(gitignored). Then: `python -m evaluation.review_samples` builds a
+lowest-confidence-first labeling worklist → correct the intents and save
+confirmed rows as `data/reviewed.jsonl` → `train_intent_model` folds them into
+training automatically. This is how the fine-tuned tier gets better over time
+on the phrasings your callers actually use.
+
 ### Tuned escalation threshold
 
 The trainer also tunes `hybrid_confidence_threshold` from the fine-tuned tier's

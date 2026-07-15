@@ -64,6 +64,14 @@ class AssistantService:
 
         result = await self.classifier.classify_intent_and_extract_entities(text, previous_intent)
 
+        # Opt-in: capture this fresh prediction for the review flywheel.
+        try:
+            from server.services.sample_logger import log_prediction
+            ctype = getattr(getattr(self.classifier, "classifier_type", None), "value", "unknown")
+            log_prediction(text, result[0], result[2], ctype)
+        except Exception:
+            pass
+
         if use_cache:
             self._nlu_cache[key] = (result, time.time())
         return result

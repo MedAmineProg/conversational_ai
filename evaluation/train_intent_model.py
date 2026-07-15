@@ -9,6 +9,7 @@ and the rule/ALBERT baselines are scored on that SAME split for a fair
 comparison. A 5-fold CV estimate is also reported (the gold set is small).
 """
 
+import argparse
 import json
 import logging
 import os
@@ -46,8 +47,71 @@ def _equiv_acc(preds, golds):
     return metrics.score_tier(list(preds), list(golds))["equiv_accuracy"]
 
 
+def _augment_experiment(enc, texts, labels, X, y, tr_idx, te_idx):
+    """Leakage-safe 2x2: {clean, clean+noisy} training x {clean, noisy} test.
+
+    Noisy variants are matched to their originals by text and assigned to the
+    SAME split as the original, so no noisy variant of a held-out example leaks
+    into training. Returns (result_dict, ship_augmented: bool).
+    """
+    aug = data.load_augmented()
+    if not aug:
+        print("(no augmented data — run `python -m evaluation.augment_stt` first)")
+        return None, False
+
+    train_texts = {texts[i] for i in tr_idx}
+    test_texts = {texts[i] for i in te_idx}
+    aug_train = [a for a in aug if a.get("orig_text") in train_texts]
+    aug_test = [a for a in aug if a.get("orig_text") in test_texts]
+    if not aug_train or not aug_test:
+        print("(augmented data doesn't line up with the split — skipping)")
+        return None, False
+
+    X_aug_tr = np.asarray(enc.encode([a["text"] for a in aug_train],
+                                     show_progress_bar=False, normalize_embeddings=True))
+    y_aug_tr = np.asarray([a["intent"] for a in aug_train])
+    X_aug_te = np.asarray(enc.encode([a["text"] for a in aug_test],
+                                     show_progress_bar=False, normalize_embeddings=True))
+    y_aug_te = [a["intent"] for a in aug_test]
+
+    head_clean = _make_head().fit(X[tr_idx], y[tr_idx])
+    head_aug = _make_head().fit(np.vstack([X[tr_idx], X_aug_tr]),
+                                np.concatenate([y[tr_idx], y_aug_tr]))
+
+    def acc(head, Xte, yte):
+        return metrics.score_tier(list(head.predict(Xte)), list(yte))["equiv_accuracy"]
+
+    res = {
+        "clean_train_clean_test": acc(head_clean, X[te_idx], y[te_idx]),
+        "clean_train_noisy_test": acc(head_clean, X_aug_te, y_aug_te),
+        "aug_train_clean_test": acc(head_aug, X[te_idx], y[te_idx]),
+        "aug_train_noisy_test": acc(head_aug, X_aug_te, y_aug_te),
+        "n_aug_train": len(aug_train), "n_noisy_test": len(aug_test),
+    }
+    # Ship if augmentation helps the noisy (realistic) test without materially
+    # hurting the clean test.
+    ship = (res["aug_train_noisy_test"] > res["clean_train_noisy_test"]
+            and res["aug_train_clean_test"] >= res["clean_train_clean_test"] - 0.02)
+
+    print("\n=== STT-noise augmentation 2x2 (equiv accuracy) ===")
+    print(f"  train\\test        clean_test   noisy_test")
+    print(f"  clean-only        {res['clean_train_clean_test']:.3f}        {res['clean_train_noisy_test']:.3f}")
+    print(f"  clean+noisy       {res['aug_train_clean_test']:.3f}        {res['aug_train_noisy_test']:.3f}")
+    print(f"  -> augmentation {'HELPS -> shipping clean+noisy model' if ship else 'does not help -> keeping clean-only model'}")
+    return res, ship
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--augment", action="store_true",
+                    help="run the STT-noise augmentation 2x2 experiment and ship clean+noisy if it helps")
+    args = ap.parse_args()
+
     rows = data.load_indomain()
+    reviewed = data.load_reviewed()
+    if reviewed:
+        print(f"+ {len(reviewed)} human-confirmed examples from the review flywheel")
+        rows = rows + reviewed
     texts = [r["text"] for r in rows]
     labels = [r["intent"] for r in rows]
     print(f"Loaded {len(texts)} utterances across {len(set(labels))} intents")
@@ -113,9 +177,13 @@ def main():
     except Exception as e:
         print(f"(skipping ALBERT baseline: {e})")
 
+    # --- optional STT-noise augmentation experiment (ship only if it helps) ---
+    aug_result, ship_aug = (None, False)
+    if args.augment:
+        aug_result, ship_aug = _augment_experiment(enc, texts, labels, X, y, tr_idx, te_idx)
+
     # --- persist the model + metadata ---
     os.makedirs(MODEL_DIR, exist_ok=True)
-    joblib.dump(head, os.path.join(MODEL_DIR, "classifier.joblib"))
     meta = {
         "st_model_name": ST_MODEL_NAME,
         "labels": sorted(set(labels)),
@@ -124,15 +192,27 @@ def main():
         "cv_equiv_accuracy_mean": round(cv_mean, 4),
         "cv_equiv_accuracy_std": round(cv_std, 4),
         "holdout_equiv_accuracy": ft_metrics["equiv_accuracy"],
+        "augmented": bool(ship_aug),
         "trained_unix": int(time.time()),
     }
     with open(os.path.join(MODEL_DIR, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
 
     # Retrain on ALL data for the shipped model (after honest eval is recorded).
-    final_head = _make_head().fit(X, y)
+    # Include all noisy variants only if the experiment showed they help.
+    if ship_aug:
+        aug = data.load_augmented()
+        X_all_aug = np.asarray(enc.encode([a["text"] for a in aug],
+                                          show_progress_bar=False, normalize_embeddings=True))
+        final_X = np.vstack([X, X_all_aug])
+        final_y = np.concatenate([y, np.asarray([a["intent"] for a in aug])])
+        note = f"all {len(texts)} clean + {len(aug)} noisy examples"
+    else:
+        final_X, final_y = X, y
+        note = f"all {len(texts)} examples"
+    final_head = _make_head().fit(final_X, final_y)
     joblib.dump(final_head, os.path.join(MODEL_DIR, "classifier.joblib"))
-    print(f"Saved model to {MODEL_DIR}/ (trained on all {len(texts)} examples)")
+    print(f"Saved model to {MODEL_DIR}/ ({note})")
 
     _write_report(ft_metrics, rule_metrics, albert_metrics, cv_mean, cv_std, len(te_idx),
                   tune_rows, t_star)

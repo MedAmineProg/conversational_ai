@@ -36,6 +36,12 @@ class Settings(BaseSettings):
     # --- Database ---
     database_url: str = "sqlite:///call_assistant.db"
 
+    # --- Review-logging flywheel (opt-in: records user utterances) ---
+    # When true, each NLU prediction is appended to a review queue so real
+    # in-domain data accumulates for later human labeling + retraining.
+    log_nlu_samples: bool = False
+    nlu_sample_log_path: str = "data/review_queue.jsonl"
+
     # --- Twilio (telephony features only) ---
     twilio_account_sid: Optional[str] = None
     twilio_api_key_sid: Optional[str] = None

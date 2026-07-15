@@ -128,3 +128,6 @@ Call Assistant.7z
 # Evaluation harness: downloaded external datasets (regenerated on run)
 evaluation/datasets/cache/
 !evaluation/results/*.json
+
+# Review-logging flywheel: captured user utterances (never auto-commit)
+data/
