@@ -31,8 +31,9 @@ class ClassifierType(Enum):
     LEGACY = "legacy"  # Original keyword-based classifier
     ENHANCED = "enhanced"  # BART-based transformer classifier
     LLM = "llm"  # LLM-powered classifier
-    HYBRID = "hybrid"  # Rule-based -> ALBERT -> LLM cascade (see _classify_hybrid)
+    HYBRID = "hybrid"  # Rule-based -> finetuned/ALBERT -> LLM cascade (see _classify_hybrid)
     ALBERT = "albert"  # Rule-based fast path + ALBERT transformer fallback
+    FINETUNED = "finetuned"  # In-domain embedding + trained head (see embedding_classifier.py)
 
 class IntentClassifierManager:
     """
@@ -55,6 +56,7 @@ class IntentClassifierManager:
         # Initialize classifiers
         self.enhanced_classifier = None
         self.albert_classifier = None
+        self.finetuned_classifier = None
         self.intent_mapper = IntentMapper()
         # Confidence at/above which the hybrid cascade trusts the rule/ALBERT
         # tier and skips the LLM adjudication call entirely.
@@ -75,8 +77,24 @@ class IntentClassifierManager:
                 logger.warning("Falling back to LLM classifier")
                 self.classifier_type = ClassifierType.LLM
 
+        # In-domain fine-tuned tier (preferred tier-2 for HYBRID when trained).
         try:
-            if self.classifier_type in [ClassifierType.ALBERT, ClassifierType.HYBRID]:
+            if self.classifier_type in [ClassifierType.FINETUNED, ClassifierType.HYBRID]:
+                from .embedding_classifier import EmbeddingIntentClassifier
+                self.finetuned_classifier = EmbeddingIntentClassifier()
+                logger.info("Fine-tuned embedding classifier initialized")
+        except Exception as e:
+            logger.warning(f"Fine-tuned classifier unavailable ({e})")
+            if self.classifier_type == ClassifierType.FINETUNED:
+                logger.warning("Falling back to LLM classifier")
+                self.classifier_type = ClassifierType.LLM
+
+        # ALBERT is the HYBRID tier-2 fallback when the fine-tuned model isn't present.
+        try:
+            need_albert = self.classifier_type == ClassifierType.ALBERT or (
+                self.classifier_type == ClassifierType.HYBRID and self.finetuned_classifier is None
+            )
+            if need_albert:
                 self.albert_classifier = AlbertEnhancedClassifier()
                 logger.info("ALBERT classifier initialized (rule-based fast path + ALBERT fallback)")
         except Exception as e:
@@ -112,6 +130,8 @@ class IntentClassifierManager:
                 return await self._classify_llm(text, previous_intent)
             elif self.classifier_type == ClassifierType.ALBERT:
                 return await self._classify_albert(text, previous_intent)
+            elif self.classifier_type == ClassifierType.FINETUNED:
+                return await self._classify_finetuned(text, previous_intent)
             elif self.classifier_type == ClassifierType.HYBRID:
                 return await self._classify_hybrid(text, previous_intent)
             else:
@@ -174,41 +194,63 @@ class IntentClassifierManager:
         except Exception as e:
             logger.error(f"ALBERT classifier error: {e}")
             return await self._classify_llm(text, previous_intent)
-    
+
+    async def _classify_finetuned(self, text: str, previous_intent: Optional[str] = None) -> Tuple[str, Dict[str, Any], float]:
+        """Use the in-domain fine-tuned embedding classifier."""
+        try:
+            if self.finetuned_classifier is None:
+                logger.warning("Fine-tuned classifier not available, falling back to LLM")
+                return await self._classify_llm(text, previous_intent)
+            # Embedding inference is synchronous; run it off the event loop.
+            intent, entities, confidence = await asyncio.to_thread(
+                self.finetuned_classifier.classify_intent_and_extract_entities, text, previous_intent
+            )
+            return intent, entities, confidence
+        except Exception as e:
+            logger.error(f"Fine-tuned classifier error: {e}")
+            return await self._classify_llm(text, previous_intent)
+
+    async def _classify_tier2(self, text: str, previous_intent: Optional[str] = None):
+        """Tier-2 of the hybrid cascade: the in-domain fine-tuned model when
+        trained, else the ALBERT model, else nothing (None confidence 0)."""
+        if self.finetuned_classifier is not None:
+            intent, entities, conf = await asyncio.to_thread(
+                self.finetuned_classifier.classify_intent_and_extract_entities, text, previous_intent
+            )
+            return intent, entities, conf, "finetuned"
+        if self.albert_classifier is not None:
+            intent, entities, conf = await asyncio.to_thread(
+                self.albert_classifier.classify_intent_and_extract_entities, text, previous_intent
+            )
+            return intent, entities, conf, "albert"
+        return None, {}, 0.0, "none"
+
     async def _classify_hybrid(self, text: str, previous_intent: Optional[str] = None) -> Tuple[str, Dict[str, Any], float]:
         """
-        Genuine three-tier cascade: rule-based -> ALBERT -> LLM.
-
-        AlbertEnhancedClassifier already runs its own rule-based fast path
-        before falling through to the ALBERT model (see albert_enhanced_classifier.py),
-        so calling it here gives us tiers 1 and 2 for free. The LLM only gets
-        called — and only costs a request — when neither of those was confident.
+        Genuine cascade: rule-based -> in-domain model (fine-tuned, or ALBERT as
+        fallback) -> LLM. Tier-2 runs its own rule-based fast path first, so the
+        LLM is only called — and only costs a request — when tier-2 wasn't
+        confident enough.
         """
         try:
-            if self.albert_classifier is not None:
-                # Off-load the synchronous rule/ALBERT inference to a thread.
-                albert_intent, albert_entities, albert_confidence = await asyncio.to_thread(
-                    self.albert_classifier.classify_intent_and_extract_entities, text, previous_intent
-                )
-            else:
-                albert_intent, albert_entities, albert_confidence = None, {}, 0.0
+            t2_intent, t2_entities, t2_confidence, t2_name = await self._classify_tier2(text, previous_intent)
 
-            if albert_confidence >= self.hybrid_confidence_threshold:
-                logger.info(f"Hybrid: rule/ALBERT tier confident enough ({albert_confidence:.2f}), skipping LLM")
-                return albert_intent, albert_entities, albert_confidence
+            if t2_confidence >= self.hybrid_confidence_threshold:
+                logger.info(f"Hybrid: {t2_name} tier confident enough ({t2_confidence:.2f}), skipping LLM")
+                return t2_intent, t2_entities, t2_confidence
 
-            # Rule/ALBERT tier wasn't confident -- ask the LLM to adjudicate
+            # Tier-2 wasn't confident -- ask the LLM to adjudicate.
             llm_intent, llm_entities, llm_confidence = await self._classify_llm(text, previous_intent)
 
-            if albert_intent is not None and self.intent_mapper.are_equivalent(albert_intent, llm_intent):
-                # Tiers agree -- return the LLM's phrasing with a confidence boost
-                confidence = max(llm_confidence, albert_confidence)
-                return llm_intent, llm_entities or albert_entities, confidence
+            if t2_intent is not None and self.intent_mapper.are_equivalent(t2_intent, llm_intent):
+                # Tiers agree -- return the LLM's phrasing with a confidence boost.
+                confidence = max(llm_confidence, t2_confidence)
+                return llm_intent, llm_entities or t2_entities, confidence
 
-            if llm_confidence >= albert_confidence:
+            if llm_confidence >= t2_confidence:
                 return llm_intent, llm_entities, llm_confidence
 
-            return albert_intent, albert_entities, albert_confidence
+            return t2_intent, t2_entities, t2_confidence
 
         except Exception as e:
             logger.error(f"Hybrid classifier error: {e}")
@@ -220,8 +262,11 @@ class IntentClassifierManager:
             "type": self.classifier_type.value,
             "enhanced_available": self.enhanced_classifier is not None,
             "albert_available": self.albert_classifier is not None,
+            "finetuned_available": self.finetuned_classifier is not None,
             "llm_available": True,  # LLM is always available through the manager
         }
+        if self.finetuned_classifier is not None:
+            info["finetuned_model_info"] = self.finetuned_classifier.meta
 
         # Add ALBERT's internal rule-based/ALBERT usage split if available
         if self.albert_classifier is not None:

@@ -109,8 +109,9 @@ Selectable via `INTENT_CLASSIFIER_TYPE` in `.env` (default: `hybrid`):
 
 | Mode | What it does |
 |---|---|
-| `hybrid` | The rule → ALBERT → LLM cascade described above. Recommended default. |
-| `albert` | Just the rule-based fast path + ALBERT fallback (no LLM tier). |
+| `hybrid` | The cascade: rule → in-domain model → LLM. Tier-2 is the fine-tuned model when trained, else ALBERT. Recommended default. |
+| `finetuned` | Just the in-domain fine-tuned tier (embedding + trained head). Best cheap/offline accuracy; needs the model trained (see [Evaluation](#evaluation)). |
+| `albert` | Rule-based fast path + ALBERT fallback (no LLM). Note: ALBERT is domain-mismatched — prefer `finetuned`. |
 | `llm` | LLM only. |
 | `enhanced` | A BART zero-shot classifier over a smaller 6-intent set. Needs `spacy` and `datasets` installed separately (not in core requirements) — falls back to `llm` if missing. |
 | `legacy` | The original plain keyword/regex classifier. |
@@ -133,33 +134,56 @@ the CLINC150 external check are in [evaluation/results/report.md](evaluation/res
 | ALBERT (rule→ALBERT) | **0.52** | ~no lift over rules on this taxonomy (it's trained on e-commerce support, not reception) |
 | legacy keyword | 0.19 | only knows 11 of 23 intents |
 
-The honest finding: the offline tiers **cannot distinguish the fine-grained
+The honest finding: the rule/ALBERT tiers **cannot distinguish the fine-grained
 intents** (`pricing`, `ask_hours`, `confirm`, `deny`, `location`, `thank_you`,
 `unclear_request`, `other_request` all score ~0 F1 — they collapse into
-`general_inquiry`). That gap is exactly what the LLM tier closes: on a clean
-46-example spot-check the **LLM tier scored ≈0.91** equiv-accuracy, correctly
-handling those fine intents. This is the rationale for the hybrid cascade — route
-the low-confidence/hard cases to the LLM, trading a per-call cost for accuracy;
-the harness's `--threshold-sweep` quantifies that trade-off.
+`general_inquiry`). ALBERT adds nothing because it's trained on e-commerce
+support, not this reception taxonomy.
 
-**Status / how to complete the LLM + hybrid rows:** the full-scale LLM and
-hybrid numbers (and threshold tuning) require an LLM key with headroom above the
-Groq free tier's per-minute token limit, which throttles the ~500-call batch.
-Re-run to fill them in:
+### Fine-tuned in-domain tier closes most of the gap — cheaply
+
+Training an in-domain model (frozen `all-MiniLM-L6-v2` embeddings + a logistic
+head) on the gold set gives a fast, free tier that actually learns the fine
+intents. Evaluated leakage-free on a held-out test split, with the baselines
+scored on the **same** split (see [finetuned_report.md](evaluation/results/finetuned_report.md)):
+
+| Tier | Equiv accuracy (held-out) | Notes |
+|---|---|---|
+| rule-based | 0.60 | 0 F1 on the fine intents |
+| ALBERT | 0.60 | no lift over rules |
+| **fine-tuned (this model)** | **0.82** | 5-fold CV: **0.81 ± 0.005**; recognizes pricing/ask_hours/confirm/deny/… |
+
+Train it (model is gitignored, regenerated like ALBERT is downloaded):
 
 ```bash
-python -m evaluation --tiers rule,albert,legacy,llm --clinc --threshold-sweep
+pip install -e ".[finetune]"
+python -m evaluation.train_intent_model
+```
+
+When present, the fine-tuned model becomes the hybrid's **tier-2** (rule →
+fine-tuned → LLM), replacing ALBERT; its calibrated confidence also makes the
+cascade escalate genuinely-ambiguous inputs to the LLM instead of the rule
+tier's flat 0.95. The LLM tier remains the strongest (≈0.91 on a clean
+46-example spot-check) and is reserved for the hardest cases.
+
+**Status of the LLM + full-hybrid rows:** measuring those at scale needs an LLM
+key with headroom above the Groq free tier's per-minute token limit (it
+throttles the ~500-call batch). The same harness completes them:
+
+```bash
+python -m evaluation --tiers rule,finetuned,llm --clinc --threshold-sweep
 ```
 
 These numbers **replace the previously fabricated "commercial comparison"** (which
 used `random`-generated competitor scores). Caveats: the in-domain gold set is
-author-written (indicative, not an independent gold standard); CLINC150 maps only
-partially to this taxonomy and is reported separately as a generalization/OOS
-spot-check.
+author-written (indicative, not an independent gold standard) with low support on
+rare intents; CLINC150 maps only partially to this taxonomy and is reported
+separately as a generalization/OOS spot-check.
 
 ## Known limitations
 
-- The ALBERT model is trained on a general e-commerce support dataset, not this app's specific domain — it's a genuine second opinion, not a perfect one, and will occasionally misclassify short or ambiguous phrases.
+- ALBERT is trained on a general e-commerce support dataset, not this app's taxonomy, and the evaluation shows it adds no lift over the rule tier — it's now only the hybrid's tier-2 *fallback* when the in-domain fine-tuned model hasn't been trained. Prefer training the fine-tuned tier (see [Evaluation](#evaluation)).
+- The fine-tuned tier is only as good as the gold set it's trained on (559 hand-authored examples, thin on rare intents). Its ~0.82 held-out accuracy is a real improvement over the baselines but not production-grade; real call transcripts would raise it further.
 - `src/server/nlu/enhanced_ensemble_weighting.py` exists but isn't wired into any running code path.
 - Historical evaluation numbers in `documentation/` and `capstone-report/` predate this NLU rewrite and are not reproducible; the **current, reproducible source of truth is the [Evaluation](#evaluation) section and `evaluation/results/report.md`**. The old fabricated commercial comparison in `scripts-utils/evaluation/commercial_system_comparison.py` is retained only as a record of what was removed — it is not a real benchmark.
 - The LLM/hybrid tiers can't be measured at full scale on the Groq free tier (per-minute token throttling); the offline tiers are measured on the full set, the LLM tier on a smaller clean sample. A paid/higher-limit key completes the picture via the same harness.
