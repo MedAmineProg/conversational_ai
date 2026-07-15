@@ -166,6 +166,19 @@ cascade escalate genuinely-ambiguous inputs to the LLM instead of the rule
 tier's flat 0.95. The LLM tier remains the strongest (≈0.91 on a clean
 46-example spot-check) and is reserved for the hardest cases.
 
+### Tuned escalation threshold
+
+The trainer also tunes `hybrid_confidence_threshold` from the fine-tuned tier's
+out-of-fold calibration (no live LLM calls needed). The finding: the tier is
+well-calibrated (higher confidence → higher accuracy), and because it (~0.82)
+and the LLM (~0.91) are close, **expected hybrid accuracy is nearly flat
+(~0.90–0.91) across thresholds — the threshold is mostly a *cost* dial, not an
+accuracy one.** So the tuned default is **0.65** (down from 0.75): the lowest
+value where the cheap tier matches the LLM's accuracy, which cuts LLM
+escalations from **~72% → ~59% at equal accuracy**. Lower it (~0.45) to roughly
+halve LLM calls for ~1 point of accuracy. Full trade-off table in
+[finetuned_report.md](evaluation/results/finetuned_report.md).
+
 **Status of the LLM + full-hybrid rows:** measuring those at scale needs an LLM
 key with headroom above the Groq free tier's per-minute token limit (it
 throttles the ~500-call batch). The same harness completes them:

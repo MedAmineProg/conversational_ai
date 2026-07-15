@@ -36,6 +36,26 @@ Trained on 80% of the gold set, evaluated on the held-out 112-example test split
 | thank_you | 1.0 | 0.5 | 0.667 | 2 |
 | unclear_request | 0.0 | 0.0 | 0.0 | 3 |
 
+## Hybrid threshold tuning (from OOF calibration)
+
+How much the cheap fine-tuned tier can be trusted before escalating to the LLM. `kept_accuracy` is its equiv-accuracy on inputs at/above the confidence threshold; `%LLM` is the share that would escalate; `exp_hybrid` assumes the LLM handles escalated cases at ~0.91. **Recommended threshold: 0.65** (smallest threshold where the cheap tier reaches ~0.9, i.e. matches the LLM — so escalating above it just wastes calls).
+
+| Threshold | Coverage (kept cheap) | Kept accuracy | % escalated to LLM | Expected hybrid acc |
+|---|---|---|---|---|
+| 0.30 | 0.843 | 0.864 | 15% | 0.871 |
+| 0.35 | 0.798 | 0.881 | 20% | 0.887 |
+| 0.40 | 0.725 | 0.894 | 27% | 0.898 |
+| 0.45 | 0.658 | 0.894 | 34% | 0.899 |
+| 0.50 | 0.59 | 0.897 | 41% | 0.902 |
+| 0.55 | 0.524 | 0.898 | 47% | 0.904 |
+| 0.60 | 0.47 | 0.897 | 53% | 0.904 |
+| 0.65 **← t\*** | 0.408 | 0.908 | 59% | 0.909 |
+| 0.70 | 0.335 | 0.914 | 66% | 0.911 |
+| 0.75 | 0.277 | 0.916 | 72% | 0.912 |
+| 0.80 | 0.215 | 0.942 | 78% | 0.917 |
+| 0.85 | 0.15 | 0.952 | 85% | 0.916 |
+| 0.90 | 0.084 | 0.957 | 91% | 0.914 |
+
 ## Notes
 
 - The shipped model (`models/finetuned_intent/`, gitignored) is retrained on all 559 examples after this eval is recorded; the numbers above reflect held-out / CV performance.

@@ -58,6 +58,33 @@ def test_gold_dataset_loads_and_is_canonical():
     assert all(r["intent"] in CANONICAL_INTENTS for r in rows)
 
 
+def test_threshold_analysis_and_recommendation():
+    # 5 high-confidence correct + 5 low-confidence wrong.
+    preds = ["greeting"] * 5 + ["complaint"] * 5
+    golds = ["greeting"] * 5 + ["pricing"] * 5
+    confs = [0.9] * 5 + [0.4] * 5
+    rows = metrics.threshold_analysis(preds, golds, confs, [0.3, 0.5, 0.95], llm_acc=0.91)
+    by_t = {r["threshold"]: r for r in rows}
+
+    # t=0.3 keeps everything -> 50% accurate; t=0.5 keeps only the confident-correct half.
+    assert by_t[0.3]["coverage"] == 1.0
+    assert by_t[0.3]["kept_accuracy"] == 0.5
+    assert by_t[0.5]["coverage"] == 0.5
+    assert by_t[0.5]["kept_accuracy"] == 1.0
+    assert by_t[0.95]["coverage"] == 0.0  # nothing that confident
+
+    # smallest threshold where kept-accuracy >= target
+    assert metrics.recommend_threshold(rows, target=0.9) == 0.5
+
+
+def test_threshold_analysis_credits_synonyms():
+    # A synonymous spelling at high confidence must count as correct.
+    rows = metrics.threshold_analysis(
+        ["agent_availability"], ["speak_to_agent"], [0.9], [0.5]
+    )
+    assert rows[0]["kept_accuracy"] == 1.0
+
+
 def test_stratified_sample_caps_per_intent():
     rows = data.load_indomain()
     sampled = data.stratified_sample(rows, per_intent=2)

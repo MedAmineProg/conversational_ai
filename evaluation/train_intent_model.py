@@ -27,6 +27,10 @@ ST_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 MODEL_DIR = os.path.join("models", "finetuned_intent")
 REPORT_PATH = os.path.join("evaluation", "results", "finetuned_report.md")
 RANDOM_STATE = 42
+# Measured LLM aggregate accuracy (clean 46-example spot-check) — the bar the
+# cheap tier must match before we stop escalating. Assumption, labelled as such.
+LLM_ACC = 0.91
+TUNE_TARGET = 0.90  # trust the cheap tier where it reaches ~LLM quality
 
 
 def _encoder():
@@ -53,14 +57,36 @@ def main():
     X = np.asarray(enc.encode(texts, show_progress_bar=False, normalize_embeddings=True))
     y = np.asarray(labels)
 
-    # --- 5-fold stratified CV (robust estimate on a small set) ---
+    # --- 5-fold stratified CV, collecting out-of-fold (OOF) preds + confidences
+    # so every example is scored by a model that didn't train on it (no leakage,
+    # full coverage) -- used for both the CV score and threshold tuning. ---
     skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
     cv_scores = []
+    oof_pred = np.empty(len(y), dtype=object)
+    oof_conf = np.zeros(len(y))
     for tr, te in skf.split(X, y):
         head = _make_head().fit(X[tr], y[tr])
-        cv_scores.append(_equiv_acc(head.predict(X[te]), y[te]))
+        proba = head.predict_proba(X[te])
+        best = proba.argmax(axis=1)
+        oof_pred[te] = head.classes_[best]
+        oof_conf[te] = proba[np.arange(len(te)), best]
+        cv_scores.append(_equiv_acc(oof_pred[te], y[te]))
     cv_mean, cv_std = float(np.mean(cv_scores)), float(np.std(cv_scores))
     print(f"5-fold CV equiv-accuracy: {cv_mean:.3f} +/- {cv_std:.3f}")
+
+    # --- threshold tuning from OOF calibration (no live LLM calls) ---
+    grid = [round(0.3 + 0.05 * i, 2) for i in range(13)]  # 0.30..0.90
+    tune_rows = metrics.threshold_analysis(
+        list(oof_pred), list(y), list(oof_conf), grid, llm_acc=LLM_ACC
+    )
+    t_star = metrics.recommend_threshold(tune_rows, target=TUNE_TARGET)
+    print(f"Recommended hybrid_confidence_threshold (t*): {t_star} "
+          f"(smallest threshold with kept-accuracy >= {TUNE_TARGET})")
+    print("  thr | coverage | kept_acc | %LLM | exp_hybrid")
+    for r in tune_rows:
+        mark = "  <-- t*" if r["threshold"] == t_star else ""
+        print(f"  {r['threshold']:.2f} |  {r['coverage']:.2f}   |  {r['kept_accuracy']:.2f}   "
+              f"| {int(r['escalation_rate']*100):3d}% |   {r['expected_hybrid_acc']:.2f}{mark}")
 
     # --- single held-out split for a leakage-free baseline comparison ---
     idx = np.arange(len(texts))
@@ -108,7 +134,8 @@ def main():
     joblib.dump(final_head, os.path.join(MODEL_DIR, "classifier.joblib"))
     print(f"Saved model to {MODEL_DIR}/ (trained on all {len(texts)} examples)")
 
-    _write_report(ft_metrics, rule_metrics, albert_metrics, cv_mean, cv_std, len(te_idx))
+    _write_report(ft_metrics, rule_metrics, albert_metrics, cv_mean, cv_std, len(te_idx),
+                  tune_rows, t_star)
     print(f"\nWrote {REPORT_PATH}")
     print("\n=== Held-out test comparison (equiv accuracy) ===")
     print(f"  rule       {rule_metrics['equiv_accuracy']:.3f}")
@@ -122,7 +149,7 @@ def _row(name, m):
             f"{m['macro_f1']} |")
 
 
-def _write_report(ft, rule, albert, cv_mean, cv_std, n_test):
+def _write_report(ft, rule, albert, cv_mean, cv_std, n_test, tune_rows, t_star):
     os.makedirs(os.path.dirname(REPORT_PATH), exist_ok=True)
     lines = [
         "# Fine-tuned Intent Model — Evaluation\n",
@@ -149,6 +176,26 @@ def _write_report(ft, rule, albert, cv_mean, cv_std, n_test):
     ]
     for intent, s in sorted(ft["per_intent"].items()):
         lines.append(f"| {intent} | {s['precision']} | {s['recall']} | {s['f1']} | {s['support']} |")
+
+    lines += [
+        "",
+        "## Hybrid threshold tuning (from OOF calibration)\n",
+        f"How much the cheap fine-tuned tier can be trusted before escalating to the "
+        f"LLM. `kept_accuracy` is its equiv-accuracy on inputs at/above the confidence "
+        f"threshold; `%LLM` is the share that would escalate; `exp_hybrid` assumes the "
+        f"LLM handles escalated cases at ~{LLM_ACC}. **Recommended threshold: {t_star}** "
+        f"(smallest threshold where the cheap tier reaches ~{TUNE_TARGET}, i.e. matches "
+        "the LLM — so escalating above it just wastes calls).\n",
+        "| Threshold | Coverage (kept cheap) | Kept accuracy | % escalated to LLM | Expected hybrid acc |",
+        "|---|---|---|---|---|",
+    ]
+    for r in tune_rows:
+        star = " **← t\\***" if r["threshold"] == t_star else ""
+        lines.append(
+            f"| {r['threshold']:.2f}{star} | {r['coverage']} | {r['kept_accuracy']} | "
+            f"{int(r['escalation_rate']*100)}% | {r['expected_hybrid_acc']} |"
+        )
+
     lines += [
         "",
         "## Notes\n",

@@ -25,9 +25,13 @@ class Settings(BaseSettings):
     # --- NLU ---
     # legacy | enhanced | llm | albert | hybrid
     intent_classifier_type: str = "hybrid"
-    # Confidence at/above which the hybrid cascade trusts the rule/ALBERT tier
-    # and skips the (more expensive) LLM adjudication call.
-    hybrid_confidence_threshold: float = 0.75
+    # Confidence at/above which the hybrid cascade trusts its tier-2 model and
+    # skips the (more expensive) LLM call. Tuned from OOF calibration of the
+    # fine-tuned tier (see evaluation/results/finetuned_report.md): 0.65 is the
+    # lowest value where the cheap tier matches the LLM's accuracy, cutting LLM
+    # escalation from ~72% (at 0.75) to ~59% at equal accuracy. Lower it further
+    # (~0.45-0.50) to roughly halve LLM calls at ~1 point accuracy cost.
+    hybrid_confidence_threshold: float = 0.65
 
     # --- Database ---
     database_url: str = "sqlite:///call_assistant.db"

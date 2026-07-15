@@ -6,7 +6,7 @@ from server.config import Settings
 def test_defaults():
     s = Settings()
     assert s.intent_classifier_type == "hybrid"
-    assert s.hybrid_confidence_threshold == 0.75
+    assert s.hybrid_confidence_threshold == 0.65  # tuned from OOF calibration
     assert s.validate_twilio_signatures is False
     assert s.tts_provider == "pyttsx3"
 

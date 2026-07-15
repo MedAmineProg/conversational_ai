@@ -117,6 +117,53 @@ def derive_hybrid(
     return result
 
 
+def threshold_analysis(
+    preds: List[str],
+    golds: List[str],
+    confidences: List[float],
+    thresholds: List[float],
+    llm_acc: float = 0.91,
+) -> List[dict]:
+    """For each candidate tier-2 confidence threshold, compute the hybrid
+    trade-off from per-example (pred, gold, confidence):
+
+      - coverage: fraction handled cheaply (confidence >= t, no LLM call)
+      - kept_accuracy: equivalence-aware accuracy on that confident subset
+      - escalation_rate: fraction sent to the LLM (cost proxy)
+      - expected_hybrid_acc: kept_accuracy*coverage + llm_acc*escalation_rate
+        (llm_acc is the measured LLM aggregate accuracy, an explicit assumption)
+    """
+    n = len(golds)
+    rows = []
+    for t in thresholds:
+        keep = [i for i in range(n) if confidences[i] >= t]
+        coverage = len(keep) / n if n else 0.0
+        if keep:
+            kept_acc = sum(repr_of(preds[i]) == repr_of(golds[i]) for i in keep) / len(keep)
+        else:
+            kept_acc = 0.0
+        escalation = 1.0 - coverage
+        rows.append({
+            "threshold": round(float(t), 2),
+            "coverage": round(coverage, 3),
+            "kept_accuracy": round(kept_acc, 3),
+            "escalation_rate": round(escalation, 3),
+            "expected_hybrid_acc": round(kept_acc * coverage + llm_acc * escalation, 3),
+        })
+    return rows
+
+
+def recommend_threshold(rows: List[dict], target: float = 0.90, min_coverage: float = 0.05) -> float:
+    """Smallest threshold whose cheap-tier accuracy reaches `target` (~LLM
+    quality): above it the cheap tier is as good as the LLM so escalating wastes
+    a call; this maximizes coverage while matching quality. Falls back to the
+    threshold with the best expected hybrid accuracy if none reach target."""
+    qualifying = [r for r in rows if r["kept_accuracy"] >= target and r["coverage"] >= min_coverage]
+    if qualifying:
+        return min(qualifying, key=lambda r: r["threshold"])["threshold"]
+    return max(rows, key=lambda r: r["expected_hybrid_acc"])["threshold"]
+
+
 def score_oos(preds: List[str], confidences: List[float], acceptable: set,
               conf_cutoff: float = 0.5) -> dict:
     """Out-of-scope robustness: an OOS input is handled well if the tier either
