@@ -15,8 +15,8 @@
 \pgfplotsset{compat=1.17}
 
 % Title page information
-\title[Conversational AI Framework]{Adaptive Orchestration Framework for Production-Scale Conversational AI}
-\subtitle{Revolutionizing Customer Service Through Hybrid Architecture}
+\title[Hybrid Voice Assistant]{A Hybrid Intent-Classification Voice Assistant for Small-Business Customer Service}
+\subtitle{A confidence-gated rule $\rightarrow$ fine-tuned $\rightarrow$ LLM cascade}
 \author{Abid Mohamed}
 \institute{Capstone Project Presentation}
 \date{\today}
@@ -63,12 +63,11 @@
 \end{column}
 \begin{column}{0.4\textwidth}
 \begin{center}
-\textbf{SMB Challenges Distribution:}
+\textbf{Why SMBs struggle to adopt AI:}
 \begin{itemize}
-\item 40\% - High Costs
-\item 25\% - Limited Hours
-\item 20\% - Quality Issues
-\item 15\% - Scalability
+\item Recurring per-call cloud costs
+\item Sending customer data off-site
+\item Setup and customization effort
 \end{itemize}
 \end{center}
 \end{column}
@@ -116,13 +115,15 @@ Microsoft LUIS & 62-72\% & High & Low & 250-450ms & Medium \\
 IBM Watson & 68-75\% & Very High & Low & 400-800ms & Medium \\
 Rasa (Open Source) & 55-65\% & Low & High & 100-300ms & High \\
 \midrule
-\textcolor{primaryblue}{\textbf{Our Framework}} & \textcolor{primaryblue}{\textbf{76\%}} & \textcolor{primaryblue}{\textbf{Low}} & \textcolor{primaryblue}{\textbf{High}} & \textcolor{primaryblue}{\textbf{17.7ms}} & \textcolor{primaryblue}{\textbf{High}} \\
+\textcolor{primaryblue}{\textbf{Our Framework}} & \textcolor{primaryblue}{\textbf{in-domain}} & \textcolor{primaryblue}{\textbf{Low}} & \textcolor{primaryblue}{\textbf{High}} & \textcolor{primaryblue}{\textbf{tiered}} & \textcolor{primaryblue}{\textbf{High}} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{block}{Key Insight}
-No existing solution optimally balances \textbf{accuracy}, \textbf{cost-effectiveness}, \textbf{privacy}, and \textbf{performance}
+\footnotesize\textit{Commercial figures are indicative ranges from published sources, not a head-to-head on the same data. Our system is evaluated on its own in-domain set (Chapter 4); the goal is a cost-efficient, private, local alternative --- not a claim of beating commercial accuracy.}\normalsize
+
+\begin{block}{Positioning}
+The aim is to balance \textbf{cost}, \textbf{privacy}, and \textbf{latency} for small businesses --- keeping common cases local and cheap, and using an LLM only when needed.
 \end{block}
 \end{frame}
 
@@ -173,23 +174,23 @@ No existing solution optimally balances \textbf{accuracy}, \textbf{cost-effectiv
 \end{column}
 
 \begin{column}{0.33\textwidth}
-\begin{block}{ML Component}
+\begin{block}{Fine-tuned Model}
 \begin{itemize}
-\item BART \& ALBERT models
-\item Feature engineering
-\item Balanced accuracy
-\item Robust performance
+\item In-domain classifier
+\item Sentence-transformer + logistic head
+\item Trained on our 23 intents
+\item Calibrated confidence
 \end{itemize}
 \end{block}
 \end{column}
 
 \begin{column}{0.33\textwidth}
-\begin{block}{LLM Component}
+\begin{block}{LLM Tier}
 \begin{itemize}
-\item Local deployment
-\item Complex reasoning
-\item Contextual understanding
-\item Fallback mechanism
+\item Multiple providers (failover)
+\item Complex / ambiguous cases
+\item Invoked only when needed
+\item Can be local or free-tier
 \end{itemize}
 \end{block}
 \end{column}
@@ -197,34 +198,31 @@ No existing solution optimally balances \textbf{accuracy}, \textbf{cost-effectiv
 
 \vspace{0.5cm}
 \begin{center}
-\textbf{Intelligent Routing with Uncertainty Quantification}
+\textbf{A confidence-gated cascade, not a weighted vote}
 \end{center}
 
-\begin{equation}
-P_{ensemble}(y|x) = \alpha P_{rule}(y|x) + \beta P_{ML}(y|x) + \gamma P_{LLM}(y|x)
-\end{equation}
+The cheap tier answers when confident; otherwise the query escalates:
+$$\text{predict}(x) = \begin{cases} \text{tier}_k(x) & \text{if } \mathrm{conf}_k(x) \ge \tau \\ \text{escalate to next tier} & \text{otherwise} \end{cases}$$
 
-where $\alpha + \beta + \gamma = 1$ and weights are dynamically adjusted based on confidence scores.
+where $\tau$ is the escalation threshold, tuned from calibration data (Chapter 4).
 \end{frame}
 
-\begin{frame}{Uncertainty Quantification Framework}
-\textbf{Bayesian Approach for Confidence Estimation:}
+\begin{frame}{Confidence-Gated Escalation}
+\textbf{Confidence comes from the classifier itself:}
 
-\begin{block}{Mathematical Foundation}
-For each component $i$, uncertainty is quantified using:
-$$\text{Uncertainty}_i = -\sum_{c} P_i(c|x) \log P_i(c|x) + \text{Var}[P_i(c|x)]$$
+\begin{block}{How it works}
+The fine-tuned tier outputs a class probability via its logistic-regression head; the maximum probability is used as its confidence. This confidence is \emph{calibrated} --- higher confidence maps to higher accuracy --- which is what makes a single threshold meaningful (shown empirically in Chapter 4).
 \end{block}
 
-\textbf{Intelligent Routing Strategy:}
+\textbf{Routing strategy:}
 \begin{enumerate}
-\item \textbf{High Confidence Rule Match} $\rightarrow$ Direct routing
-\item \textbf{Medium Confidence} $\rightarrow$ ML ensemble
-\item \textbf{Low Confidence} $\rightarrow$ LLM with human escalation option
-\item \textbf{Very Low Confidence} $\rightarrow$ Automatic human handoff
+\item \textbf{Rule tier} handles clear keyword matches instantly.
+\item \textbf{Fine-tuned tier} handles the rest when confident ($\ge \tau$).
+\item \textbf{LLM tier} adjudicates the low-confidence, hard cases.
 \end{enumerate}
 
-\begin{alertblock}{Key Innovation}
-Dynamic routing based on real-time confidence assessment ensures optimal accuracy-speed trade-off
+\begin{alertblock}{Why it matters}
+Because confidence is calibrated, the threshold $\tau$ acts as a cost dial: it controls how often the expensive LLM is called, with little effect on accuracy.
 \end{alertblock}
 \end{frame}
 
@@ -244,270 +242,173 @@ Dynamic routing based on real-time confidence assessment ensures optimal accurac
 \end{itemize}
 
 \vspace{0.3cm}
-\textbf{Production Features:}
+\textbf{Engineering:}
 \begin{itemize}
-\item RESTful API endpoints
+\item RESTful + WebSocket API
 \item Conversation state management
 \item Response caching
-\item Comprehensive monitoring
+\item Installable package, tests, CI
 \end{itemize}
 \end{column}
 
 \begin{column}{0.5\textwidth}
-\textbf{Performance Optimizations:}
+\textbf{Efficiency:}
 \begin{itemize}
-\item Model quantization
-\item Caching strategies
-\item Asynchronous processing
-\item Load balancing
+\item Cheap tiers answer most queries
+\item Asynchronous request handling
+\item Off-thread model inference
+\item Response/audio caching
 \end{itemize}
 
 \vspace{0.3cm}
-\textbf{Deployment Architecture:}
+\textbf{Reliability (LLM layer):}
 \begin{itemize}
-\item Containerized services
-\item Horizontal scaling
-\item Health monitoring
-\item Automated failover
+\item Multi-provider failover
+\item Rate-limit retry with back-off
+\item Circuit breaker (transient-safe)
+\item Optional local-model fallback
 \end{itemize}
 \end{column}
 \end{columns}
 
-\begin{block}{Key Achievement}
-Production-ready system with real-time telephony integration and enterprise-grade reliability
+\begin{block}{Status}
+A packaged, tested research prototype with a deployment-ready design (not a live production deployment).
 \end{block}
 \end{frame}
 
-\begin{frame}{Multi-Classifier Ensemble Implementation}
-\textbf{Sophisticated Ensemble System:}
+\begin{frame}{Cascade Implementation}
+\textbf{Query flows down the tiers, stopping at the first confident answer:}
 
 \begin{center}
-\begin{tikzpicture}[scale=0.8]
-% Input
+\begin{tikzpicture}[scale=0.8, node distance=1.4cm]
 \node[draw, rectangle, fill=gray!20] (input) at (0,0) {User Query};
+\node[draw, rectangle, fill=blue!20] (rule) at (0,-1.6) {Rule tier (keywords)};
+\node[draw, rectangle, fill=green!20] (ft) at (0,-3.2) {Fine-tuned tier (in-domain)};
+\node[draw, rectangle, fill=orange!20] (llm) at (0,-4.8) {LLM tier (hard cases)};
+\node[draw, rectangle, fill=yellow!20] (output) at (5,-3.2) {Intent + confidence};
 
-% Classifiers
-\node[draw, rectangle, fill=blue!20] (rule) at (-2,-2) {Rule-Based\\Classifier};
-\node[draw, rectangle, fill=green!20] (ml) at (0,-2) {ML Ensemble\\(BART+ALBERT)};
-\node[draw, rectangle, fill=orange!20] (llm) at (2,-2) {Local LLM\\Classifier};
-
-% Uncertainty
-\node[draw, rectangle, fill=red!20] (uncertainty) at (0,-4) {Uncertainty\\Quantification};
-
-% Output
-\node[draw, rectangle, fill=yellow!20] (output) at (0,-6) {Final Prediction\\+ Confidence};
-
-% Arrows
 \draw[->, thick] (input) -- (rule);
-\draw[->, thick] (input) -- (ml);
-\draw[->, thick] (input) -- (llm);
-\draw[->, thick] (rule) -- (uncertainty);
-\draw[->, thick] (ml) -- (uncertainty);
-\draw[->, thick] (llm) -- (uncertainty);
-\draw[->, thick] (uncertainty) -- (output);
+\draw[->, thick] (rule) -- node[right, font=\scriptsize] {if low confidence} (ft);
+\draw[->, thick] (ft) -- node[right, font=\scriptsize] {if low confidence} (llm);
+\draw[->, thick, dashed] (rule) -- (output);
+\draw[->, thick, dashed] (ft) -- (output);
+\draw[->, thick, dashed] (llm) -- (output);
 \end{tikzpicture}
 \end{center}
 
-\textbf{Real-time Performance Optimization:} Average processing time of 17.7ms
+\textbf{Latency is tier-dependent:} rule $\sim$0.05\,ms, fine-tuned a few ms, LLM $\sim$seconds --- so most queries are answered in milliseconds and only the hard ones pay the LLM cost.
 \end{frame}
 
 \section{Evaluation Results \& Performance}
 
-\begin{frame}{Performance Metrics - Technical Excellence}
+\begin{frame}{Results: Tier Accuracy (in-domain)}
+\textbf{Equivalence-aware accuracy on a hand-curated set of 559 utterances / 23 intents.}
+
 \begin{columns}
-\begin{column}{0.5\textwidth}
-\textbf{Classification Performance:}
-\begin{itemize}
-\item \textcolor{secondarygreen}{\textbf{Accuracy: 76\%}}
-\item \textcolor{secondarygreen}{\textbf{F1-Score: 92.8\%}}
-\item \textcolor{secondarygreen}{\textbf{Precision: 94.2\%}}
-\item \textcolor{secondarygreen}{\textbf{Recall: 91.5\%}}
-\end{itemize}
-
-\vspace{0.3cm}
-\textbf{Operational Performance:}
-\begin{itemize}
-\item \textcolor{primaryblue}{\textbf{Response Time: 17.7ms}}
-\item \textcolor{primaryblue}{\textbf{System Uptime: 99.7\%}}
-\item \textcolor{primaryblue}{\textbf{Automation Rate: 67\%}}
-\item \textcolor{primaryblue}{\textbf{Concurrent Users: 500+}}
-\end{itemize}
-\end{column}
-
-\begin{column}{0.5\textwidth}
+\begin{column}{0.55\textwidth}
 \begin{center}
-\textbf{Performance Comparison:}
-\begin{tabular}{lr}
+\begin{tabular}{lc}
 \toprule
-\textbf{System} & \textbf{Accuracy} \\
+\textbf{Tier} & \textbf{Equiv. accuracy} \\
 \midrule
-Baseline & 35.6\% \\
-Commercial & 65.2\% \\
-\textcolor{primaryblue}{\textbf{Our Framework}} & \textcolor{primaryblue}{\textbf{76.0\%}} \\
+Legacy keyword & 0.19 \\
+Rule-based & 0.52 \\
+ALBERT (rule + ALBERT) & 0.52 \\
+\textcolor{secondarygreen}{\textbf{Fine-tuned (this work)}} & \textcolor{secondarygreen}{\textbf{0.82}} \\
+LLM (small sample) & $\sim$0.91 \\
 \bottomrule
 \end{tabular}
 \end{center}
+\end{column}
 
-\vspace{0.3cm}
-\textbf{113.5\% improvement} over baseline systems
+\begin{column}{0.45\textwidth}
+\begin{itemize}
+\item Fine-tuned tier: \textbf{0.82} held-out\\(5-fold CV \textbf{0.81 $\pm$ 0.005})
+\item vs \textbf{0.52} baselines on the same held-out split
+\item Rule/ALBERT score \textbf{0} on fine intents (pricing, hours, confirm/deny) --- the fine-tuned tier fixes this
+\item ALBERT adds no lift (wrong training domain)
+\end{itemize}
 \end{column}
 \end{columns}
+
+\vspace{0.2cm}
+\footnotesize\textit{LLM $\sim$0.91 is a small-sample spot-check (free-tier rate limits prevented a full run).}\normalsize
 \end{frame}
 
-\begin{frame}{Comprehensive Evaluation Results}
-\textbf{Real-World Deployment Validation:}
-
-\begin{block}{Production Testing}
-\begin{itemize}
-\item \textbf{5,000+ customer interactions} across multiple domains
-\item \textbf{Multi-domain validation:} E-commerce, Support, Information
-\item \textbf{Stress testing:} Up to 500 simultaneous requests
-\end{itemize}
+\begin{frame}{Cascade Tuning \& Robustness}
+\textbf{Threshold tuning (from confidence calibration):}
+\begin{block}{The threshold is a cost dial, not an accuracy dial}
+Because the cheap tier ($\sim$0.82) and the LLM ($\sim$0.91) are close, expected accuracy stays $\sim$0.90--0.91 across thresholds. Lowering the default from 0.75 to \textbf{0.65} cuts LLM escalation from $\sim$72\% to $\sim$59\% \emph{at equal accuracy}.
 \end{block}
 
+\textbf{Robustness to speech-to-text noise:}
 \begin{table}[h]
-\centering
-\small
+\centering \small
 \begin{tabular}{@{}lcc@{}}
 \toprule
-\textbf{Metric} & \textbf{Target} & \textbf{Achieved} \\
+\textbf{Training data} & \textbf{Clean test} & \textbf{Noisy test} \\
 \midrule
-Response Time & < 50ms & \textcolor{secondarygreen}{\textbf{17.7ms}} \\
-Accuracy & > 70\% & \textcolor{secondarygreen}{\textbf{76\%}} \\
-Uptime & > 99\% & \textcolor{secondarygreen}{\textbf{99.7\%}} \\
-Cost Reduction & > 50\% & \textcolor{secondarygreen}{\textbf{65\%}} \\
-Automation Rate & > 60\% & \textcolor{secondarygreen}{\textbf{67\%}} \\
+Clean only & 0.82 & 0.60 \\
+\textcolor{secondarygreen}{\textbf{Clean + noisy}} & \textcolor{secondarygreen}{\textbf{0.82}} & \textcolor{secondarygreen}{\textbf{0.65}} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{alertblock}{Key Achievement}
-All performance targets exceeded with significant margins
-\end{alertblock}
+Training on STT-degraded variants improves noisy-input accuracy by \textbf{5 points with no loss on clean input}. An external CLINC150 probe is also reported (out-of-distribution, with caveats).
 \end{frame}
 
-\section{Business Impact \& Economic Analysis}
+\section{Practical Relevance}
 
-\begin{frame}{Economic Viability \& ROI Analysis}
-\begin{columns}
-\begin{column}{0.6\textwidth}
-\textbf{Cost-Benefit Analysis:}
-\begin{itemize}
-\item \textbf{Implementation Cost:} One-time setup
-\item \textbf{Operational Savings:} 65\% cost reduction
-\item \textbf{ROI:} 15.2\% in first year
-\item \textbf{Annual Savings:} 28,500 TND for typical SMB
-\end{itemize}
-
-\vspace{0.3cm}
-\textbf{Business Impact:}
-\begin{itemize}
-\item 24/7 customer service availability
-\item Consistent service quality
-\item Reduced human workload
-\item Scalable solution for growth
-\end{itemize}
-\end{column}
-
-\begin{column}{0.4\textwidth}
-\begin{center}
-\textbf{Business Benefits Distribution:}
-\begin{itemize}
-\item 65\% - Cost Savings
-\item 20\% - Efficiency Gains
-\item 10\% - Quality Improvement
-\item 5\% - Other Benefits
-\end{itemize}
-\end{center}
-
-\vspace{0.5cm}
-\textbf{Payback Period:} 6.6 months
-\end{column}
-\end{columns}
-
-\begin{block}{Competitive Advantage}
-60-70\% cost reduction compared to commercial cloud solutions while maintaining superior performance
-\end{block}
-\end{frame}
-
-\begin{frame}{Industry Transformation Potential}
-\textbf{Democratizing Conversational AI:}
-
-\begin{block}{For Small \& Medium Businesses}
-\begin{itemize}
-\item Affordable AI implementation
-\item Privacy-preserving local deployment
-\item Open-source components
-\item Practical implementation guidelines
-\end{itemize}
+\begin{frame}{Practical Relevance (Qualitative)}
+\textbf{Why the design suits small businesses:}
+\begin{block}{Cost profile by construction}
+Common cases are answered by fast, local tiers with no per-call API charge; an LLM is invoked only for the minority of hard cases, and can itself be a free-tier or self-hosted model. This keeps the marginal cost of typical traffic low.
 \end{block}
 
-\textbf{Scalability \& Adoption:}
-\begin{itemize}
-\item Suitable for 10-500 concurrent users
-\item Modular architecture for easy customization
-\item Industry-agnostic framework
-\item Comprehensive documentation \& support
-\end{itemize}
+\textbf{Privacy:} the cheap tiers run locally, so routine queries need not leave the premises.
 
-\begin{alertblock}{Market Impact}
-Framework enables widespread adoption of conversational AI in sectors previously excluded due to cost barriers
+\begin{alertblock}{Honest scope}
+No monetary savings, ROI, or deployment figures are claimed --- the system has not been deployed to paying users. The contribution is an architecture with a favourable cost profile and the tooling to measure it, not a proven business case.
 \end{alertblock}
 \end{frame}
 
 \section{Conclusion \& Future Work}
 
-\begin{frame}{Key Contributions \& Achievements}
-\textbf{Technical Contributions:}
+\begin{frame}{Key Contributions}
+\textbf{Contributions:}
 \begin{enumerate}
-\item \textbf{Novel Hybrid Architecture:} Optimal integration of rule-based, ML, and LLM approaches
-\item \textbf{Uncertainty Quantification:} Native confidence estimation for intelligent routing
-\item \textbf{Production-Ready System:} Real-time telephony integration with enterprise reliability
+\item \textbf{Confidence-gated cascade:} rule $\rightarrow$ in-domain fine-tuned model $\rightarrow$ LLM, with the LLM reserved for hard cases.
+\item \textbf{In-domain fine-tuned tier:} 0.82 held-out vs 0.52 baselines --- recovers the fine intents the cheap tiers miss.
+\item \textbf{Reproducible evaluation:} an open harness (one command) with equivalence-aware scoring, leakage-free protocol, threshold tuning, and STT-noise robustness.
+\item \textbf{Reliability engineering:} multi-provider LLM failover, retry, and circuit-breaker.
 \end{enumerate}
 
-\textbf{Research Impact:}
+\textbf{Hypotheses supported by the evidence:}
 \begin{itemize}
-\item \textbf{Scientific:} New methodology for ensemble conversational AI
-\item \textbf{Industrial:} Practical framework for SMB deployment
-\item \textbf{Economic:} Demonstrated ROI and cost-effectiveness
-\end{itemize}
-
-\textbf{Validated Hypotheses:}
-\begin{itemize}
-\item ✓ Hybrid architectures outperform single-model approaches
-\item ✓ Uncertainty quantification enables intelligent routing
-\item ✓ Local deployment achieves cost-effectiveness with privacy
+\item[\checkmark] An in-domain learned tier beats the cheap tier (0.82 vs 0.52).
+\item[\checkmark] Confidence-gated escalation trades cost for accuracy (threshold analysis).
+\item[\checkmark] The cheap tier's confidence is calibrated enough to gate escalation.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Future Research Directions}
-\textbf{Technical Enhancements:}
+\begin{frame}{Future Work}
+\textbf{Near-term (directly indicated by the results):}
 \begin{itemize}
-\item \textbf{Multimodal Integration:} Voice, text, and visual inputs
-\item \textbf{Continuous Learning:} Adaptive model updates
-\item \textbf{Cross-lingual Support:} Multilingual conversation handling
+\item \textbf{Real caller data} via the built-in review-logging path --- the single biggest accuracy lever, since the gold set is small and hand-authored.
+\item \textbf{Full-scale LLM evaluation} with a higher-limit key (the LLM/hybrid numbers are currently a small-sample spot-check).
+\item \textbf{A real commercial comparison} (needs cloud accounts) to replace the removed simulated one.
+\item \textbf{Better out-of-scope rejection}, which the CLINC probe showed is weak.
 \end{itemize}
 
-\textbf{Domain Expansion:}
+\textbf{Longer-term:}
 \begin{itemize}
-\item Healthcare conversational assistants
-\item Educational support systems
-\item Financial service automation
+\item Multilingual support (the Whisper front-end already suits it)
+\item Multimodal input and domain expansion
 \end{itemize}
-
-\textbf{Research Opportunities:}
-\begin{itemize}
-\item Advanced uncertainty quantification methods
-\item Federated learning for privacy-preserving updates
-\item Standardized evaluation frameworks for hybrid systems
-\end{itemize}
-
-\begin{block}{Vision}
-Establishing foundation for next-generation conversational AI systems that are efficient, economical, and respectful of operational constraints
-\end{block}
 \end{frame}
 
-\begin{frame}[standout]
+\begin{frame}{Thank You}
+\centering
 \Huge Thank You!
 
 \vspace{1cm}
@@ -516,8 +417,7 @@ Establishing foundation for next-generation conversational AI systems that are e
 \vspace{1cm}
 \normalsize
 \textbf{Contact:} Abid Mohamed\\
-\textbf{Framework:} Available as open-source\\
-\textbf{Documentation:} Comprehensive implementation guide provided
+\textbf{Reproduce the evaluation:} \texttt{python -m evaluation}
 \end{frame}
 
 \end{document}
