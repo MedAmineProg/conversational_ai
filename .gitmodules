@@ -1,0 +1,4 @@
+[submodule "capstone-report"]
+	path = capstone-report
+	url = https://github.com/MedAmineProg/capstone-report.git
+	branch = master
